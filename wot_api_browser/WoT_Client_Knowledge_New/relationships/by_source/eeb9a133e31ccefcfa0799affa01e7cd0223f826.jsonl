@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/grinch.messenger", "source_kind": "runtime_repl", "source_name": "grinch.messenger", "source_path": "REPL://module/grinch.messenger", "target_name": "grinch.messenger.formatters"}

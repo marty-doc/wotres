@@ -1,0 +1,251 @@
+# VFS directory: content/environment/00_tiles
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:54:14
+- Entries returned: 232
+- Sections inspected: 0
+
+## Subdirectories
+
+- content/environment/00_tiles/dds
+- content/environment/00_tiles/outland_rocks
+- content/environment/00_tiles/rotaryexcavator
+- content/environment/00_tiles/sandsteep_tiles
+- content/environment/00_tiles/snow_tiles
+- content/environment/00_tiles/tundra_rocktiles
+
+## Files and other entries
+
+- content/environment/00_tiles/azure_01_512_am.dds — file — .dds
+- content/environment/00_tiles/azure_01_512_gbmt.dds — file — .dds
+- content/environment/00_tiles/azure_01_512_mao.dds — file — .dds
+- content/environment/00_tiles/dirt_dday_soil_01_am.dds — file — .dds
+- content/environment/00_tiles/dirt_dday_soil_01_dirt.dds — file — .dds
+- content/environment/00_tiles/dirt_dday_soil_01_dm.dds — file — .dds
+- content/environment/00_tiles/dirt_dday_soil_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/dirt_dday_soil_01_mao.dds — file — .dds
+- content/environment/00_tiles/dirt_moss_01_dm.dds — file — .dds
+- content/environment/00_tiles/dirt_railroad_01_dm.dds — file — .dds
+- content/environment/00_tiles/dirt_viaduct_01_dm.dds — file — .dds
+- content/environment/00_tiles/env213_rocksdirt_01_dm.dds — file — .dds
+- content/environment/00_tiles/env_29_rockdirt_01.dds — file — .dds
+- content/environment/00_tiles/env_29_rockdirt_01_dm.dds — file — .dds
+- content/environment/00_tiles/env_29_rockdirt_04_dm.dds — file — .dds
+- content/environment/00_tiles/glacier_ice_dm.dds — file — .dds
+- content/environment/00_tiles/glacier_rocks_dm.dds — file — .dds
+- content/environment/00_tiles/gold_01_256_am.dds — file — .dds
+- content/environment/00_tiles/gold_01_256_gbmt.dds — file — .dds
+- content/environment/00_tiles/gold_01_256_mao.dds — file — .dds
+- content/environment/00_tiles/gold_02_256_am.dds — file — .dds
+- content/environment/00_tiles/gold_02_256_gbmt.dds — file — .dds
+- content/environment/00_tiles/gold_02_256_mao.dds — file — .dds
+- content/environment/00_tiles/gold_03_256_am.dds — file — .dds
+- content/environment/00_tiles/gold_03_256_gbmt.dds — file — .dds
+- content/environment/00_tiles/gold_03_256_mao.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_01_am.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_01_mao.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_green_03_am.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_green_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/grass_lawn_green_03_mao.dds — file — .dds
+- content/environment/00_tiles/grass_roots_dirt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_dark_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_dark_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_dark_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_moss_01_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_01_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_01_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_02_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_001_cliff_rocks_stones_02_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_01_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_01_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_02_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_02_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_03_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_03_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_04_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_04_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_04_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_dirt_01_dm.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_004_snow_rocks_dirt_02_dm.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_044_cliffs_dirtmap_basecolor_dm.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_060_rockcliffs_am.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_060_rockcliffs_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_060_rockcliffs_mao.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_063_cliffs_dm.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_452_viaduct_01_dm.dds — file — .dds
+- content/environment/00_tiles/hd_env_eu_465_icefall_01_dirt_dm.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_030_rock_desert_dirt.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_01_am.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_01_mao.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_02_am.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_02_mao.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_03_am.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_03_mao.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_04_am.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_04_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_04_mao.dds — file — .dds
+- content/environment/00_tiles/hd_envaf_033_cliff_rocks_dirt2.dds — file — .dds
+- content/environment/00_tiles/hd_out_as_004_detianfalls_01_dm.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_01_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_01_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_02_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_02_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_03_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_03_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_04_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_04_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_04_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_05_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_05_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_05_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_06_am.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_06_gbmt.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_003_swissmountain_06_mao.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_008_italianmountains_dirt_dm.dds — file — .dds
+- content/environment/00_tiles/hd_out_eu_019_monasterymountains_dirt2_dm.dds — file — .dds
+- content/environment/00_tiles/hellstone_01_am.dds — file — .dds
+- content/environment/00_tiles/hellstone_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/hellstone_01_mao.dds — file — .dds
+- content/environment/00_tiles/lichen_yellow_01_dm.dds — file — .dds
+- content/environment/00_tiles/moss_green_01_1024_mao.dds — file — .dds
+- content/environment/00_tiles/moss_green_01_512_am.dds — file — .dds
+- content/environment/00_tiles/moss_green_01_512_gbmt.dds — file — .dds
+- content/environment/00_tiles/moss_green_01_512_mao.dds — file — .dds
+- content/environment/00_tiles/moss_greendirt_02_dm.dds — file — .dds
+- content/environment/00_tiles/moss_greendirt_03_dm.dds — file — .dds
+- content/environment/00_tiles/rock_caucasus_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_caucasus_02_mao.dds — file — .dds
+- content/environment/00_tiles/rock_caucasus_03_mao.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_02_am.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_02_mao.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_512_am.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_512_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_512_mao.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_am.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_dday_layered_03_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_blue_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_pebblesand_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_red_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_red_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_red_mao.dds — file — .dds
+- content/environment/00_tiles/rock_desert_stones_am.dds — file — .dds
+- content/environment/00_tiles/rock_desert_stones_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_desert_stones_mao.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_04_am.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_04_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_karelia_layered_04_mao.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_02_am.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_02_mao.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_03_am.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_limestone_03_mao.dds — file — .dds
+- content/environment/00_tiles/rock_quarry_gravel_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_quarry_gravel_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_quarry_gravel_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_01_am.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_01_mao.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_02_am.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_02_mao.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_03_am.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/rock_tundra_granite_03_mao.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_am.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_cold_am.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_cold_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_cold_mao.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockglacier_01_mao.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_am.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_cold_am.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_cold_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_cold_mao.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockglacier_02_mao.dds — file — .dds
+- content/environment/00_tiles/rockmoss_01_am.dds — file — .dds
+- content/environment/00_tiles/rockmoss_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockmoss_01_mao.dds — file — .dds
+- content/environment/00_tiles/rockmoss_thick_am.dds — file — .dds
+- content/environment/00_tiles/rockmoss_thick_gbmt.dds — file — .dds
+- content/environment/00_tiles/rockmoss_thick_mao.dds — file — .dds
+- content/environment/00_tiles/sand_dark_01_am.dds — file — .dds
+- content/environment/00_tiles/sand_dark_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/sand_dark_01_mao.dds — file — .dds
+- content/environment/00_tiles/sand_dark_02_am.dds — file — .dds
+- content/environment/00_tiles/sand_dark_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/sand_dark_02_mao.dds — file — .dds
+- content/environment/00_tiles/sand_wavy_light_01_am.dds — file — .dds
+- content/environment/00_tiles/sand_wavy_light_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/sand_wavy_light_01_mao.dds — file — .dds
+- content/environment/00_tiles/sandsteep_dirt_dm.dds — file — .dds
+- content/environment/00_tiles/snowglacier_01_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_01_mao.dds — file — .dds
+- content/environment/00_tiles/snowglacier_02_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_02_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_02_mao.dds — file — .dds
+- content/environment/00_tiles/snowglacier_03_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_03_mao.dds — file — .dds
+- content/environment/00_tiles/snowglacier_04_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_04_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_04_mao.dds — file — .dds
+- content/environment/00_tiles/snowglacier_05_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_05_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_05_mao.dds — file — .dds
+- content/environment/00_tiles/snowglacier_07_am.dds — file — .dds
+- content/environment/00_tiles/snowglacier_07_gbmt.dds — file — .dds
+- content/environment/00_tiles/snowglacier_07_mao.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_01_am.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_01_mao.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_03_am.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_03_gbmt.dds — file — .dds
+- content/environment/00_tiles/soil_dirt_pebbles_03_mao.dds — file — .dds
+- content/environment/00_tiles/waterground_01_am.dds — file — .dds
+- content/environment/00_tiles/waterground_01_gbmt.dds — file — .dds
+- content/environment/00_tiles/waterground_01_mao.dds — file — .dds
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

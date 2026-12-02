@@ -1,0 +1,153 @@
+# VFS directory: content/militaryenvironment
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:55
+- Entries returned: 133
+- Sections inspected: 0
+
+## Subdirectories
+
+- content/militaryenvironment/00_atlases
+- content/militaryenvironment/00_detail_sets
+- content/militaryenvironment/00_tiles
+- content/militaryenvironment/hd_mle001_fuel
+- content/militaryenvironment/hd_mle006_wirebarricade
+- content/militaryenvironment/hd_mle011_groupboxes
+- content/militaryenvironment/hd_mle019_gerboxes
+- content/militaryenvironment/hd_mle022_searchlight
+- content/militaryenvironment/hd_mle044_barrel
+- content/militaryenvironment/hd_mle101_a05_m4_sherman
+- content/militaryenvironment/hd_mle102_g01_pz_iv_ausfg
+- content/militaryenvironment/hd_mle_af_002_radiolocator
+- content/militaryenvironment/hd_mle_af_003_westlandlysander
+- content/militaryenvironment/hd_mle_af_004_hurricane
+- content/militaryenvironment/hd_mle_af_040_scrim
+- content/militaryenvironment/hd_mle_am_002_plane_a36apache
+- content/militaryenvironment/hd_mle_am_003_tankcrash_thunderbolt
+- content/militaryenvironment/hd_mle_am_004_lockheed_p38
+- content/militaryenvironment/hd_mle_am_005_douglasxb19
+- content/militaryenvironment/hd_mle_asjp_001_isuzutype94
+- content/militaryenvironment/hd_mle_asjp_003_twinaagun
+- content/militaryenvironment/hd_mle_asjp_004_mitsubishia6mzero
+- content/militaryenvironment/hd_mle_asjp_004_mitsubishia6mzero_anim
+- content/militaryenvironment/hd_mle_asjp_005_pillbox
+- content/militaryenvironment/hd_mle_asjp_007_searchlight
+- content/militaryenvironment/hd_mle_asjp_008_planedebris
+- content/militaryenvironment/hd_mle_eu_008_plane_messerschmittbf109
+- content/militaryenvironment/hd_mle_eu_009_junkersjuef101
+- content/militaryenvironment/hd_mle_eu_010_bike_bmwr75
+- content/militaryenvironment/hd_mle_eu_011_20mmflak38
+- content/militaryenvironment/hd_mle_su_001_45mm
+- content/militaryenvironment/hd_mle_su_003_he111
+- content/militaryenvironment/hd_mle_su_004_gazmm
+- content/militaryenvironment/hd_mle_su_007_mig21
+- content/militaryenvironment/hd_mle_su_015_plane_p40
+- content/militaryenvironment/hd_mle_uni_001_pillbox
+- content/militaryenvironment/hd_mle_uni_001_pillbox_01
+- content/militaryenvironment/hd_mle_uni_001_pillbox_02
+- content/militaryenvironment/hd_mle_uni_001_pillbox_armoredturret
+- content/militaryenvironment/hd_mle_uni_001_pillbox_artpillbox_01
+- content/militaryenvironment/hd_mle_uni_001_pillbox_artpillbox_tent02
+- content/militaryenvironment/hd_mle_uni_001_pillbox_artpositionbig
+- content/militaryenvironment/hd_mle_uni_001_pillbox_artpositionsmall
+- content/militaryenvironment/hd_mle_uni_001_pillbox_bunker
+- content/militaryenvironment/hd_mle_uni_001_pillbox_bunker150mm
+- content/militaryenvironment/hd_mle_uni_001_pillbox_bunker_13
+- content/militaryenvironment/hd_mle_uni_001_pillbox_bunkerwalltile_02
+- content/militaryenvironment/hd_mle_uni_001_pillbox_bunkerwalltile_06
+- content/militaryenvironment/hd_mle_uni_001_pillbox_gerpillbox
+- content/militaryenvironment/hd_mle_uni_001_pillbox_gunposition
+- content/militaryenvironment/hd_mle_uni_001_pillbox_machinegunpillbox
+- content/militaryenvironment/hd_mle_uni_001_pillbox_tankpillbox_01
+- content/militaryenvironment/hd_mle_uni_001_pillbox_tobrukpillbox
+- content/militaryenvironment/hd_mle_uni_001_sdkfz
+- content/militaryenvironment/hd_mle_uni_002_kpp
+- content/militaryenvironment/hd_mle_uni_002_tankcrash
+- content/militaryenvironment/hd_mle_uni_003_tankcrash
+- content/militaryenvironment/hd_mle_uni_004_tankcrash
+- content/militaryenvironment/hd_mle_uni_005_burningplane
+- content/militaryenvironment/hd_mle_uni_006_bomber
+- content/militaryenvironment/hd_mle_uni_007_parachute
+- content/militaryenvironment/hd_mle_uni_008_canisters
+- content/militaryenvironment/hd_mle_uni_009_boxcamouflage
+- content/militaryenvironment/hd_mle_uni_010_littlebobbin
+- content/militaryenvironment/hd_mle_uni_013_watchtower
+- content/militaryenvironment/hd_mle_uni_014_shellsnumbers
+- content/militaryenvironment/hd_mle_uni_015_powdercharges
+- content/militaryenvironment/hd_mle_uni_016_boxeshowitzer
+- content/militaryenvironment/hd_mle_uni_017_bunkerentrance
+- content/militaryenvironment/hd_mle_uni_018_watchtower
+- content/militaryenvironment/hd_mle_uni_020_germotocycle
+- content/militaryenvironment/hd_mle_uni_025_bobbin
+- content/militaryenvironment/hd_mle_uni_026_canopy
+- content/militaryenvironment/hd_mle_uni_027_flyingbomb
+- content/militaryenvironment/hd_mle_uni_033_watchtower
+- content/militaryenvironment/hd_mle_uni_036_radiotower
+- content/militaryenvironment/hd_mle_uni_045_box
+- content/militaryenvironment/hd_mle_uni_046_bag
+- content/militaryenvironment/hd_mle_uni_049_teethdragon
+- content/militaryenvironment/hd_mle_uni_050_gatesdragon
+- content/militaryenvironment/hd_mle_uni_066_pillboxgun
+- content/militaryenvironment/hd_mle_uni_072_pillboxleft
+- content/militaryenvironment/hd_mle_uni_073_pillboxentrance
+- content/militaryenvironment/hd_mle_uni_075_pillboxbunker
+- content/militaryenvironment/hd_mle_uni_076_pillboxtank
+- content/militaryenvironment/hd_mle_uni_078_pillboxright
+- content/militaryenvironment/hd_mle_uni_080_trenchdday
+- content/militaryenvironment/hd_mle_uni_085_fau3
+- content/militaryenvironment/hd_mle_uni_086_tank_m46_patton
+- content/militaryenvironment/hd_mle_uni_089_sccobjectone
+- content/militaryenvironment/hd_mle_uni_090_sccobjecttwo
+- content/militaryenvironment/hd_mle_uni_091_sccobjectthree
+- content/militaryenvironment/hd_mle_uni_117_pzvitiger
+- content/militaryenvironment/hd_mle_uni_204_areaforgun
+- content/militaryenvironment/hd_mle_uni_500_lootbox
+- content/militaryenvironment/hd_mle_uni_801_shellhole
+- content/militaryenvironment/hd_mle_uni_802_concretetrencht
+- content/militaryenvironment/hd_mle_uni_802_concretetrencht_dday
+- content/militaryenvironment/hd_mle_uni_803_trenches
+- content/militaryenvironment/hd_mle_uni_805_burnedgerbox
+- content/militaryenvironment/hd_mle_uni_806_sdkfz251
+- content/militaryenvironment/hd_mle_uni_807_dukw
+- content/militaryenvironment/hd_mle_uni_808_lca
+- content/militaryenvironment/hd_mle_uni_809_lct
+- content/militaryenvironment/hd_mle_uni_810_logramp
+- content/militaryenvironment/hd_mle_uni_811_camouflagetent
+- content/militaryenvironment/hd_mle_uni_812_pak1940
+- content/militaryenvironment/hd_mle_uni_813_ship
+- content/militaryenvironment/hd_mle_uni_814_trackcrane
+- content/militaryenvironment/hd_mle_uni_815_teethdragon
+- content/militaryenvironment/hd_mle_uni_817_invertedship
+- content/militaryenvironment/hd_mle_uni_818_tirpiz
+- content/militaryenvironment/hd_mle_uni_819_opelblitz
+- content/militaryenvironment/hd_mle_uni_820_eightyeight
+- content/militaryenvironment/hd_mle_uni_822_midway
+- content/militaryenvironment/hd_mle_uni_823_wreck
+- content/militaryenvironment/hd_mle_uni_824_biggun
+- content/militaryenvironment/hd_mle_uni_830_fab250
+- content/militaryenvironment/hd_mle_uni_831_eightyeight
+- content/militaryenvironment/hd_mle_uni_an12
+- content/militaryenvironment/hd_mle_uni_drop_platform
+- content/militaryenvironment/hd_mle_uni_trenchdday
+- content/militaryenvironment/mle000_baseflagstaff
+- content/militaryenvironment/mle118_m103
+- content/militaryenvironment/mle205_il2
+- content/militaryenvironment/mle206_c47
+- content/militaryenvironment/mle_101_04_dodge_wc54
+- content/militaryenvironment/mle_101_11_camouflagetent
+- content/militaryenvironment/mle_105_01_barrage_balloon
+- content/militaryenvironment/mle_122_03_mark_i
+- content/militaryenvironment/mle_19_02_canisters01-04
+- content/militaryenvironment/mle_19_03_gerboxes01-04
+- content/militaryenvironment/mle_19_04_a05_m4_sherman
+
+## Files and other entries
+
+- None reported
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

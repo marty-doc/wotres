@@ -1,0 +1,178 @@
+# gui.Scaleform.daapi.view.meta.BattleMattersViewMeta
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** User Interface
+- **Identifier:** REPL://module/gui.Scaleform.daapi.view.meta.BattleMattersViewMeta
+- **Objects:** 11
+- **Updated:** 2026-12-02 11:02:44
+
+## Objects
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/Scaleform/daapi/view/meta/BattleMattersViewMeta.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    "BattleMattersViewMeta", 
+    "MissionsViewBaseMeta"
+  ]
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 5, 
+  "attribute_names": [
+    "as_hideViewS", 
+    "as_setPlaceIdS", 
+    "as_showViewS"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.meta.MissionsViewBaseMeta.MissionsViewBaseMeta"
+  ]
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_hideViewS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_setPlaceIdS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, placeId)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_showViewS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "as_hideDummyS", 
+    "as_setBackgroundS", 
+    "as_setWaitingVisibleS", 
+    "as_showDummyS", 
+    "dummyClicked"
+  ], 
+  "bases": [
+    "gui.Scaleform.framework.entities.BaseDAAPIComponent.BaseDAAPIComponent"
+  ]
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_hideDummyS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_setBackgroundS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, source)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_setWaitingVisibleS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, visible)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_showDummyS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, data)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta"
+}
+
+### gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.dummyClicked
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clickType)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta"
+}
+
+## Relationships
+
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta - **INHERITS** -> gui.Scaleform.daapi.view.meta.MissionsViewBaseMeta.MissionsViewBaseMeta (Runtime class __bases__)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_setPlaceIdS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_hideViewS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.BattleMattersViewMeta.as_showViewS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **INHERITS** -> gui.Scaleform.framework.entities.BaseDAAPIComponent.BaseDAAPIComponent (Runtime class __bases__)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_showDummyS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_hideDummyS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_setWaitingVisibleS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.dummyClicked (Runtime class dictionary)
+- gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.meta.BattleMattersViewMeta.MissionsViewBaseMeta.as_setBackgroundS (Runtime class dictionary)

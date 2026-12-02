@@ -1,0 +1,1 @@
+{"category": "STATIC", "coverage": "NEEDS_REVIEW", "error": "XML parse error: 'ascii' codec can't encode character u'\\u040e' in position 2: ordinal not in range(128)", "evidence": "UNKNOWN", "target": "D:/Denis/World_of_Tanks_EU\\res\\streaming_config.xml"}

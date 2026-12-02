@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/lootboxes_common", "source_kind": "runtime_repl", "source_name": "lootboxes_common.SoftException", "source_path": "REPL://module/lootboxes_common", "target_name": "exceptions.Exception"}

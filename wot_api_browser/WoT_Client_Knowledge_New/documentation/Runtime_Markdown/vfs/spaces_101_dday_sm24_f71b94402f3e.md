@@ -1,0 +1,272 @@
+# VFS directory: spaces/101_dday_sm24
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:00
+- Entries returned: 242
+- Sections inspected: 2
+
+## Subdirectories
+
+- spaces/101_dday_sm24/environments
+- spaces/101_dday_sm24/outland
+- spaces/101_dday_sm24/water
+
+## Files and other entries
+
+- spaces/101_dday_sm24/00000000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00000006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0000ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00010006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0001ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00020006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0002ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00030006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0003ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00040006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0004ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00050006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0005ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00060006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0006ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/00070006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/0007ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/bordermask.dds — file — .dds
+- spaces/101_dday_sm24/decals.bin — file — .bin
+- spaces/101_dday_sm24/fff90000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff90006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9fffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fff9ffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffa0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffafffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffaffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffb0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbfffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffbffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffc0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcfffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffcffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffd0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdfffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffdffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffe0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffefffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffeffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0000o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0001o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0002o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0003o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0004o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0005o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffff0006o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffff8o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffff9o.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffffao.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffffbo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffffco.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffffdo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/fffffffeo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/ffffffffo.cdata_processed — file — .cdata_processed
+- spaces/101_dday_sm24/flora.xml — file — .xml
+- spaces/101_dday_sm24/flora_scale_map.dds — file — .dds
+- spaces/101_dday_sm24/flora_tint_map.dds — file — .dds
+- spaces/101_dday_sm24/global_am.dds — file — .dds
+- spaces/101_dday_sm24/mmap.dds — file — .dds
+- spaces/101_dday_sm24/overlay.bin — file — .bin
+- spaces/101_dday_sm24/overlay_tint_map.dds — file — .dds
+- spaces/101_dday_sm24/particles.xml — file — .xml
+- spaces/101_dday_sm24/road_map.bin — file — .bin
+- spaces/101_dday_sm24/space.bin — file — .bin
+- spaces/101_dday_sm24/space.settings — file — .settings
+- spaces/101_dday_sm24/trees_tint_map.dds — file — .dds
+
+## Read-only DataSection inspection
+
+### spaces/101_dday_sm24/flora.xml
+
+No scalar values returned.
+
+### spaces/101_dday_sm24/particles.xml
+
+No scalar values returned.
+
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

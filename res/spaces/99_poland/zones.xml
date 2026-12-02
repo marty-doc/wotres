@@ -1,0 +1,12 @@
+<zones.xml>
+    <path>
+        <id>1806496487</id>
+        <name>path</name>
+        <node>
+            <name>99_poland_pbh_z_01</name>
+            <colour>0.200000003 0.800000012 0.400000006 0.5</colour>
+            <id>0x0ff8bbca00000000</id>
+            <transform>51.0556717 0 0 0 20 0 0 0 62.88311 -158.35405 8.1681776 -100.396454</transform>
+        </node>
+    </path>
+</zones.xml>

@@ -1,0 +1,505 @@
+<comp7_equipments.xml>
+    <comp7_aoe_heal>
+        <id>9501</id>
+        <userString>#comp7.artefacts.extend:comp7_aoe_heal/name</userString>
+        <icon>comp7_aoe_heal 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/aoeHeal_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <radius>
+                <exports>vse tooltip</exports>
+            </radius>
+            <heal>
+                <exports>vse tooltip</exports>
+            </heal>
+            <secondaryHealDebuff>
+                <exports>vse tooltip</exports>
+            </secondaryHealDebuff>
+            <tickInterval>
+                <exports>vse tooltip</exports>
+            </tickInterval>
+        </script>
+    </comp7_aoe_heal>
+    <comp7_ally_support>
+        <id>9502</id>
+        <userString>#comp7.artefacts.extend:comp7_ally_support/name</userString>
+        <icon>comp7_ally_support 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/allySupport_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <crewBuff>
+                <exports>vse tooltip</exports>
+            </crewBuff>
+        </script>
+    </comp7_ally_support>
+    <comp7_hunter>
+        <id>9503</id>
+        <userString>#comp7.artefacts.extend:comp7_hunter/name</userString>
+        <icon>comp7_hunter 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/hunter_server</plan>
+                </server>
+                <client>
+                    <plan>comp7Abilities/hunter_client</plan>
+                </client>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <heal>
+                <exports>vse tooltip</exports>
+            </heal>
+            <gunReloadTimeBuff>
+                <exports>vse tooltip</exports>
+            </gunReloadTimeBuff>
+            <tickInterval>
+                <exports>vse tooltip</exports>
+            </tickInterval>
+        </script>
+    </comp7_hunter>
+    <comp7_concentration>
+        <id>9504</id>
+        <userString>#comp7.artefacts.extend:comp7_concentration/name</userString>
+        <icon>comp7_concentration 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/concentration_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <aimingTimeBuff>
+                <exports>vse</exports>
+            </aimingTimeBuff>
+            <shotDispersionFactors>
+                <exports>vse tooltip</exports>
+            </shotDispersionFactors>
+            <clipReloadTimeBoost>
+                <exports>vse tooltip</exports>
+            </clipReloadTimeBoost>
+        </script>
+    </comp7_concentration>
+    <comp7_berserk>
+        <id>9505</id>
+        <userString>#comp7.artefacts.extend:comp7_berserk/name</userString>
+        <icon>comp7_berserk 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/berserk_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <gunReloadTimeBuff>
+                <exports>vse tooltip</exports>
+            </gunReloadTimeBuff>
+            <damageDistance>
+                <exports>vse tooltip</exports>
+            </damageDistance>
+            <shotDispersionFactors>
+                <exports>vse tooltip</exports>
+            </shotDispersionFactors>
+        </script>
+    </comp7_berserk>
+    <comp7_aoe_inspire>
+        <id>9506</id>
+        <userString>#comp7.artefacts.extend:comp7_aoe_inspire/name</userString>
+        <icon>comp7_aoe_inspire 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/aoeInspire_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <crewBuff>
+                <exports>vse tooltip</exports>
+            </crewBuff>
+        </script>
+    </comp7_aoe_inspire>
+    <comp7_redline>
+        <id>9507</id>
+        <userString>#comp7.artefacts.extend:comp7_redline/name</userString>
+        <icon>comp7_redline 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment pointAbility</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <messagePostfix>artillery</messagePostfix>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/redline_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <delay>
+                <exports>vse tooltip</exports>
+            </delay>
+            <radius>
+                <exports>vse tooltip</exports>
+            </radius>
+            <damage>
+                <exports>vse tooltip</exports>
+            </damage>
+            <stunDuration>
+                <exports>vse tooltip</exports>
+            </stunDuration>
+            <fraction>
+                <exports>vse tooltip</exports>
+            </fraction>
+            <areaShow>always</areaShow>
+            <duration>1.0</duration>
+            <areaVisual>content/Interface/TargetPoint/circle_shot_area.visual</areaVisual>
+            <areaUsedPrefab>content/CGFPrefabs/Battle/Consumables/shot_area.prefab</areaUsedPrefab>
+            <areaColor>0xFF25FF25</areaColor>
+            <requireAssists>true</requireAssists>
+            <effects>
+                <action>
+                    <shotEffects>epicArtilleryStrike</shotEffects>
+                    <offsetDeviation>15</offsetDeviation>
+                    <repeatCount>4</repeatCount>
+                    <repeatDelay>0</repeatDelay>
+                    <repeatDelayDeviationPercent>0</repeatDelayDeviationPercent>
+                </action>
+            </effects>
+        </script>
+    </comp7_redline>
+    <comp7_fast_recharge>
+        <id>9508</id>
+        <userString>#comp7.artefacts.extend:comp7_fast_recharge/name</userString>
+        <icon>comp7_fast_recharge 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/fastRecharge_server</plan>
+                </server>
+                <client>
+                    <plan>comp7Abilities/fastRecharge_client</plan>
+                </client>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <gunReloadTimeBuff>
+                <exports>vse tooltip</exports>
+            </gunReloadTimeBuff>
+            <gunTemperatureBuff>
+                <exports>vse tooltip</exports>
+            </gunTemperatureBuff>
+        </script>
+    </comp7_fast_recharge>
+    <comp7_juggernaut>
+        <id>9509</id>
+        <userString>#comp7.artefacts.extend:comp7_juggernaut/name</userString>
+        <icon>comp7_juggernaut 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/juggernaut_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <dmgAbsorb>
+                <exports>vse tooltip</exports>
+            </dmgAbsorb>
+            <enginePowerFactor>
+                <exports>vse tooltip</exports>
+            </enginePowerFactor>
+            <fwMaxSpeedBonus>
+                <exports>vse tooltip</exports>
+            </fwMaxSpeedBonus>
+            <bkMaxSpeedBonus>
+                <exports>vse tooltip</exports>
+            </bkMaxSpeedBonus>
+            <rammingDamageBonus>
+                <exports>vse tooltip</exports>
+            </rammingDamageBonus>
+            <vehicleRotationSpeedFactor>
+                <exports>vse</exports>
+            </vehicleRotationSpeedFactor>
+        </script>
+    </comp7_juggernaut>
+    <comp7_sure_shot>
+        <id>9510</id>
+        <userString>#comp7.artefacts.extend:comp7_sure_shot/name</userString>
+        <icon>comp7_sure_shot 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/sure_shot_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <shotDispersionFactors>
+                <exports>vse tooltip</exports>
+            </shotDispersionFactors>
+            <slvl>
+                <exports>vse tooltip</exports>
+            </slvl>
+            <sdlvl>
+                <exports>vse tooltip</exports>
+            </sdlvl>
+        </script>
+    </comp7_sure_shot>
+    <comp7_sniper>
+        <id>9511</id>
+        <userString>#comp7.artefacts.extend:comp7_sniper/name</userString>
+        <icon>comp7_sniper 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/sniper_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <dispersionFactor>
+                <exports>vse tooltip</exports>
+            </dispersionFactor>
+            <damageDistance>
+                <exports>vse tooltip</exports>
+            </damageDistance>
+            <damageFactors>
+                <exports>vse tooltip</exports>
+            </damageFactors>
+        </script>
+    </comp7_sniper>
+    <comp7_risky_attack>
+        <id>9512</id>
+        <userString>#comp7.artefacts.extend:comp7_risky_attack/name</userString>
+        <icon>comp7_risky_attack 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/riskyAttack_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <healDuration>
+                <exports>vse tooltip</exports>
+            </healDuration>
+            <baseHeal>
+                <exports>vse tooltip</exports>
+            </baseHeal>
+            <extraHealFactor>
+                <exports>vse tooltip</exports>
+            </extraHealFactor>
+            <fwdSpeedBoost>
+                <exports>vse tooltip</exports>
+            </fwdSpeedBoost>
+            <bkwSpeedBoost>
+                <exports>vse tooltip</exports>
+            </bkwSpeedBoost>
+            <enginePowerBuff>
+                <exports>vse tooltip</exports>
+            </enginePowerBuff>
+        </script>
+    </comp7_risky_attack>
+    <comp7_recon>
+        <id>9513</id>
+        <userString>#comp7.artefacts.extend:comp7_recon/name</userString>
+        <icon>comp7_recon 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment pointAbility</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/recon_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <delay>
+                <exports>vse tooltip</exports>
+            </delay>
+            <startupDelay>
+                <exports>vse tooltip</exports>
+            </startupDelay>
+            <radius>
+                <exports>vse tooltip</exports>
+            </radius>
+            <areaVisual>content/Interface/TargetPoint/ReconFlight_02.visual</areaVisual>
+        </script>
+    </comp7_recon>
+    <comp7_aggressive_detection>
+        <id>9514</id>
+        <userString>#comp7.artefacts.extend:comp7_aggressive_detection/name</userString>
+        <icon>comp7_aggressive_detection 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/aggressive_detection_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <visionFactor>
+                <exports>vse tooltip</exports>
+            </visionFactor>
+        </script>
+    </comp7_aggressive_detection>
+    <comp7_march>
+        <id>9515</id>
+        <userString>#comp7.artefacts.extend:comp7_march/name</userString>
+        <icon>comp7_march 0 0</icon>
+        <price>0</price>
+        <notInShop>True</notInShop>
+        <tags>notForSale roleEquipment</tags>
+        <type>battleAbilities</type>
+        <soundNotification>comp_7_ability_ready</soundNotification>
+        <script>
+            <visualScript>
+                <server>
+                    <plan>comp7Abilities/march_server</plan>
+                </server>
+            </visualScript>
+            <cooldownSeconds>
+                <exports>vse</exports>
+            </cooldownSeconds>
+            <duration>
+                <exports>vse tooltip</exports>
+            </duration>
+            <enginePowerBuff>
+                <exports>vse tooltip</exports>
+            </enginePowerBuff>
+            <fwdSpeedBoost>
+                <exports>vse tooltip</exports>
+            </fwdSpeedBoost>
+            <invisibilityFactor>
+                <exports>vse tooltip</exports>
+            </invisibilityFactor>
+        </script>
+    </comp7_march>
+</comp7_equipments.xml>

@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/open_bundle.web", "source_kind": "runtime_repl", "source_name": "open_bundle.web", "source_path": "REPL://module/open_bundle.web", "target_name": "open_bundle.web.w2c_api"}

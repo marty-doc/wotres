@@ -1,0 +1,178 @@
+# VFS directory: vehicles/american
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:53
+- Entries returned: 158
+- Sections inspected: 0
+
+## Subdirectories
+
+- vehicles/american/3dst_shared_textures
+- vehicles/american/a01_t1_cunningham
+- vehicles/american/a02_m2_lt
+- vehicles/american/a03_m3_stuart
+- vehicles/american/a04_m3_grant
+- vehicles/american/a05_m4_sherman
+- vehicles/american/a06_m4a3e8_sherman
+- vehicles/american/a07_t20
+- vehicles/american/a09_t1_hvy
+- vehicles/american/a100_t49
+- vehicles/american/a101_m56
+- vehicles/american/a102_t28_concept
+- vehicles/american/a103_t71e1
+- vehicles/american/a104_m4a3e8a
+- vehicles/american/a106_m48a2_120
+- vehicles/american/a107_t1_hmc
+- vehicles/american/a108_t18_hmc
+- vehicles/american/a109_t56_gmc
+- vehicles/american/a10_m6
+- vehicles/american/a111_t25_pilot
+- vehicles/american/a112_t71e2
+- vehicles/american/a115_chrysler_k
+- vehicles/american/a115_chrysler_k_gf
+- vehicles/american/a116_xm551
+- vehicles/american/a117_t26e5
+- vehicles/american/a117_t26e5_patriot
+- vehicles/american/a118_m4_thunderbolt
+- vehicles/american/a11_t29
+- vehicles/american/a120_m48a5
+- vehicles/american/a121_m26_cologne
+- vehicles/american/a122_ts-5
+- vehicles/american/a123_t78
+- vehicles/american/a124_t54e2
+- vehicles/american/a125_aep_1
+- vehicles/american/a126_pzvi_tiger_ii_capt
+- vehicles/american/a127_tl_1_lpc
+- vehicles/american/a128_concept_1b
+- vehicles/american/a129_t6_medium
+- vehicles/american/a129_t6_medium_mapstraining_dummy_mt_1
+- vehicles/american/a12_t32
+- vehicles/american/a130_super_hellcat
+- vehicles/american/a132_t77
+- vehicles/american/a134_m24e2_superchaffee
+- vehicles/american/a136_t42
+- vehicles/american/a139_m_iii_y
+- vehicles/american/a13_t34_hvy
+- vehicles/american/a13_t34_hvy_bf
+- vehicles/american/a140_astron_rex_105mm
+- vehicles/american/a141_m_iv_y
+- vehicles/american/a142_pawlack_tank
+- vehicles/american/a143_m_v_y
+- vehicles/american/a144_m_vi_y
+- vehicles/american/a144_m_vi_y_cfe_r
+- vehicles/american/a144_m_vi_y_cfe_rc
+- vehicles/american/a145_ts_54
+- vehicles/american/a146_tl_7_120
+- vehicles/american/a147_m_ii_y
+- vehicles/american/a148_convertible_medium_tank_t3
+- vehicles/american/a149_ambt
+- vehicles/american/a14_t30
+- vehicles/american/a150_mbt_b
+- vehicles/american/a151_ts_60
+- vehicles/american/a152_m_project
+- vehicles/american/a152_m_project_2
+- vehicles/american/a153_xm66f
+- vehicles/american/a154_convertible_medium_tank_t3e2
+- vehicles/american/a155_aat60
+- vehicles/american/a156_t54_2022
+- vehicles/american/a158_t832
+- vehicles/american/a159_chrysler_mtc_2
+- vehicles/american/a160_m24_594
+- vehicles/american/a161_armt
+- vehicles/american/a166_h_3
+- vehicles/american/a167_ts_6
+- vehicles/american/a168_xm_57
+- vehicles/american/a169_pattoniii_120
+- vehicles/american/a16_m7_priest
+- vehicles/american/a170_m_vii_y
+- vehicles/american/a171_imt
+- vehicles/american/a173_sherman_crab
+- vehicles/american/a175_ltc_ii
+- vehicles/american/a176_m103_110
+- vehicles/american/a178_spht
+- vehicles/american/a179_black_rock
+- vehicles/american/a17_m37
+- vehicles/american/a182_t803
+- vehicles/american/a183_xm69_hacker
+- vehicles/american/a186_xm94_shadow
+- vehicles/american/a187_ares_75
+- vehicles/american/a188_ares_mtb
+- vehicles/american/a189_ares_90
+- vehicles/american/a18_m41
+- vehicles/american/a190_ares_85
+- vehicles/american/a191_ares_90_c
+- vehicles/american/a192_m4a4_firefly_cfe_a
+- vehicles/american/a194_aht_7
+- vehicles/american/a195_gorilla
+- vehicles/american/a197_jezevec
+- vehicles/american/a198_christie_m1921
+- vehicles/american/a19_t2_lt
+- vehicles/american/a21_t14
+- vehicles/american/a22_m5_stuart
+- vehicles/american/a23_m7_med
+- vehicles/american/a24_t2_med
+- vehicles/american/a25_m2_med
+- vehicles/american/a27_t82
+- vehicles/american/a29_t40
+- vehicles/american/a30_m10_wolverine
+- vehicles/american/a31_m36_slagger
+- vehicles/american/a32_m12
+- vehicles/american/a33_mtls-1g14
+- vehicles/american/a34_m24_chaffee
+- vehicles/american/a35_pershing
+- vehicles/american/a36_sherman_jumbo
+- vehicles/american/a37_m40m43
+- vehicles/american/a38_t92
+- vehicles/american/a39_t28
+- vehicles/american/a40_t95
+- vehicles/american/a41_m18_hellcat
+- vehicles/american/a43_m22_locust
+- vehicles/american/a44_m4a2e4
+- vehicles/american/a45_m6a2e1
+- vehicles/american/a46_t3
+- vehicles/american/a57_m8a1
+- vehicles/american/a58_t67
+- vehicles/american/a62_ram-ii
+- vehicles/american/a63_m46_patton
+- vehicles/american/a63_m46_patton_kr
+- vehicles/american/a64_t25_at
+- vehicles/american/a66_m103
+- vehicles/american/a67_t57_58
+- vehicles/american/a68_t28_prototype
+- vehicles/american/a69_t110e5
+- vehicles/american/a71_t21
+- vehicles/american/a71_t21_mapstraining_dummy_lt_2
+- vehicles/american/a72_t25_2
+- vehicles/american/a72_t25_2_sh
+- vehicles/american/a74_t1_e6
+- vehicles/american/a76_m3_a3
+- vehicles/american/a78_m4_improved
+- vehicles/american/a80_t26_e4_superpershing
+- vehicles/american/a81_t95_e2
+- vehicles/american/a83_t110e4
+- vehicles/american/a85_t110e3
+- vehicles/american/a86_t23e3
+- vehicles/american/a87_m44
+- vehicles/american/a88_m53_55
+- vehicles/american/a89_t54e1
+- vehicles/american/a90_t69
+- vehicles/american/a92_m60
+- vehicles/american/a93_t7_combat_car
+- vehicles/american/a94_t37
+- vehicles/american/a95_t95_e6
+- vehicles/american/a97_m41_bulldog
+- vehicles/american/a99_t92_lt
+- vehicles/american/camouflage
+- vehicles/american/crash_inside
+- vehicles/american/tracks
+
+## Files and other entries
+
+- None reported
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/section2dict", "source_kind": "runtime_repl", "source_name": "section2dict", "source_path": "REPL://module/section2dict", "target_name": "typing"}

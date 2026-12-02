@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/sre_constants", "source_kind": "runtime_repl", "source_name": "sre_constants.error", "source_path": "REPL://module/sre_constants", "target_name": "exceptions.Exception"}

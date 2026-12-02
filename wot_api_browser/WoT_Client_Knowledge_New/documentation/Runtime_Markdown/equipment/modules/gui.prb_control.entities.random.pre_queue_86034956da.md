@@ -1,0 +1,38 @@
+# gui.prb_control.entities.random.pre_queue
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** Equipment and Consumables
+- **Identifier:** REPL://module/gui.prb_control.entities.random.pre_queue
+- **Objects:** 1
+- **Updated:** 2026-12-02 11:15:28
+
+## Objects
+
+### gui.prb_control.entities.random.pre_queue
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/prb_control/entities/random/pre_queue/__init__.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "ctx", 
+    "entity", 
+    "vehicles_watcher"
+  ]
+}
+
+**Additional Topics:** User Interface, Matchmaker and Matchmaking
+
+## Relationships
+
+- gui.prb_control.entities.random.pre_queue - **IMPORTS** -> gui.prb_control.entities.random.pre_queue.entity (Runtime module namespace reference)
+- gui.prb_control.entities.random.pre_queue - **IMPORTS** -> gui.prb_control.entities.random.pre_queue.vehicles_watcher (Runtime module namespace reference)
+- gui.prb_control.entities.random.pre_queue - **IMPORTS** -> gui.prb_control.entities.random.pre_queue.ctx (Runtime module namespace reference)

@@ -1,0 +1,18 @@
+<zones.xml>
+    <path>
+        <id>0x83fe12d500000000</id>
+        <name>path</name>
+        <node>
+            <name>Zone 1</name>
+            <colour>0.200000003 0.800000012 0.400000006 0.5</colour>
+            <id>0x62cdbedf00000000</id>
+            <transform>44.4753075 0 0 0 44.4753075 0 0 0 44.4753075 64.118782 21.0547409 -87.31633</transform>
+        </node>
+        <node>
+            <name>Zone 2</name>
+            <colour>0.200000003 0.800000012 0.400000006 0.5</colour>
+            <id>0x2c5c5ea200000000</id>
+            <transform>123.277786 0 0 0 30.3635979 0 0 0 116.192696 -77.2206268 55.4173698 -462.03363</transform>
+        </node>
+    </path>
+</zones.xml>

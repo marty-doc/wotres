@@ -1,0 +1,278 @@
+# VFS directory: spaces/217_er_alaska
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:05
+- Entries returned: 244
+- Sections inspected: 3
+
+## Subdirectories
+
+- spaces/217_er_alaska/environments
+- spaces/217_er_alaska/outland
+- spaces/217_er_alaska/patches
+- spaces/217_er_alaska/water
+
+## Files and other entries
+
+- spaces/217_er_alaska/00000000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00000007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0000ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00010007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0001ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00020007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0002ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00030007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0003ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00040007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0004ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00050007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0005ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00060007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0006ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/00070007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/0007ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/bordermask.dds — file — .dds
+- spaces/217_er_alaska/decals.bin — file — .bin
+- spaces/217_er_alaska/fff90000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff90007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9fffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fff9ffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffa0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffafffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffaffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffb0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbfffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffbffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffc0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcfffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffcffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffd0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdfffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffdffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffe0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffefffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffeffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0000o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0001o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0002o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0003o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0004o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0005o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0006o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffff0007o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffff9o.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffffao.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffffbo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffffco.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffffdo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/fffffffeo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/ffffffffo.cdata_processed — file — .cdata_processed
+- spaces/217_er_alaska/flora.xml — file — .xml
+- spaces/217_er_alaska/flora_scale_map.dds — file — .dds
+- spaces/217_er_alaska/flora_tint_map.dds — file — .dds
+- spaces/217_er_alaska/global_am.dds — file — .dds
+- spaces/217_er_alaska/mmap.dds — file — .dds
+- spaces/217_er_alaska/mmap_comp7.dds — file — .dds
+- spaces/217_er_alaska/overlay.bin — file — .bin
+- spaces/217_er_alaska/particles.xml — file — .xml
+- spaces/217_er_alaska/road_map.bin — file — .bin
+- spaces/217_er_alaska/space.bin — file — .bin
+- spaces/217_er_alaska/space.settings — file — .settings
+- spaces/217_er_alaska/trees_tint_map.dds — file — .dds
+- spaces/217_er_alaska/zones.xml — file — .xml
+
+## Read-only DataSection inspection
+
+### spaces/217_er_alaska/flora.xml
+
+No scalar values returned.
+
+### spaces/217_er_alaska/particles.xml
+
+No scalar values returned.
+
+### spaces/217_er_alaska/zones.xml
+
+No scalar values returned.
+
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

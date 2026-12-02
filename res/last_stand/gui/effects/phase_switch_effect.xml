@@ -1,0 +1,28 @@
+<phase_switch_effect.xml>
+    <envSwitchDelay>0.2</envSwitchDelay>
+    <timeline>
+        <effectEnd>20</effectEnd>
+    </timeline>
+    <effects>
+        <flashBang>
+            <startKey>start</startKey>
+            <stages>
+                <stage>
+                    <color>1 1 1 0</color>
+                </stage>
+                <stage>
+                    <color>1 1 1 1</color>
+                </stage>
+                <stage>
+                    <color>1 1 1 1</color>
+                </stage>
+                <stage>
+                    <color>0.79 0.87 0.87 0.5</color>
+                </stage>
+                <stage>
+                    <color>0 0 0 0</color>
+                </stage>
+            </stages>
+        </flashBang>
+    </effects>
+</phase_switch_effect.xml>

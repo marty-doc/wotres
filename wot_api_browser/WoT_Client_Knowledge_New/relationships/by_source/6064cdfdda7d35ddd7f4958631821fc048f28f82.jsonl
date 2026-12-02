@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/gui.ingame_help", "source_kind": "runtime_repl", "source_name": "gui.ingame_help", "source_path": "REPL://module/gui.ingame_help", "target_name": "gui.ingame_help.detailed_help_pages"}

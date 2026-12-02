@@ -1,0 +1,212 @@
+# VFS directory: vehicles/italy/tracks
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:53:07
+- Entries returned: 192
+- Sections inspected: 0
+
+## Subdirectories
+
+- None reported
+
+## Files and other entries
+
+- vehicles/italy/tracks/carro_celere_sahariano_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_celere_sahariano_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_celere_sahariano_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_celere_sahariano_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_celere_sahariano_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_celere_sahariano_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_d_assalto_p88_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_l60_40_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_track_am.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_track_anm.dds — file — .dds
+- vehicles/italy/tracks/carro_standart_b_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_track_am.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_track_anm.dds — file — .dds
+- vehicles/italy/tracks/cav_mod_71_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_am.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_anm.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_segment_am.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_segment_anm.dds — file — .dds
+- vehicles/italy/tracks/cc45t_track_segment_gmm.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_am.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_anm.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_segment_am.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_segment_anm.dds — file — .dds
+- vehicles/italy/tracks/cc_56_track_segment_gmm.dds — file — .dds
+- vehicles/italy/tracks/donnola_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/donnola_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/donnola_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/donnola_track_am.dds — file — .dds
+- vehicles/italy/tracks/donnola_track_anm.dds — file — .dds
+- vehicles/italy/tracks/donnola_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_track_am.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_track_anm.dds — file — .dds
+- vehicles/italy/tracks/felice_rl_3dst_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_track_am.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_track_anm.dds — file — .dds
+- vehicles/italy/tracks/fiat_3000_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_track_am.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_track_anm.dds — file — .dds
+- vehicles/italy/tracks/it08_b9bs_3dst_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/lion_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/lion_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/lion_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/lion_track_am.dds — file — .dds
+- vehicles/italy/tracks/lion_track_anm.dds — file — .dds
+- vehicles/italy/tracks/lion_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m15_42_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/m15_42_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m15_42_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m15_42_track_am.dds — file — .dds
+- vehicles/italy/tracks/m15_42_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m15_42_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_track_am.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m43_da_105_25_bassoto_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m45_44_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/m45_44_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m45_44_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/m45_44_track_am.dds — file — .dds
+- vehicles/italy/tracks/m45_44_track_anm.dds — file — .dds
+- vehicles/italy/tracks/m45_44_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/mt10_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/mt10_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/mt10_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/mt10_track_am.dds — file — .dds
+- vehicles/italy/tracks/mt10_track_anm.dds — file — .dds
+- vehicles/italy/tracks/mt10_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p26_40_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/p26_40_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p26_40_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p26_40_track_am.dds — file — .dds
+- vehicles/italy/tracks/p26_40_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p26_40_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_track_am.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p43_bis_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_track_am.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_track_anm.dds — file — .dds
+- vehicles/italy/tracks/p43_ter_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/predatore_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/predatore_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/predatore_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/predatore_track_am.dds — file — .dds
+- vehicles/italy/tracks/predatore_track_anm.dds — file — .dds
+- vehicles/italy/tracks/predatore_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_track_am.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_track_anm.dds — file — .dds
+- vehicles/italy/tracks/premium_mt8_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_track_mat_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_track_mat_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_70_track_mat_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_3dst_whac_2021_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_m_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c45_mod_71_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_c50_mod_66_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_track_am.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_track_anm.dds — file — .dds
+- vehicles/italy/tracks/progetto_cc55_mod_54_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_am.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_anm.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_segment_am.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_segment_anm.dds — file — .dds
+- vehicles/italy/tracks/prototipo_6_track_segment_gmm.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_track_am.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_track_anm.dds — file — .dds
+- vehicles/italy/tracks/rinoceronte_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/serpente_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/serpente_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/serpente_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/serpente_track_am.dds — file — .dds
+- vehicles/italy/tracks/serpente_track_anm.dds — file — .dds
+- vehicles/italy/tracks/serpente_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_am.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_anm.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_segment_am.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_segment_anm.dds — file — .dds
+- vehicles/italy/tracks/smv-cc_mod64_track_segment_gmm.dds — file — .dds
+- vehicles/italy/tracks/toro_segment_track_am.dds — file — .dds
+- vehicles/italy/tracks/toro_segment_track_anm.dds — file — .dds
+- vehicles/italy/tracks/toro_segment_track_gmm.dds — file — .dds
+- vehicles/italy/tracks/toro_track_am.dds — file — .dds
+- vehicles/italy/tracks/toro_track_anm.dds — file — .dds
+- vehicles/italy/tracks/toro_track_gmm.dds — file — .dds
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

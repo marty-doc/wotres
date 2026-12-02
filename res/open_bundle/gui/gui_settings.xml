@@ -1,0 +1,12 @@
+<gui_settings.xml>
+    <openBundleStepsURL>
+        <type>macros</type>
+        <macros>AUTH_REALM</macros>
+        <value>
+            <item>
+                <name>default</name>
+                <type>url</type>
+            </item>
+        </value>
+    </openBundleStepsURL>
+</gui_settings.xml>

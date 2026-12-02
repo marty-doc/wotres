@@ -1,0 +1,151 @@
+# VFS directory: vehicles/british
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:53
+- Entries returned: 131
+- Sections inspected: 0
+
+## Subdirectories
+
+- vehicles/british/camouflage
+- vehicles/british/gb01_medium_mark_i
+- vehicles/british/gb03_cruiser_mk_i
+- vehicles/british/gb04_valentine
+- vehicles/british/gb05_vickers_medium_mk_ii
+- vehicles/british/gb06_vickers_medium_mk_iii
+- vehicles/british/gb07_matilda
+- vehicles/british/gb08_churchill_i
+- vehicles/british/gb09_churchill_vii
+- vehicles/british/gb100_manticore
+- vehicles/british/gb101_fv1066_senlac
+- vehicles/british/gb102_lhmtv
+- vehicles/british/gb103_gsor3301_avr_fs
+- vehicles/british/gb104_gsr_3301_setter
+- vehicles/british/gb105_black_prince_2019
+- vehicles/british/gb106_cobra
+- vehicles/british/gb107_cavalier
+- vehicles/british/gb107_cavalier_sh
+- vehicles/british/gb108_a46
+- vehicles/british/gb109_gsor_1008
+- vehicles/british/gb10_black_prince
+- vehicles/british/gb110_fv4201_chieftain_prototype
+- vehicles/british/gb111_charlemagne
+- vehicles/british/gb112_caliban
+- vehicles/british/gb113_matilda_lvt
+- vehicles/british/gb114_vickers_mbt_mk3
+- vehicles/british/gb115_gonsalo
+- vehicles/british/gb116_harry_hopkins_i
+- vehicles/british/gb11_caernarvon
+- vehicles/british/gb120_concept_no_5
+- vehicles/british/gb121_gsor_1010_fb
+- vehicles/british/gb122_staghound_mk_iii
+- vehicles/british/gb123_gsor_1006_v7
+- vehicles/british/gb124_aec_armoured_car
+- vehicles/british/gb125_saladin
+- vehicles/british/gb126_fsv_scheme_a
+- vehicles/british/gb127_a7e3
+- vehicles/british/gb128_nemesis
+- vehicles/british/gb12_conqueror
+- vehicles/british/gb130_fv225_collector
+- vehicles/british/gb131_crusher
+- vehicles/british/gb132_taurus_cat
+- vehicles/british/gb133_charioteer_mkvii
+- vehicles/british/gb134_gryphon
+- vehicles/british/gb137_cromwell_applique
+- vehicles/british/gb139_fv226_contradictious
+- vehicles/british/gb13_fv215b
+- vehicles/british/gb140_fv224_chopper
+- vehicles/british/gb141_gsor_the_tank
+- vehicles/british/gb142_fv230_canopener
+- vehicles/british/gb143_fv229_contender
+- vehicles/british/gb146_gabler_s_destroyer
+- vehicles/british/gb147_fv4025_contriver
+- vehicles/british/gb148_fv227_conceiver
+- vehicles/british/gb149_centurion_mki_a
+- vehicles/british/gb14_m2
+- vehicles/british/gb150_churchill_vii_a
+- vehicles/british/gb151_headshaker
+- vehicles/british/gb152_at_fv230_breaker
+- vehicles/british/gb154_fv112_puncher
+- vehicles/british/gb155_pike
+- vehicles/british/gb156_black_prince_ii
+- vehicles/british/gb157_fv214t
+- vehicles/british/gb158_executor
+- vehicles/british/gb159_fv4602_victorious
+- vehicles/british/gb15_stuart_i
+- vehicles/british/gb160_a20
+- vehicles/british/gb17_grant_i
+- vehicles/british/gb19_sherman_firefly
+- vehicles/british/gb19_sherman_firefly_mapstraining_dummy_mt_2
+- vehicles/british/gb20_crusader
+- vehicles/british/gb21_cromwell
+- vehicles/british/gb22_comet
+- vehicles/british/gb23_centurion
+- vehicles/british/gb24_centurion_mk3
+- vehicles/british/gb25_loyd_gun_carriage
+- vehicles/british/gb26_birch_gun
+- vehicles/british/gb27_sexton
+- vehicles/british/gb28_bishop
+- vehicles/british/gb29_crusader_5inch
+- vehicles/british/gb30_fv3805
+- vehicles/british/gb31_conqueror_gun
+- vehicles/british/gb32_tortoise
+- vehicles/british/gb33_sentinel_ac_i
+- vehicles/british/gb35_sentinel_ac_iv
+- vehicles/british/gb37_valliant
+- vehicles/british/gb39_universal_carrierqf2
+- vehicles/british/gb40_gun_carrier_churchill
+- vehicles/british/gb41_challenger
+- vehicles/british/gb42_valentine_at
+- vehicles/british/gb44_archer
+- vehicles/british/gb45_achilles_iic
+- vehicles/british/gb48_fv215b_183
+- vehicles/british/gb50_sherman_iii
+- vehicles/british/gb51_excelsior
+- vehicles/british/gb52_a45
+- vehicles/british/gb57_alecto
+- vehicles/british/gb58_cruiser_mk_iii
+- vehicles/british/gb59_cruiser_mk_iv
+- vehicles/british/gb60_covenanter
+- vehicles/british/gb63_tog_ii
+- vehicles/british/gb68_matilda_black_prince
+- vehicles/british/gb69_cruiser_mk_ii
+- vehicles/british/gb70_n_fv4202_105
+- vehicles/british/gb71_at_15a
+- vehicles/british/gb72_at15
+- vehicles/british/gb73_at2
+- vehicles/british/gb74_at8
+- vehicles/british/gb75_at7
+- vehicles/british/gb76_mk_vic
+- vehicles/british/gb77_fv304
+- vehicles/british/gb78_sexton_i
+- vehicles/british/gb79_fv206
+- vehicles/british/gb80_charioteer
+- vehicles/british/gb81_fv4004
+- vehicles/british/gb83_fv4005
+- vehicles/british/gb84_chieftain_mk6
+- vehicles/british/gb85_cromwell_berlin
+- vehicles/british/gb86_centurion_action_x
+- vehicles/british/gb87_chieftain_t95_turret
+- vehicles/british/gb88_t95_chieftain_turret
+- vehicles/british/gb91_super_conqueror
+- vehicles/british/gb92_fv217
+- vehicles/british/gb93_caernarvon_ax
+- vehicles/british/gb94_centurion_mk5-1_raac
+- vehicles/british/gb95_ekins_firefly_m4a4
+- vehicles/british/gb96_excalibur
+- vehicles/british/gb97_chimera
+- vehicles/british/gb98_t95_fv4201_chieftain
+- vehicles/british/gb99_turtle_mk1
+- vehicles/british/tracks
+
+## Files and other entries
+
+- None reported
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

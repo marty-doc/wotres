@@ -1,0 +1,269 @@
+# VFS directory: particles/eff_sequence
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:57
+- Entries returned: 250
+- Sections inspected: 0
+
+## Subdirectories
+
+- particles/eff_sequence/grinch
+- particles/eff_sequence/halloween
+- particles/eff_sequence/last_stand
+- particles/eff_sequence/onboarding
+- particles/eff_sequence/random_events
+- particles/eff_sequence/storymode
+- particles/eff_sequence/vdsm25
+
+## Files and other entries
+
+- particles/eff_sequence/02_malinovka_malina_bird_wedge.seq — file — .seq
+- particles/eff_sequence/101_dday_windmill_01.seq — file — .seq
+- particles/eff_sequence/105_effsfx_aerial_bombing.seq — file — .seq
+- particles/eff_sequence/105_effsfx_airplane_damagehit_far.seq — file — .seq
+- particles/eff_sequence/105_effsfx_airplane_explosion.seq — file — .seq
+- particles/eff_sequence/105_effsfx_airplane_explosion_far.seq — file — .seq
+- particles/eff_sequence/105_effsfx_airplane_fire_trail.seq — file — .seq
+- particles/eff_sequence/105_effsfx_airplane_hit_building.seq — file — .seq
+- particles/eff_sequence/105_effsfx_attack_airplane_bf109g.seq — file — .seq
+- particles/eff_sequence/105_effsfx_attack_airplane_bf109g_long.seq — file — .seq
+- particles/eff_sequence/105_effsfx_attack_airplane_yak3.seq — file — .seq
+- particles/eff_sequence/105_effsfx_attack_airplane_yak3_long.seq — file — .seq
+- particles/eff_sequence/105_effsfx_boat_explosion.seq — file — .seq
+- particles/eff_sequence/105_effsfx_building_bomb_explosion.seq — file — .seq
+- particles/eff_sequence/105_effsfx_flak88_fire.seq — file — .seq
+- particles/eff_sequence/105_effsfx_flak_midair_bursts.seq — file — .seq
+- particles/eff_sequence/105_effsfx_flakvierling38_fire.seq — file — .seq
+- particles/eff_sequence/105_effsfx_il2_2_fire_trail.seq — file — .seq
+- particles/eff_sequence/105_effsfx_rocket_trail.seq — file — .seq
+- particles/eff_sequence/105_effsfx_water_explosion.seq — file — .seq
+- particles/eff_sequence/105_germany_boats_destr_01.seq — file — .seq
+- particles/eff_sequence/105_germany_boats_destr_02.seq — file — .seq
+- particles/eff_sequence/105_germany_boats_destr_03.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_flightsounds.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_01_collide_01_02.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_01_crash_01.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_01_success.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_02_crash_01.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_02_success.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_03_crash_01.seq — file — .seq
+- particles/eff_sequence/105_germany_bomber_row_03_success.seq — file — .seq
+- particles/eff_sequence/105_germany_bombs_building_01.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_01.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_02.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_03.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_04.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_05.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_06.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_07.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_08.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_09.seq — file — .seq
+- particles/eff_sequence/105_germany_dogfight_10.seq — file — .seq
+- particles/eff_sequence/105_germany_flak_fire_all.seq — file — .seq
+- particles/eff_sequence/105_germany_il2_fly_damage_02.seq — file — .seq
+- particles/eff_sequence/105_germany_il2_vs_bg109g.seq — file — .seq
+- particles/eff_sequence/105_germany_outlandfire.seq — file — .seq
+- particles/eff_sequence/105_germany_outlandfire_01.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_01_crash_01.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_01_crash_02.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_01_crash_03.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_01_success.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_02_success.seq — file — .seq
+- particles/eff_sequence/105_germany_w2_bomber_row_03_sucess.seq — file — .seq
+- particles/eff_sequence/114_czech_expl_outland.seq — file — .seq
+- particles/eff_sequence/120_graf_zeppelin_outlandsplash.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_explosion.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_fire_trail.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_hit_building.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_shiphit.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_waterhit.seq — file — .seq
+- particles/eff_sequence/121_effsfx_airplane_waterhit_02.seq — file — .seq
+- particles/eff_sequence/121_effsfx_antiaircraft_attack_big_area.seq — file — .seq
+- particles/eff_sequence/121_effsfx_antiaircraft_attack_small_area.seq — file — .seq
+- particles/eff_sequence/121_effsfx_attack_airplane_01.seq — file — .seq
+- particles/eff_sequence/121_effsfx_attack_airplane_02.seq — file — .seq
+- particles/eff_sequence/121_effsfx_attack_airplane_long.seq — file — .seq
+- particles/eff_sequence/121_effsfx_bunker150mm_fire.seq — file — .seq
+- particles/eff_sequence/121_effsfx_cannon_waterhit_01.seq — file — .seq
+- particles/eff_sequence/121_effsfx_cannon_waterhit_02.seq — file — .seq
+- particles/eff_sequence/121_effsfx_flakvierling38_fire.seq — file — .seq
+- particles/eff_sequence/121_effsfx_water_explosion.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_airplane_takeoff.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_bunker150mm_fire.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_cannon_waterhit.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_cannon_waterhit_coastline.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_02.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_03.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_04.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_05.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_06.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_07.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_dogfight_08.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_foam_scroll_2.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_outland_ship_01.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_outland_ship_02.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_outland_ship_03.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_outland_ship_04.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_attack_01.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_attack_02.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_attack_03.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_attack_04.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_attack_05.seq — file — .seq
+- particles/eff_sequence/121_lost_paradise_ship_wave.seq — file — .seq
+- particles/eff_sequence/121_water_debris.seq — file — .seq
+- particles/eff_sequence/127_japort_boat_rot_02.seq — file — .seq
+- particles/eff_sequence/127_japort_boat_rot_03.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_01.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_02.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_03.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_01.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_01_fwd.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_02.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_02_fwd.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_03.seq — file — .seq
+- particles/eff_sequence/127_japort_bunker_light_glow_03_fwd.seq — file — .seq
+- particles/eff_sequence/127_japort_seagull.seq — file — .seq
+- particles/eff_sequence/127_japort_seagull_02.seq — file — .seq
+- particles/eff_sequence/127_japort_vari_smoke.seq — file — .seq
+- particles/eff_sequence/127_japort_vari_smoke_thin.seq — file — .seq
+- particles/eff_sequence/128_last_frontier_v_mill.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_beachsplash_root.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_desert_water_splash_01.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_01.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_02.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_03.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_04.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_05.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_06.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_07.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_08.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_09.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_10.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dogfight_null.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_dowe_mosque.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_eagle.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_outland_ship_01b.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_outland_ship_02.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_refinery_01.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_refinery_02.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_refinery_03.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_seagull.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_seagulls.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_pipe_large_01.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_pipe_large_02.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_pipe_large_04.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_spray_large.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_spray_medium.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_steam_spray_small.seq — file — .seq
+- particles/eff_sequence/210_bf_epic_train_01.seq — file — .seq
+- particles/eff_sequence/210_effsfx_attack_airplane_01.seq — file — .seq
+- particles/eff_sequence/250_br_battle_beam.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_01.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_02.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_03.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_04.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_05.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_06_bridge.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_07_bridge.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_07_bridges.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_08_bridge.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_09_bridge.seq — file — .seq
+- particles/eff_sequence/251_br_falling_dust_cran_ani_01.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_01.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_02.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_03.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_04.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_06.seq — file — .seq
+- particles/eff_sequence/251_br_rockfall_08.seq — file — .seq
+- particles/eff_sequence/252_br_crowns.seq — file — .seq
+- particles/eff_sequence/252_br_geysers.seq — file — .seq
+- particles/eff_sequence/252_br_geysers_01.seq — file — .seq
+- particles/eff_sequence/252_br_lamp_bunker.seq — file — .seq
+- particles/eff_sequence/252_br_lightning_hit_bunker_02.seq — file — .seq
+- particles/eff_sequence/252_br_lightning_hit_tower_01.seq — file — .seq
+- particles/eff_sequence/252_br_rocksplash_02_s.seq — file — .seq
+- particles/eff_sequence/252_br_rocksplashe_root.seq — file — .seq
+- particles/eff_sequence/252_br_rocksplashe_root_02.seq — file — .seq
+- particles/eff_sequence/252_br_rocksplashe_root_03.seq — file — .seq
+- particles/eff_sequence/252_br_seagull_02.seq — file — .seq
+- particles/eff_sequence/252_br_seagulls.seq — file — .seq
+- particles/eff_sequence/252_br_steams_02.seq — file — .seq
+- particles/eff_sequence/252_br_steams_03.seq — file — .seq
+- particles/eff_sequence/252_br_thunderstorm.seq — file — .seq
+- particles/eff_sequence/aoe_airstrike_il2_01.seq — file — .seq
+- particles/eff_sequence/h26_br_lamp.seq — file — .seq
+- particles/eff_sequence/h33_bottom_lights_monolith.seq — file — .seq
+- particles/eff_sequence/h33_cameraflight_lights_idle.seq — file — .seq
+- particles/eff_sequence/h33_default_lights_idle.seq — file — .seq
+- particles/eff_sequence/h33_electricity_monolith.seq — file — .seq
+- particles/eff_sequence/h33_monolith_box_active.seq — file — .seq
+- particles/eff_sequence/h_original_lights_playertank_sh.seq — file — .seq
+- particles/eff_sequence/h_platoon_counter_lights_l_fadeout_sh.seq — file — .seq
+- particles/eff_sequence/h_platoon_counter_lights_lr_l_fadeout_sh.seq — file — .seq
+- particles/eff_sequence/h_platoon_counter_lights_lr_sh.seq — file — .seq
+- particles/eff_sequence/h_platoon_counter_lights_r_fadein_sh.seq — file — .seq
+- particles/eff_sequence/h_platoon_counter_lights_r_sh.seq — file — .seq
+- particles/eff_sequence/h_platoonlighting_sh.ssm — file — .ssm
+- particles/eff_sequence/h_v4_carriage_wheel.seq — file — .seq
+- particles/eff_sequence/h_v4_containerhandler_02.seq — file — .seq
+- particles/eff_sequence/h_v4_containerhandler_02_01.seq — file — .seq
+- particles/eff_sequence/h_v4_custom_electricalpanels_02.seq — file — .seq
+- particles/eff_sequence/h_v4_custom_electricalpanels_08.seq — file — .seq
+- particles/eff_sequence/h_v4_custom_glare.seq — file — .seq
+- particles/eff_sequence/h_v4_customizationhangar_04_slow.seq — file — .seq
+- particles/eff_sequence/h_v4_electricalpanels_02.seq — file — .seq
+- particles/eff_sequence/h_v4_electricalpanels_07.seq — file — .seq
+- particles/eff_sequence/h_v4_electricalpanels_13.seq — file — .seq
+- particles/eff_sequence/h_v4_godrays_02.seq — file — .seq
+- particles/eff_sequence/h_v4_householdappliance_04.seq — file — .seq
+- particles/eff_sequence/h_v4_lamp_green.seq — file — .seq
+- particles/eff_sequence/h_v4_lamp_red.seq — file — .seq
+- particles/eff_sequence/h_v4_lamps_05.seq — file — .seq
+- particles/eff_sequence/h_v4_lamps_06.seq — file — .seq
+- particles/eff_sequence/h_v4_lamps_06_under_tank.seq — file — .seq
+- particles/eff_sequence/h_v4_roofset.seq — file — .seq
+- particles/eff_sequence/h_v4_screen_anim.seq — file — .seq
+- particles/eff_sequence/h_v4_sodamachine_01.seq — file — .seq
+- particles/eff_sequence/h_v4_sodamachine_02.seq — file — .seq
+- particles/eff_sequence/h_v4_steel_boiler.seq — file — .seq
+- particles/eff_sequence/h_v4_tankmachine_01_buttons.seq — file — .seq
+- particles/eff_sequence/h_v4_tilter_03_2.seq — file — .seq
+- particles/eff_sequence/h_v4_transporter.seq — file — .seq
+- particles/eff_sequence/h_v4_windows_cosycorner.seq — file — .seq
+- particles/eff_sequence/h_v4_windows_left.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_1_idle_master.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_1_idle_master_2.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_idle.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_idle_2.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_idle_master_2.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_01_rounds_idle.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_02_1_idle.seq — file — .seq
+- particles/eff_sequence/hpm_015_computer_02_idle.seq — file — .seq
+- particles/eff_sequence/hpm_016_hangardetails_13.seq — file — .seq
+- particles/eff_sequence/hpm_electricalpanels_02.seq — file — .seq
+- particles/eff_sequence/hpm_electricalpanels_04.seq — file — .seq
+- particles/eff_sequence/hpm_electricalpanels_08_01.seq — file — .seq
+- particles/eff_sequence/hpm_electricalpanels_13.seq — file — .seq
+- particles/eff_sequence/hpm_lamps_06_01.seq — file — .seq
+- particles/eff_sequence/null_01s.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_bombs_building_01.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_bombs_building_04.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_dogfight_04.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_dogfight_05.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_flak_tower.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_spyplane_left.seq — file — .seq
+- particles/eff_sequence/se20_08_ruinberg_spyplane_right.seq — file — .seq
+- particles/eff_sequence/se20_anti_aircraft_double_shot_01.seq — file — .seq
+- particles/eff_sequence/se20_effsfx_attack_airplane_bf109g.seq — file — .seq
+- particles/eff_sequence/se20_effsfx_attack_airplane_bf109g_long.seq — file — .seq
+- particles/eff_sequence/se20_effsfx_attack_airplane_yak3.seq — file — .seq
+- particles/eff_sequence/se20_squadron_02.seq — file — .seq
+- particles/eff_sequence/sweden_geyser_1.seq — file — .seq
+- particles/eff_sequence/sweden_geyser_idle.seq — file — .seq
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

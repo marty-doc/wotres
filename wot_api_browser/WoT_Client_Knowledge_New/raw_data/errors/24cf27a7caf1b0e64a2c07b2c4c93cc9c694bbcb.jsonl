@@ -1,0 +1,1 @@
+{"category": "REPL_LIMIT", "coverage": "NEEDS_REVIEW", "error": "Module reached MAX_REPL_OBJECTS_PER_MODULE=350.", "evidence": "UNKNOWN", "target": "gui.Scaleform.daapi.view.lobby.hangar.hangar_cm_handlers"}

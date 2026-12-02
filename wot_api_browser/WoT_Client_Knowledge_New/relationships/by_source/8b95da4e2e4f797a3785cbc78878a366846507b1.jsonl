@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/nations", "source_kind": "runtime_repl", "source_name": "nations.Alliances", "source_path": "REPL://module/nations", "target_name": "__builtin__.object"}

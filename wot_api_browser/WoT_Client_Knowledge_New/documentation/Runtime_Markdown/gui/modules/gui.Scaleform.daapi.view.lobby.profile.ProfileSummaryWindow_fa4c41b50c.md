@@ -1,0 +1,1841 @@
+# gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** User Interface
+- **Identifier:** REPL://module/gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow
+- **Objects:** 88
+- **Updated:** 2026-12-02 11:01:44
+
+## Objects
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/Scaleform/daapi/view/lobby/profile/ProfileSummaryWindow.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 20, 
+  "attribute_names": [
+    "ClanEmblemsHelper", 
+    "ClanInfo", 
+    "ClanListener", 
+    "PROFILE", 
+    "ProfileSummaryWindow", 
+    "ProfileSummaryWindowMeta", 
+    "TOOLTIPS", 
+    "_ms", 
+    "absolute_import", 
+    "adisp_process", 
+    "backport", 
+    "getClanRoleString", 
+    "shared_events", 
+    "text_styles"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 15, 
+  "attribute_names": [
+    "_ClanEmblemsHelper__default", 
+    "_ClanEmblemsHelper__makeRequest", 
+    "getDefaultClanEmblem", 
+    "onClanEmblem128x128Received", 
+    "onClanEmblem16x16Received", 
+    "onClanEmblem256x256Received", 
+    "onClanEmblem32x32Received", 
+    "onClanEmblem64x64Received", 
+    "requestClanEmblem128x128", 
+    "requestClanEmblem16x16", 
+    "requestClanEmblem256x256", 
+    "requestClanEmblem32x32", 
+    "requestClanEmblem64x64"
+  ], 
+  "bases": [
+    "gui.shared.image_helper.ImageHelper"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper._ClanEmblemsHelper__makeRequest
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, size, handler)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.getDefaultClanEmblem
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, size)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem128x128Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem16x16Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem256x256Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem32x32Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem64x64Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem128x128
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem16x16
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem256x256
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem32x32
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem64x64
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "getClanAbbrev", 
+    "getClanName", 
+    "getJoiningTime", 
+    "getMembersFlags"
+  ], 
+  "bases": [
+    "gui.clans.clan_cache.ClanInfo"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getClanAbbrev
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getClanName
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getJoiningTime
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getMembersFlags
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "settingsCore", 
+    "startClanListening", 
+    "stopClanListening", 
+    "webCtrl"
+  ], 
+  "bases": [
+    "gui.clans.interfaces.IClanListener"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener.startClanListening
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener.stopClanListening
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 697, 
+  "attribute_names": [
+    "PROFILE_DROPDOWN_BATTLESTYPE", 
+    "PROFILE_DROPDOWN_EXISTENCE", 
+    "PROFILE_DROPDOWN_LABELS_ALL", 
+    "PROFILE_DROPDOWN_LABELS_BATTLEROYALESOLO", 
+    "PROFILE_DROPDOWN_LABELS_BATTLEROYALESQUAD", 
+    "PROFILE_DROPDOWN_LABELS_CLAN", 
+    "PROFILE_DROPDOWN_LABELS_COMP7", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_ARCHIVE_DRAGON", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_ARCHIVE_GRIFFIN", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_ARCHIVE_MANTICORE", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_ARCHIVE_PEGASUS", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_SEASON_1", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_SEASON_2", 
+    "PROFILE_DROPDOWN_LABELS_COMP7_SEASON_3", 
+    "PROFILE_DROPDOWN_LABELS_ENUM", 
+    "PROFILE_DROPDOWN_LABELS_EPICRANDOM", 
+    "PROFILE_DROPDOWN_LABELS_FALLOUT", 
+    "PROFILE_DROPDOWN_LABELS_FORTIFICATIONS", 
+    "PROFILE_DROPDOWN_LABELS_FORTIFICATIONS_BATTLES", 
+    "PROFILE_DROPDOWN_LABELS_FORTIFICATIONS_SORTIES", 
+    "PROFILE_DROPDOWN_LABELS_HISTORICAL", 
+    "PROFILE_DROPDOWN_LABELS_RANDOM", 
+    "PROFILE_DROPDOWN_LABELS_RANKED", 
+    "PROFILE_DROPDOWN_LABELS_RANKED_10X10", 
+    "PROFILE_DROPDOWN_LABELS_STATICTEAM", 
+    "PROFILE_DROPDOWN_LABELS_STATICTEAM_SEASON", 
+    "PROFILE_DROPDOWN_LABELS_TEAM", 
+    "PROFILE_PARAMS_TOOLTIP_ACHIEVEMENTSCOUNT", 
+    "PROFILE_PARAMS_TOOLTIP_ACHIEVEMENTSCOUNT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_ACHIEVEMENTSCOUNT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_ARMORUSING", 
+    "PROFILE_PARAMS_TOOLTIP_ARMORUSING_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_ARMORUSING_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTOTHER", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTOTHER_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTOTHER_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTSELF", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTSELF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_ASSISTEDSTUNDAMAGE_SHORTSELF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTOTHER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTOTHER_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTOTHER_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF_COMP7", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF_COMP7_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF_COMP7_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDDAMAGE_SHORTSELF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTOTHER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTOTHER_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTOTHER_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTSELF", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTSELF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_COMP7_SHORTSELF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTOTHER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTOTHER_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTOTHER_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTSELF", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTSELF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGASSISTEDSTUNDAMAGE_SHORTSELF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES_COMP7", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES_COMP7_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES_COMP7_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDESTROYEDVEHICLES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES_COMP7", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES_COMP7_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES_COMP7_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDETECTEDENEMIES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDMG_SHORT", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDMG_SHORT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGDMG_SHORT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEXP", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEXP_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEXP_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEX_SHORT", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEX_SHORT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGEX_SHORT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGHEALTHREPAIR", 
+    "PROFILE_PARAMS_TOOLTIP_AVGHEALTHREPAIR_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGHEALTHREPAIR_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPOICAPTURED", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPOICAPTURED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPOICAPTURED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPRESTIGEPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPRESTIGEPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGPRESTIGEPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGRECEIVEDDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_AVGRECEIVEDDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGRECEIVEDDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGROLESKILLUSED", 
+    "PROFILE_PARAMS_TOOLTIP_AVGROLESKILLUSED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGROLESKILLUSED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER_COMP7", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER_COMP7_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER_COMP7_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGSTUNNUMBER_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_AVGVICTORYPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_AVGVICTORYPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_AVGVICTORYPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BATTLESCOUNT", 
+    "PROFILE_PARAMS_TOOLTIP_BATTLESCOUNT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BATTLESCOUNT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGELEVEL", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGELEVEL_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGELEVEL_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGERANK", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGERANK_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVERAGERANK_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVGDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVGDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRAVGDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRBATTLESCOUNT", 
+    "PROFILE_PARAMS_TOOLTIP_BRBATTLESCOUNT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRBATTLESCOUNT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXEXP", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXEXP_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXEXP_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXFRAGS", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXFRAGS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRMAXFRAGS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_BRWINS", 
+    "PROFILE_PARAMS_TOOLTIP_BRWINS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_BRWINS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_CAPTUREPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_CAPTUREPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_CAPTUREPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_CLAN_SUMMARYDAMAGECOEFFICIENT", 
+    "PROFILE_PARAMS_TOOLTIP_CLAN_SUMMARYDAMAGECOEFFICIENT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_CLAN_SUMMARYDAMAGECOEFFICIENT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DAMAGECOEFF", 
+    "PROFILE_PARAMS_TOOLTIP_DAMAGECOEFF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DAMAGECOEFF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DESTROYCOEFF", 
+    "PROFILE_PARAMS_TOOLTIP_DESTROYCOEFF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DESTROYCOEFF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_ARMORUSING", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_ARMORUSING_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_ARMORUSING_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDESTROYEDVEHICLES", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDESTROYEDVEHICLES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDESTROYEDVEHICLES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDESTROYEDVEHICLES_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDESTROYEDVEHICLES_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDMG_SHORT", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDMG_SHORT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDMG_SHORT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDMG_SHORT_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGDMG_SHORT_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGRECEIVEDDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGRECEIVEDDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_AVGRECEIVEDDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_BATTLESCOUNT", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_BATTLESCOUNT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_BATTLESCOUNT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DAMAGECOEFF", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DAMAGECOEFF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DAMAGECOEFF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DAMAGECOEFF_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DAMAGECOEFF_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DESTROYCOEFF", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DESTROYCOEFF_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DESTROYCOEFF_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DESTROYCOEFF_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_DESTROYCOEFF_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_HITS", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_HITS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_HITS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDAMAGE_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDAMAGE_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDESTROYED", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDESTROYED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDESTROYED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDESTROYED_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_MAXDESTROYED_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_WINS", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_WINS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DIF_FALLOUT_WINS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_DROPPEDCAPTUREPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_DROPPEDCAPTUREPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_DROPPEDCAPTUREPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSABSORBED", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSABSORBED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSABSORBED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSDELIVERED", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSDELIVERED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FLAGSDELIVERED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLESWINS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLESWINS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLES_ATTACKS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLES_ATTACKS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLES_DEFENCES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTBATTLES_DEFENCES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIES_AVGRESOURCES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIES_AVGRESOURCES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIES_TOTALRESOURCES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIES_TOTALRESOURCES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIEWINS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORTSORTIEWINS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLES", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLESWINSEFFICIENCY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLESWINSEFFICIENCY_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLESWINSEFFICIENCY_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_BATTLES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_LOOTING_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_LOOTING_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_RESOURCE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_RESOURCE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIE", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIEWINSEFFICIENCY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIEWINSEFFICIENCY_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIEWINSEFFICIENCY_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_FORT_SORTIE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_HITS", 
+    "PROFILE_PARAMS_TOOLTIP_HITS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_HITS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_KDR", 
+    "PROFILE_PARAMS_TOOLTIP_KDR_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_KDR_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MARKOFMASTERY", 
+    "PROFILE_PARAMS_TOOLTIP_MARKOFMASTERYDISABLED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MARKOFMASTERYDISABLED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MARKOFMASTERY_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MARKOFMASTERY_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE_VEHICLE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDAMAGE_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED_VEHICLE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXDESTROYED_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT_VEHICLE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEQUIPMENTDAMAGEDEALT_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXPDISABLED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXPDISABLED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP_VEHICLE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXEXP_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR_VEHICLE", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXHEALTHREPAIR_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXPRESTIGEPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_MAXPRESTIGEPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXPRESTIGEPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXPRESTIGEPOINTS_VEHICLE_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXPRESTIGEPOINTS_VEHICLE_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXVICTORYPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_MAXVICTORYPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXVICTORYPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXWINPOINTS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXWINPOINTS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_MAXWINSERIES", 
+    "PROFILE_PARAMS_TOOLTIP_MAXWINSERIES_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_MAXWINSERIES_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_POICAPTURED", 
+    "PROFILE_PARAMS_TOOLTIP_POICAPTURED_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_POICAPTURED_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_RANKED_AVGFRAGS", 
+    "PROFILE_PARAMS_TOOLTIP_RANKED_AVGFRAGS_BODY", 
+    "PROFILE_PARAMS_TOOLTIP_RANKED_AVGFRAGS_HEADER", 
+    "PROFILE_PARAMS_TOOLTIP_RANKED_AVGPOINTS", 
+    "PROFILE_PARAMS_TOOLTIP_RANKED_AVGPOINTS_BODY"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE.get_ranked_season_lbl
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, season)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE.profile_dropdown_labels
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 14, 
+  "attribute_names": [
+    "_dispose", 
+    "_getClanBtnParams", 
+    "_populate", 
+    "_receiveRating", 
+    "_requestClanInfo", 
+    "getGlobalRating", 
+    "onAccountClanInfoReceived", 
+    "onAccountClanProfileChanged", 
+    "onClanEmblem32x32Received", 
+    "onClanEnableChanged", 
+    "openClanStatistic"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.meta.ProfileSummaryWindowMeta.ProfileSummaryWindowMeta", 
+    "gui.shared.view_helpers.emblems.ClanEmblemsHelper", 
+    "gui.clans.clan_helpers.ClanListener"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._dispose
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._getClanBtnParams
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, isVisible)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._populate
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._receiveRating
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (*args, **kwargs)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._requestClanInfo
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.getGlobalRating
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, databaseID)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onAccountClanInfoReceived
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, info)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onAccountClanProfileChanged
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, profile)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onClanEmblem32x32Received
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, clanDbID, emblem)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onClanEnableChanged
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, enabled)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.openClanStatistic
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 5, 
+  "attribute_names": [
+    "as_setClanDataS", 
+    "as_setClanEmblemS", 
+    "openClanStatistic"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.lobby.profile.ProfileSummary.ProfileSummary"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.as_setClanDataS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, data)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.as_setClanEmblemS
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self, source)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.openClanStatistic
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (self)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 4800, 
+  "attribute_names": [
+    "ACCOUNTCOMPLETIONHANGAR_SIMPLE_TEXT", 
+    "ACCOUNTCOMPLETIONHANGAR_SIMPLE_TITLE", 
+    "ACCOUNTCOMPLETION_EMAIL_TITLETOOLTIP", 
+    "ACHIEVEMENT_ACHIEVEDON", 
+    "ACHIEVEMENT_ACTION_UNAVAILABLE_DESCR", 
+    "ACHIEVEMENT_ACTION_UNAVAILABLE_TITLE", 
+    "ACHIEVEMENT_ALLACHIEVEMENTS", 
+    "ACHIEVEMENT_ATTR_COUNTER_HEADER", 
+    "ACHIEVEMENT_ATTR_DEGREE_HEADER", 
+    "ACHIEVEMENT_ATTR_RECORD_HEADER", 
+    "ACHIEVEMENT_ATTR_SMALL_HEADER", 
+    "ACHIEVEMENT_ATTR_VEHICLERECORD_HEADER", 
+    "ACHIEVEMENT_CLOSETORECORD", 
+    "ACHIEVEMENT_CURRENTDEGREE", 
+    "ACHIEVEMENT_CUSTOM_NOTENOUGH", 
+    "ACHIEVEMENT_HISTORYDESCRIPTIONHEADER", 
+    "ACHIEVEMENT_ISNOTINDOSSIER", 
+    "ACHIEVEMENT_MARKSONGUNCOUNT", 
+    "ACHIEVEMENT_MARKSONGUN_NOTINDOSSIER", 
+    "ACHIEVEMENT_NEWRECORD", 
+    "ACHIEVEMENT_PARAMS_ACHIEVESLEFT", 
+    "ACHIEVEMENT_PARAMS_BATTLESLEFT", 
+    "ACHIEVEMENT_PARAMS_CAPTUREPOINTSLEFT", 
+    "ACHIEVEMENT_PARAMS_DAMAGELEFT", 
+    "ACHIEVEMENT_PARAMS_DROPPOINTSLEFT", 
+    "ACHIEVEMENT_PARAMS_FORTDEFRESLEFT", 
+    "ACHIEVEMENT_PARAMS_HEROESLEFT", 
+    "ACHIEVEMENT_PARAMS_LEFT1", 
+    "ACHIEVEMENT_PARAMS_LEFT2", 
+    "ACHIEVEMENT_PARAMS_LEFT3", 
+    "ACHIEVEMENT_PARAMS_LEFT4", 
+    "ACHIEVEMENT_PARAMS_MAXAIMERSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXDEATHTRACKWINSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXDIEHARDSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXEFC2016WINSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXINVINCIBLESERIES", 
+    "ACHIEVEMENT_PARAMS_MAXKILLINGSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXPIERCINGSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXRELIABLECOMRADESERIES", 
+    "ACHIEVEMENT_PARAMS_MAXSNIPERSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXTACTICALBREAKTHROUGHSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXVICTORYMARCHSERIES", 
+    "ACHIEVEMENT_PARAMS_MAXWFC2014WINSERIES", 
+    "ACHIEVEMENT_PARAMS_NO_CLASS_ACHIEVEMENT_LEFT", 
+    "ACHIEVEMENT_PARAMS_PAIRWINSLEFT", 
+    "ACHIEVEMENT_PARAMS_QUESTSLEFT", 
+    "ACHIEVEMENT_PARAMS_RECRUITSLEFT", 
+    "ACHIEVEMENT_PARAMS_STEPSLEFT", 
+    "ACHIEVEMENT_PARAMS_TANKWOMENLEFT", 
+    "ACHIEVEMENT_PARAMS_VEHICLES", 
+    "ACHIEVEMENT_PARAMS_VEHICLESLEFT", 
+    "ACHIEVEMENT_PARAMS_VEHICLESTAKEPART", 
+    "ACHIEVEMENT_PARAMS_VEHICLESTOBUY", 
+    "ACHIEVEMENT_PARAMS_VEHICLESTOHAVEINGARAGE", 
+    "ACHIEVEMENT_PARAMS_VEHICLESTOKILL", 
+    "ACHIEVEMENT_PARAMS_VEHICLESTORESEARCH", 
+    "ACHIEVEMENT_PARAMS_WINPOINTSLEFT", 
+    "ACHIEVEMENT_PARAMS_WINSLEFT", 
+    "ACHIEVEMENT_RECORDONVEHICLE", 
+    "ACTIONPRICE_ACTIONNAME", 
+    "ACTIONPRICE_ACTIONNAMESLOT", 
+    "ACTIONPRICE_BODY", 
+    "ACTIONPRICE_BODY_FRONTLINE", 
+    "ACTIONPRICE_BODY_FRONTLINE_WITH_SSE", 
+    "ACTIONPRICE_BODY_SLOT", 
+    "ACTIONPRICE_BUYPRICE_ACTIONPRICE", 
+    "ACTIONPRICE_BUYPRICE_DEFAULTPRICE", 
+    "ACTIONPRICE_CHANGEPRICE_BODY", 
+    "ACTIONPRICE_CHANGEPRICE_HEADER", 
+    "ACTIONPRICE_EXCHANGE_BODY", 
+    "ACTIONPRICE_EXCHANGE_CURRENCYOR", 
+    "ACTIONPRICE_EXCHANGE_HEADER", 
+    "ACTIONPRICE_FORACTION", 
+    "ACTIONPRICE_HEADER", 
+    "ACTIONPRICE_RENTCOMPENSATION", 
+    "ACTIONPRICE_RENTPRICE_1DAY", 
+    "ACTIONPRICE_RENTPRICE_3DAY", 
+    "ACTIONPRICE_RENTPRICE_DAYS", 
+    "ACTIONPRICE_RENTPRICE_DEFAULTPRICE", 
+    "ACTIONPRICE_SELL_BODY", 
+    "ACTIONPRICE_SELL_BODY_SIMPLE", 
+    "ACTIONPRICE_SELL_HEADER", 
+    "ACTIONPRICE_SELL_TYPE_BOOSTERS", 
+    "ACTIONPRICE_SELL_TYPE_EQUIPMENT", 
+    "ACTIONPRICE_SELL_TYPE_MODULE", 
+    "ACTIONPRICE_SELL_TYPE_OPTIONALDEVICE", 
+    "ACTIONPRICE_SELL_TYPE_SHELL", 
+    "ACTIONPRICE_SELL_TYPE_VEHICLE", 
+    "ACTIONPRICE_SEVERALACTIONS", 
+    "ACTIONPRICE_SEVERALACTIONS_ACTION", 
+    "ACTIONPRICE_SEVERALACTIONS_PERSONAL", 
+    "ADDITIONALREWARDS_CREDITS", 
+    "ADDITIONALREWARDS_CRYSTAL", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_3D_STYLE", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_ATTACHMENT", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_CAMOUFLAGE", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_DECAL", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_EMBLEM", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_INSCRIPTION", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_MODIFICATION", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_PAINT", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_PROGRESSIONSTYLE", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_PROJECTIONDECAL", 
+    "ADDITIONALREWARDS_CUSTOMIZATIONS_STYLE", 
+    "ADDITIONALREWARDS_DOSSIER_ACHIEVEMENT", 
+    "ADDITIONALREWARDS_DOSSIER_BADGE", 
+    "ADDITIONALREWARDS_FREEXP", 
+    "ADDITIONALREWARDS_GOLD", 
+    "ADDITIONALREWARDS_LEVELHEADER", 
+    "ADDITIONALREWARDS_PREMIUM", 
+    "ADDITIONALREWARDS_PREMIUM_PLUS", 
+    "ADDITIONALREWARDS_TANKMENXP", 
+    "ADDITIONALREWARDS_XP", 
+    "ADVANCED_ADDITIONALINVISIBILITYDEVICE", 
+    "ADVANCED_AIMINGSTABILIZER", 
+    "ADVANCED_ANTIFRAGMENTATIONLINING", 
+    "ADVANCED_ARMOR_PIERCING", 
+    "ADVANCED_ARMOR_PIERCING_CR", 
+    "ADVANCED_ARMOR_PIERCING_CR_NOT_PIERCING_DAMAGE", 
+    "ADVANCED_ARMOR_PIERCING_CR_TRAY", 
+    "ADVANCED_ARMOR_PIERCING_NOT_PIERCING_DAMAGE", 
+    "ADVANCED_ARMOR_PIERCING_TRAY", 
+    "ADVANCED_AUTOEXTINGUISHERS", 
+    "ADVANCED_CAMOUFLAGENET", 
+    "ADVANCED_COATEDOPTICS", 
+    "ADVANCED_COMMANDER", 
+    "ADVANCED_COMMANDERSVIEW", 
+    "ADVANCED_DEMOUNTKIT_COMMON", 
+    "ADVANCED_DRIVER", 
+    "ADVANCED_ECONOMYBONDS", 
+    "ADVANCED_ECONOMYCONVERTEXP", 
+    "ADVANCED_ECONOMYCREDITS", 
+    "ADVANCED_ECONOMYGOLD", 
+    "ADVANCED_ECONOMYPREMIUM", 
+    "ADVANCED_ECONOMYPREMIUM_HEADER", 
+    "ADVANCED_ECONOMYTANKEXPERIENCE", 
+    "ADVANCED_ENHANCEDAIMDRIVES", 
+    "ADVANCED_ENUM", 
+    "ADVANCED_EQUIPMENT", 
+    "ADVANCED_EXCELLENTFUEL", 
+    "ADVANCED_EXTRAHEALTHRESERVE", 
+    "ADVANCED_GAMEMODERANDOM", 
+    "ADVANCED_GAMEMODESPECIAL", 
+    "ADVANCED_GAMEMODESTRONGHOLD", 
+    "ADVANCED_GAMEMODETEAM", 
+    "ADVANCED_GAMEMODETRAINING", 
+    "ADVANCED_GROUSERS", 
+    "ADVANCED_GUNNER", 
+    "ADVANCED_HANDEXTINGUISHERS", 
+    "ADVANCED_HEADER_SHELLTYPE_ARMOR_PIERCING", 
+    "ADVANCED_HEADER_SHELLTYPE_ARMOR_PIERCING_CR", 
+    "ADVANCED_HEADER_SHELLTYPE_ENUM", 
+    "ADVANCED_HEADER_SHELLTYPE_HIGH_EXPLOSIVE", 
+    "ADVANCED_HEADER_SHELLTYPE_HOLLOW_CHARGE", 
+    "ADVANCED_HIGH_EXPLOSIVE", 
+    "ADVANCED_HIGH_EXPLOSIVE_MODERN", 
+    "ADVANCED_HOLLOW_CHARGE", 
+    "ADVANCED_IMPROVEDCONFIGURATION", 
+    "ADVANCED_IMPROVEDRADIOCOMMUNICATION", 
+    "ADVANCED_IMPROVEDROTATIONMECHANISM", 
+    "ADVANCED_IMPROVEDSIGHTS", 
+    "ADVANCED_IMPROVEDVENTILATION", 
+    "ADVANCED_INFO", 
+    "ADVANCED_INSTRUCTIONS", 
+    "ADVANCED_LARGEMEDKIT", 
+    "ADVANCED_LARGEREPAIRKIT", 
+    "ADVANCED_LOADER", 
+    "ADVANCED_LOW_CHARGE_SHOT_FIREMODE", 
+    "ADVANCED_LOW_CHARGE_SHOT_FIRERATE", 
+    "ADVANCED_LOW_CHARGE_SHOT_FOOTER", 
+    "ADVANCED_MODERNIZEDAIMDRIVESAIMINGSTABILIZER", 
+    "ADVANCED_MODERNIZEDEXTRAHEALTHRESERVEANTIFRAGMENTATIONLINING", 
+    "ADVANCED_MODERNIZEDIMPROVEDSIGHTSENHANCEDAIMDRIVES", 
+    "ADVANCED_MODERNIZEDTURBOCHARGERROTATIONMECHANISM", 
+    "ADVANCED_QUALITYFUEL", 
+    "ADVANCED_RADIOMAN", 
+    "ADVANCED_RAMMER", 
+    "ADVANCED_RANKED", 
+    "ADVANCED_RATION", 
+    "ADVANCED_RECERTIFICATIONFORM_DESCRIPTION", 
+    "ADVANCED_RELATIVEARMOR", 
+    "ADVANCED_RELATIVECAMOUFLAGE", 
+    "ADVANCED_RELATIVEMOBILITY", 
+    "ADVANCED_RELATIVEPOWER", 
+    "ADVANCED_RELATIVEVISIBILITY", 
+    "ADVANCED_REMOVEDRPMLIMITER", 
+    "ADVANCED_SERVICE", 
+    "ADVANCED_SMALLMEDKIT", 
+    "ADVANCED_SMALLREPAIRKIT", 
+    "ADVANCED_STEREOSCOPE", 
+    "ADVANCED_TURBOCHARGER", 
+    "ADVANCED_VEHICLECHASSIS", 
+    "ADVANCED_VEHICLEDUALGUN", 
+    "ADVANCED_VEHICLEENGINE", 
+    "ADVANCED_VEHICLEGUN", 
+    "ADVANCED_VEHICLERADIO", 
+    "ADVANCED_VEHICLETRACKWITHINTRACKCHASSIS", 
+    "ADVANCED_VEHICLETURRET", 
+    "ADVANCED_VEHICLEWHEELEDCHASSIS", 
+    "AMMO_AUTO_BODY", 
+    "AMMO_AUTO_HEADER", 
+    "ANONYMIZER_BATTLE_TEAMLIST_CLAN", 
+    "ANONYMIZER_BATTLE_TEAMLIST_NOCLAN", 
+    "ANONYMIZER_BODYFOOTER_DEFAULT", 
+    "ANONYMIZER_BODYFOOTER_INBATTLE", 
+    "ANONYMIZER_BODYFOOTER_RESTRICTED", 
+    "ANONYMIZER_BODY_CLAN", 
+    "ANONYMIZER_BODY_NOCLAN", 
+    "ANONYMIZER_HEADER", 
+    "ANONYMIZER_TEAMSTATS_BODY", 
+    "ANONYMIZER_TEAMSTATS_HEADER", 
+    "ARMORFLASHLIGHT_PERFORMANCEIMPACTINFO_ATTENTION", 
+    "ARMORFLASHLIGHT_PERFORMANCEIMPACTINFO_BODY", 
+    "ARMORFLASHLIGHT_PERFORMANCEIMPACTINFO_HEADER", 
+    "ARMORFLASHLIGHT_RESOLUTIONSCALINGINFO_ATTENTION", 
+    "ARMORFLASHLIGHT_RESOLUTIONSCALINGINFO_BODY", 
+    "ARMORFLASHLIGHT_RESOLUTIONSCALINGINFO_HEADER", 
+    "AWARDITEM_ABILITYTOKEN_BODY", 
+    "AWARDITEM_ABILITYTOKEN_HEADER", 
+    "AWARDITEM_ADDITIONAL_BONUSES_BODY", 
+    "AWARDITEM_ADDITIONAL_BONUSES_HEADER", 
+    "AWARDITEM_ALL_BODY_ENUM", 
+    "AWARDITEM_ALL_HEADER_ENUM", 
+    "AWARDITEM_ATTENDANCE_REWARD_BODY", 
+    "AWARDITEM_ATTENDANCE_REWARD_HEADER", 
+    "AWARDITEM_BADGES_BODY", 
+    "AWARDITEM_BADGES_HEADER", 
+    "AWARDITEM_BATTLETOKEN_DESCRIPTION", 
+    "AWARDITEM_BATTLETOKEN_ONE_BODY", 
+    "AWARDITEM_BATTLETOKEN_ONE_HEADER", 
+    "AWARDITEM_BATTLETOKEN_SEVERAL_BODY", 
+    "AWARDITEM_BATTLETOKEN_SEVERAL_HEADER", 
+    "AWARDITEM_BATTLETOKEN_SEVERAL_LINE", 
+    "AWARDITEM_BATTLE_BONUSES_BODY", 
+    "AWARDITEM_BATTLE_BONUSES_HEADER", 
+    "AWARDITEM_BERTHS_BODY", 
+    "AWARDITEM_BERTHS_HEADER", 
+    "AWARDITEM_BPCOIN", 
+    "AWARDITEM_BPCOIN_BODY", 
+    "AWARDITEM_BPCOIN_HEADER", 
+    "AWARDITEM_BPTALER_BODY", 
+    "AWARDITEM_BPTALER_HEADER", 
+    "AWARDITEM_BRCOIN_BODY", 
+    "AWARDITEM_BRCOIN_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_1_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_1_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_1_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_1_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_1_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_1_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_1_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_1_4_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_1_5_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_1_5_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_2_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_2_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_2_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_2_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_2_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_2_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_2_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_2_4_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_2_5_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_2_5_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_3_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_3_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_3_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_3_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_3_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_3_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_3_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_3_4_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_3_5_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_3_5_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_4_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_4_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_4_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_4_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_4_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_4_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_4_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_4_4_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_4_5_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_4_5_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_5_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_5_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_5_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_5_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_5_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_5_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_5_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_5_4_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_6_1_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_6_1_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_6_2_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_6_2_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_6_3_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_6_3_HEADER", 
+    "AWARDITEM_COMPLETIONTOKENS_6_4_BODY", 
+    "AWARDITEM_COMPLETIONTOKENS_6_4_HEADER"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.battleresults_efficiencyheader
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.contact_status_inbattle
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.crewRole
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, role)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.customizationDisabledItemTab
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, typeName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.customizationItemTab
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, typeName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_addparam_all_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_addparam_all_all_header
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_infoparam_wins_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_objparam_all_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_objparam_all_all_header
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_battles_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_param_all_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_param_all_all_header
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, key1)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_rank
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_table_all_body
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_table_all_header
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_eventtype_full
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_eventtype_notfull
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_selection
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAdvancedDescription
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAdvancedHeaderShellType
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAvgParameterCommentKey
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAwardBody
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAwardHeader
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnClickDesc
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, btnType)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnDesc
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, btnType)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnTitle
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, btnType)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getItemBoxTooltip
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, itemTypeName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventDesc
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, eventName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventGetInfo
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, eventName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventLabel
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, eventName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventName
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, eventName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getRentLeftTypeLabel
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, rentType)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.hasNotRecruitedTankmanEventGetInfo
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, eventName)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.level
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.roleForSkill
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, role)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tank_params_desc
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tankcaruseltooltip_vehicletype_elite
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tankcaruseltooltip_vehicletype_normal
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.template_all_short
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehicleparams_bonus_extra
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehicleparams_bonus_tankmanlevel
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehiclepreview_buybutton_all
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key0, part)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS"
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow._ms
+
+- Type: function
+- Evidence Levels: CONFIRMED
+- Signature: (key, *args, **kwargs)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.adisp_process
+
+- Type: function
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.getClanRoleString
+
+- Type: function
+- Evidence Levels: CONFIRMED
+- Signature: (position)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "callable": true
+}
+
+## Relationships
+
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **INHERITS** -> __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventDesc (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnTitle (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.roleForSkill (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_objparam_all_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAdvancedHeaderShellType (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventName (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tankcaruseltooltip_vehicletype_elite (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_param_all_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_eventtype_notfull (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_infoparam_wins_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAvgParameterCommentKey (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_addparam_all_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehicleparams_bonus_tankmanlevel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.battleresults_efficiencyheader (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_objparam_all_all_header (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_battles_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.customizationItemTab (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventLabel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAwardBody (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_selection (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getRentLeftTypeLabel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_rank (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_table_all_header (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_task_eventtype_full (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.level (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.contact_status_inbattle (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.hasNotRecruitedTankmanEventGetInfo (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAwardHeader (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getNotRecruitedTankmanEventGetInfo (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnClickDesc (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehiclepreview_buybutton_all (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_param_all_all_header (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_summary_table_all_body (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getHeaderBtnDesc (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getItemBoxTooltip (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tankcaruseltooltip_vehicletype_normal (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.crewRole (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.vehicleparams_bonus_extra (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.elen_excel_addparam_all_all_header (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.getAdvancedDescription (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.customizationDisabledItemTab (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.tank_params_desc (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.TOOLTIPS.template_all_short (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow - **IMPORTS** -> gui.shared.event_dispatcher (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **INHERITS** -> gui.Scaleform.daapi.view.meta.ProfileSummaryWindowMeta.ProfileSummaryWindowMeta (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **INHERITS** -> gui.shared.view_helpers.emblems.ClanEmblemsHelper (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **INHERITS** -> gui.clans.clan_helpers.ClanListener (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._getClanBtnParams (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.getGlobalRating (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onAccountClanInfoReceived (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onClanEnableChanged (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.openClanStatistic (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._requestClanInfo (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onAccountClanProfileChanged (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._populate (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._dispose (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow.onClanEmblem32x32Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindow._receiveRating (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **INHERITS** -> gui.shared.image_helper.ImageHelper (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem128x128 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem256x256 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.getDefaultClanEmblem (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem64x64Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem256x256Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper._ClanEmblemsHelper__makeRequest (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem128x128Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem16x16Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem16x16 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.onClanEmblem32x32Received (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem32x32 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanEmblemsHelper.requestClanEmblem64x64 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo - **INHERITS** -> gui.clans.clan_cache.ClanInfo (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getClanAbbrev (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getClanName (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getMembersFlags (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanInfo.getJoiningTime (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow - **IMPORTS** -> gui.impl.backport (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow - **IMPORTS** -> gui.shared.formatters.text_styles (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta - **INHERITS** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummary.ProfileSummary (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.as_setClanEmblemS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.openClanStatistic (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ProfileSummaryWindowMeta.as_setClanDataS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener - **INHERITS** -> gui.clans.interfaces.IClanListener (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener.startClanListening (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.ClanListener.stopClanListening (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE - **INHERITS** -> __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE.profile_dropdown_labels (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE - **DECLARES_METHOD** -> gui.Scaleform.daapi.view.lobby.profile.ProfileSummaryWindow.PROFILE.get_ranked_season_lbl (Runtime class dictionary)

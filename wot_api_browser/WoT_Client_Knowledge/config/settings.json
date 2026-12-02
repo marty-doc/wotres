@@ -1,0 +1,8 @@
+{
+  "scan_live_repl": true, 
+  "client_folder": "D:/Denis/World_of_Tanks_EU", 
+  "host": "127.0.0.1", 
+  "project_folder": "D:/Denis/wotres/wotres/res", 
+  "port": 2222, 
+  "repl_timeout": 90.0
+}

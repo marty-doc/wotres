@@ -1,0 +1,45 @@
+# VFS directory: vehicles/british/gb04_valentine
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:52:35
+- Entries returned: 26
+- Sections inspected: 0
+
+## Subdirectories
+
+- vehicles/british/gb04_valentine/collision_client
+- vehicles/british/gb04_valentine/crash
+- vehicles/british/gb04_valentine/normal
+- vehicles/british/gb04_valentine/track
+
+## Files and other entries
+
+- vehicles/british/gb04_valentine/valentine_chassis_01_am.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_chassis_01_anm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_chassis_01_ao.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_chassis_01_gmm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_guns_am.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_guns_anm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_guns_ao.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_guns_gmm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_guns_id.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_hangarshadowmap.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_hull_01_am.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_hull_01_anm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_hull_01_ao.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_hull_01_gmm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_01_am.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_01_anm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_01_ao.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_01_gmm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_02_am.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_02_anm.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_02_ao.dds — file — .dds
+- vehicles/british/gb04_valentine/valentine_turret_02_gmm.dds — file — .dds
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

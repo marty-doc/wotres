@@ -1,0 +1,127 @@
+# VFS directory: vehicles/french
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:53
+- Entries returned: 107
+- Sections inspected: 0
+
+## Subdirectories
+
+- vehicles/french/3dst_shared_textures
+- vehicles/french/camouflage
+- vehicles/french/f01_renaultft
+- vehicles/french/f02_d1
+- vehicles/french/f03_d2
+- vehicles/french/f04_b1
+- vehicles/french/f05_bdr_g1b
+- vehicles/french/f06_arl_44
+- vehicles/french/f07_amx_m4_1945
+- vehicles/french/f08_amx_50_100
+- vehicles/french/f09_amx_50_120
+- vehicles/french/f100_panhard_ebr_90
+- vehicles/french/f106_panhard_ebr_75_mle1954
+- vehicles/french/f107_hotchkiss_ebr
+- vehicles/french/f108_panhard_ebr_105
+- vehicles/french/f109_amd_panhard_178b
+- vehicles/french/f10_amx_50b
+- vehicles/french/f110_lynx_6x6
+- vehicles/french/f111_am39_gendron_somua
+- vehicles/french/f112_m10_rbfm
+- vehicles/french/f113_bretagne_panther
+- vehicles/french/f114_projet_4_1
+- vehicles/french/f115_lorraine_50t
+- vehicles/french/f116_bat_chatillon_bourrasque
+- vehicles/french/f117_alt_proto_amx_30
+- vehicles/french/f118_char_mle_75
+- vehicles/french/f119_char_murat
+- vehicles/french/f11_renault_g1r
+- vehicles/french/f120_projet_louis
+- vehicles/french/f122_vcs_6x6_ts90
+- vehicles/french/f123_erac_105_proto
+- vehicles/french/f124_amx_13fl11
+- vehicles/french/f125_panhard_m6_proto
+- vehicles/french/f127_amx_elc_901
+- vehicles/french/f128_sfac_105
+- vehicles/french/f12_hotchkiss_h35
+- vehicles/french/f130_sentinelle
+- vehicles/french/f131_brennos
+- vehicles/french/f132_vercingetorix
+- vehicles/french/f134_lorraine_120_alby
+- vehicles/french/f135_as_xx_40_t
+- vehicles/french/f136_amx_67_imbattable
+- vehicles/french/f137_leox
+- vehicles/french/f138_renault_r35_fcm_36
+- vehicles/french/f139_terrifiant
+- vehicles/french/f13_amx38
+- vehicles/french/f140_fantome
+- vehicles/french/f141_durendal
+- vehicles/french/f142_m47_chevalier
+- vehicles/french/f143_fauteur
+- vehicles/french/f145_scarabee
+- vehicles/french/f147_amx29_belier
+- vehicles/french/f14_amx40
+- vehicles/french/f15_amx_12t
+- vehicles/french/f16_amx_13_75
+- vehicles/french/f17_amx_13_90
+- vehicles/french/f18_bat_chatillon25t
+- vehicles/french/f19_lorraine40t
+- vehicles/french/f20_renaultbs
+- vehicles/french/f21_lorraine39_l_am
+- vehicles/french/f22_amx_105am
+- vehicles/french/f23_amx_13f3am
+- vehicles/french/f24_lorraine155_50
+- vehicles/french/f25_lorraine155_51
+- vehicles/french/f27_fcm_36pak40
+- vehicles/french/f28_105_lefh18b2
+- vehicles/french/f30_renaultft_ac
+- vehicles/french/f32_somua_sau_40
+- vehicles/french/f33_s_35ca
+- vehicles/french/f34_arl_v39
+- vehicles/french/f35_amx_ac_mle1946
+- vehicles/french/f36_amx_ac_mle1948
+- vehicles/french/f37_amx50_foch
+- vehicles/french/f38_bat_chatillon155_58
+- vehicles/french/f39_amr_p103
+- vehicles/french/f42_amr_35
+- vehicles/french/f43_amc_35_sh
+- vehicles/french/f44_somua_s35
+- vehicles/french/f49_renaultr35
+- vehicles/french/f50_fcm36_20t
+- vehicles/french/f52_renaultue57
+- vehicles/french/f62_elc_amx
+- vehicles/french/f64_amx_50fosh_155
+- vehicles/french/f65_fcm_50t
+- vehicles/french/f66_amx_ob_am105
+- vehicles/french/f67_bat_chatillon155_55
+- vehicles/french/f68_amx_chasseur_de_char_46
+- vehicles/french/f69_amx13_57_100
+- vehicles/french/f69_amx13_57_100_grandfinal
+- vehicles/french/f70_sarl42
+- vehicles/french/f71_amx_30_prototype
+- vehicles/french/f72_amx_30
+- vehicles/french/f73_m4a1_revalorise
+- vehicles/french/f74_amx_m4_1949
+- vehicles/french/f74_amx_m4_1949_liberte
+- vehicles/french/f75_char_de_25t
+- vehicles/french/f77_fcm_2c
+- vehicles/french/f81_char_de_65t
+- vehicles/french/f82_amx_m4_mle1949_ter
+- vehicles/french/f83_amx_m4_mle1949_bis
+- vehicles/french/f84_somua_sm
+- vehicles/french/f85_m4a1_fl10
+- vehicles/french/f87_batignolles-chatillon_12t
+- vehicles/french/f88_amx_13_105
+- vehicles/french/f89_canon_dassaut_de_105
+- vehicles/french/f97_elc_even_90
+- vehicles/french/tracks
+
+## Files and other entries
+
+- None reported
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

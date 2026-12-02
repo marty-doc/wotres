@@ -1,0 +1,226 @@
+# VFS directory: scripts/common
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:48
+- Entries returned: 207
+- Sections inspected: 0
+
+## Subdirectories
+
+- scripts/common/achievements20
+- scripts/common/arena_vscript_config
+- scripts/common/armor_flashlight_common
+- scripts/common/armor_inspector_common
+- scripts/common/auto_shoot_guns
+- scripts/common/battle_modifiers_common
+- scripts/common/battle_results
+- scripts/common/blueprints
+- scripts/common/cgf_common
+- scripts/common/cgf_components_common
+- scripts/common/cgf_demo
+- scripts/common/cgf_script
+- scripts/common/cgf_state_machine
+- scripts/common/commendations_common
+- scripts/common/config_schemas
+- scripts/common/development_features
+- scripts/common/dict2model
+- scripts/common/dog_tags_common
+- scripts/common/dossiers2
+- scripts/common/exchange
+- scripts/common/external_inventory_common
+- scripts/common/frameworks_common
+- scripts/common/game_params_common
+- scripts/common/gifts
+- scripts/common/goodies
+- scripts/common/hints_common
+- scripts/common/items
+- scripts/common/lib
+- scripts/common/maps_training_common
+- scripts/common/nation_change
+- scripts/common/params_schemas
+- scripts/common/pathes_config
+- scripts/common/perks
+- scripts/common/persistent_data_cache_common
+- scripts/common/pet_system_common
+- scripts/common/piggy_bank_common
+- scripts/common/prestige_system
+- scripts/common/py2to3
+- scripts/common/queues
+- scripts/common/renewable_subscription_common
+- scripts/common/serializable_types
+- scripts/common/serialization
+- scripts/common/site-packages
+- scripts/common/trade_in_common
+- scripts/common/unit_helpers
+- scripts/common/visual_script
+- scripts/common/weekly_quests_common
+
+## Files and other entries
+
+- scripts/common/__init__.pyc — file — .pyc
+- scripts/common/account_shared.pyc — file — .pyc
+- scripts/common/accountcommands.pyc — file — .pyc
+- scripts/common/accountunitapi.pyc — file — .pyc
+- scripts/common/arena_achievements.pyc — file — .pyc
+- scripts/common/arena_bonus_type_caps.pyc — file — .pyc
+- scripts/common/arena_commands_data.pyc — file — .pyc
+- scripts/common/arenatype.pyc — file — .pyc
+- scripts/common/baseperkscontroller.pyc — file — .pyc
+- scripts/common/battle_pass_common.pyc — file — .pyc
+- scripts/common/battle_pass_integration.pyc — file — .pyc
+- scripts/common/battle_results_shared.pyc — file — .pyc
+- scripts/common/battle_royale_common.pyc — file — .pyc
+- scripts/common/battlefeedbackcommon.pyc — file — .pyc
+- scripts/common/bit_coder.pyc — file — .pyc
+- scripts/common/bonus_caps_config.pyc — file — .pyc
+- scripts/common/bonus_caps_overrides.pyc — file — .pyc
+- scripts/common/bonus_readers.pyc — file — .pyc
+- scripts/common/bonuscaps.pyc — file — .pyc
+- scripts/common/bw_site.pyc — file — .pyc
+- scripts/common/bwautoimport.pyc — file — .pyc
+- scripts/common/bwdebug.pyc — file — .pyc
+- scripts/common/bwdeprecations.pyc — file — .pyc
+- scripts/common/bwlogging.pyc — file — .pyc
+- scripts/common/bwlogicnodetree.pyc — file — .pyc
+- scripts/common/bwpydevd.pyc — file — .pyc
+- scripts/common/bwutil.pyc — file — .pyc
+- scripts/common/cache.pyc — file — .pyc
+- scripts/common/challenges_common.pyc — file — .pyc
+- scripts/common/chat_commands_consts.pyc — file — .pyc
+- scripts/common/chat_shared.pyc — file — .pyc
+- scripts/common/collections_common.pyc — file — .pyc
+- scripts/common/collector_vehicle.pyc — file — .pyc
+- scripts/common/commendations_schema.pyc — file — .pyc
+- scripts/common/config.pyc — file — .pyc
+- scripts/common/constants.pyc — file — .pyc
+- scripts/common/constants_utils.pyc — file — .pyc
+- scripts/common/coordinate_system.pyc — file — .pyc
+- scripts/common/crystal_rewards_common.pyc — file — .pyc
+- scripts/common/customization_quests.pyc — file — .pyc
+- scripts/common/customization_quests_common.pyc — file — .pyc
+- scripts/common/data_structures.pyc — file — .pyc
+- scripts/common/death_zones_mapping.pyc — file — .pyc
+- scripts/common/debug_utils.pyc — file — .pyc
+- scripts/common/debugmanager.pyc — file — .pyc
+- scripts/common/destructible_entities.pyc — file — .pyc
+- scripts/common/destructiblescache.pyc — file — .pyc
+- scripts/common/dictpackers.pyc — file — .pyc
+- scripts/common/disjoint_set.pyc — file — .pyc
+- scripts/common/dyn_components_groups.pyc — file — .pyc
+- scripts/common/dynamic_currencies.pyc — file — .pyc
+- scripts/common/entity_events.pyc — file — .pyc
+- scripts/common/enumerations.pyc — file — .pyc
+- scripts/common/epic_constants.pyc — file — .pyc
+- scripts/common/event.pyc — file — .pyc
+- scripts/common/events_container.pyc — file — .pyc
+- scripts/common/events_debugger.pyc — file — .pyc
+- scripts/common/events_handler.pyc — file — .pyc
+- scripts/common/excepthook.pyc — file — .pyc
+- scripts/common/expressions.pyc — file — .pyc
+- scripts/common/extension_rules.pyc — file — .pyc
+- scripts/common/extension_utils.pyc — file — .pyc
+- scripts/common/extensionsmanager.pyc — file — .pyc
+- scripts/common/external_strings_utils.pyc — file — .pyc
+- scripts/common/fairplay_violation_types.pyc — file — .pyc
+- scripts/common/forbidden_vehicles_to_battle_config.pyc — file — .pyc
+- scripts/common/garbagecollectiondebug.pyc — file — .pyc
+- scripts/common/genericcomponents.pyc — file — .pyc
+- scripts/common/globalmapbase.pyc — file — .pyc
+- scripts/common/gun_rotation_shared.pyc — file — .pyc
+- scripts/common/helpers_common.pyc — file — .pyc
+- scripts/common/ids_generators.pyc — file — .pyc
+- scripts/common/intervals.pyc — file — .pyc
+- scripts/common/invites.pyc — file — .pyc
+- scripts/common/invoices_helpers.pyc — file — .pyc
+- scripts/common/itemrestore.pyc — file — .pyc
+- scripts/common/live_crc.pyc — file — .pyc
+- scripts/common/live_crc_accountdata.pyc — file — .pyc
+- scripts/common/live_tags_constants.pyc — file — .pyc
+- scripts/common/lootboxes_common.pyc — file — .pyc
+- scripts/common/material_kinds.pyc — file — .pyc
+- scripts/common/math_common.pyc — file — .pyc
+- scripts/common/messenger_common_chat2.pyc — file — .pyc
+- scripts/common/metaclass.pyc — file — .pyc
+- scripts/common/modelhittester.pyc — file — .pyc
+- scripts/common/motivation_quests.pyc — file — .pyc
+- scripts/common/nations.pyc — file — .pyc
+- scripts/common/networkcomponents.pyc — file — .pyc
+- scripts/common/objgraph.pyc — file — .pyc
+- scripts/common/oldspacedata.pyc — file — .pyc
+- scripts/common/one_time_gift_constants.pyc — file — .pyc
+- scripts/common/ops_pack.pyc — file — .pyc
+- scripts/common/optional_bonuses.pyc — file — .pyc
+- scripts/common/perk_context_impl_base.pyc — file — .pyc
+- scripts/common/perkplanholder.pyc — file — .pyc
+- scripts/common/personal_missions.pyc — file — .pyc
+- scripts/common/personal_missions_config.pyc — file — .pyc
+- scripts/common/personal_missions_constants.pyc — file — .pyc
+- scripts/common/physics_shared.pyc — file — .pyc
+- scripts/common/physicsturretshape.pyc — file — .pyc
+- scripts/common/pickle_intern.pyc — file — .pyc
+- scripts/common/player_ranks.pyc — file — .pyc
+- scripts/common/player_satisfaction_schema.pyc — file — .pyc
+- scripts/common/points_of_interest_shared.pyc — file — .pyc
+- scripts/common/post_mortem_common.pyc — file — .pyc
+- scripts/common/post_progression_common.pyc — file — .pyc
+- scripts/common/post_progression_prices_common.pyc — file — .pyc
+- scripts/common/potapov_quests.pyc — file — .pyc
+- scripts/common/prebattle_shared.pyc — file — .pyc
+- scripts/common/projectile_trajectory.pyc — file — .pyc
+- scripts/common/pve_battle_hud.pyc — file — .pyc
+- scripts/common/quest_cache_helpers.pyc — file — .pyc
+- scripts/common/quest_progress.pyc — file — .pyc
+- scripts/common/quest_xml_source.pyc — file — .pyc
+- scripts/common/rage.pyc — file — .pyc
+- scripts/common/random_utils.pyc — file — .pyc
+- scripts/common/ranked_common.pyc — file — .pyc
+- scripts/common/realm.pyc — file — .pyc
+- scripts/common/realm_utils.pyc — file — .pyc
+- scripts/common/redundantcache.pyc — file — .pyc
+- scripts/common/rent_common.pyc — file — .pyc
+- scripts/common/resource_helper.pyc — file — .pyc
+- scripts/common/season_common.pyc — file — .pyc
+- scripts/common/section2dict.pyc — file — .pyc
+- scripts/common/shooting_utils.pyc — file — .pyc
+- scripts/common/singleton.pyc — file — .pyc
+- scripts/common/soft_exception.pyc — file — .pyc
+- scripts/common/spacevisibilityflags.pyc — file — .pyc
+- scripts/common/static_quests.pyc — file — .pyc
+- scripts/common/stats_params.pyc — file — .pyc
+- scripts/common/streamids.pyc — file — .pyc
+- scripts/common/struct_helpers.pyc — file — .pyc
+- scripts/common/synchronous_event.pyc — file — .pyc
+- scripts/common/tech_tree_trade_in_constants.pyc — file — .pyc
+- scripts/common/telecom_rentals_common.pyc — file — .pyc
+- scripts/common/time_tracking.pyc — file — .pyc
+- scripts/common/triggers.pyc — file — .pyc
+- scripts/common/unit_roster_config.pyc — file — .pyc
+- scripts/common/unitbase.pyc — file — .pyc
+- scripts/common/unitroster.pyc — file — .pyc
+- scripts/common/userdataobjectref.pyc — file — .pyc
+- scripts/common/uuid_utils.pyc — file — .pyc
+- scripts/common/validate_shells.pyc — file — .pyc
+- scripts/common/valuereplay.pyc — file — .pyc
+- scripts/common/varint.pyc — file — .pyc
+- scripts/common/vehicle_filters.pyc — file — .pyc
+- scripts/common/vehicleenhancements.pyc — file — .pyc
+- scripts/common/vehiclesspawnliststoragecommon.pyc — file — .pyc
+- scripts/common/versionupdater.pyc — file — .pyc
+- scripts/common/vsplanevents.pyc — file — .pyc
+- scripts/common/weakmethod.pyc — file — .pyc
+- scripts/common/weakmixin.pyc — file — .pyc
+- scripts/common/web_stubs.pyc — file — .pyc
+- scripts/common/wg_async.pyc — file — .pyc
+- scripts/common/win_points.pyc — file — .pyc
+- scripts/common/wotdecorators.pyc — file — .pyc
+- scripts/common/wrapped_options.pyc — file — .pyc
+- scripts/common/wrapped_reflection_framework.pyc — file — .pyc
+- scripts/common/xml_config_specs.pyc — file — .pyc
+- scripts/common/xmltodict.pyc — file — .pyc
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

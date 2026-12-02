@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "XML attribute: mask", "line_number": 0, "relation_type": "REFERENCES", "source": {}, "source_file": "D:/Denis/World_of_Tanks_EU\\paths.xml", "source_kind": "game_client_folder", "source_name": "XML:/root/Paths/Path", "source_path": "D:/Denis/World_of_Tanks_EU\\paths.xml", "target_name": "*.wotmod"}

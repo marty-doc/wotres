@@ -1,0 +1,9 @@
+<vehicle.xml>
+    <extras>
+        <story_mode_overturn>
+            <correctionDelay>5.0</correctionDelay>
+            <isOnboardShotAllowed>true</isOnboardShotAllowed>
+            <gameplayFactors></gameplayFactors>
+        </story_mode_overturn>
+    </extras>
+</vehicle.xml>

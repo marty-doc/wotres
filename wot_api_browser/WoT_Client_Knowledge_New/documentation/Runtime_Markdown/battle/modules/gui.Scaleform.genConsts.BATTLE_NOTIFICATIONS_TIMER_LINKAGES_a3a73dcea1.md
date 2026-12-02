@@ -1,0 +1,137 @@
+# gui.Scaleform.genConsts.BATTLE_NOTIFICATIONS_TIMER_LINKAGES
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** Battle Logic
+- **Identifier:** REPL://module/gui.Scaleform.genConsts.BATTLE_NOTIFICATIONS_TIMER_LINKAGES
+- **Objects:** 2
+- **Updated:** 2026-12-02 11:03:32
+
+## Objects
+
+### gui.Scaleform.genConsts.BATTLE_NOTIFICATIONS_TIMER_LINKAGES
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/Scaleform/genConsts/BATTLE_NOTIFICATIONS_TIMER_LINKAGES.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "BATTLE_NOTIFICATIONS_TIMER_LINKAGES"
+  ]
+}
+
+**Additional Topics:** User Interface, Equipment and Consumables, Social Features and Communication, Timers and Scheduling
+
+### gui.Scaleform.genConsts.BATTLE_NOTIFICATIONS_TIMER_LINKAGES.BATTLE_NOTIFICATIONS_TIMER_LINKAGES
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 89, 
+  "attribute_names": [
+    "AIRSTRIKE_ICON", 
+    "BATTLE_ROYALE_COUNTER_TIMER_UI", 
+    "BATTLE_ROYALE_DESTROY_TIMER_UI", 
+    "BATTLE_ROYALE_TIMER_UI", 
+    "BERSERKER_ICON", 
+    "BLOCKED_ICON", 
+    "COMP7_AGGRESSIVE_DETECTION_ICON", 
+    "COMP7_ALLY_SUPPORT_ICON", 
+    "COMP7_AOE_HEAL_ICON", 
+    "COMP7_AOE_INSPIRE_ICON", 
+    "COMP7_BERSERK_ICON", 
+    "COMP7_CONCENTRATION_ICON", 
+    "COMP7_HUNTER_ICON", 
+    "COMP7_ILLUMINATION_FLARE_ICON", 
+    "COMP7_JUGGERNAUT_ICON", 
+    "COMP7_MARCH_ICON", 
+    "COMP7_RISKY_ATTACK_HEAL_ICON", 
+    "COMP7_RISKY_ATTACK_ICON", 
+    "COMP7_SNIPER_ICON", 
+    "COMP7_SURE_SHOT_ICON", 
+    "CORRODING_SHOT_ICON", 
+    "DAMAGING_DEATHZONE_ICON", 
+    "DAMAGING_DEATHZONE_ICON_CN", 
+    "DAMAGING_SMOKE_ICON", 
+    "DANGER_ICON", 
+    "DEATHZONE_ICON", 
+    "DEATHZONE_ICON_CN", 
+    "DESTROY_TIMER_DANGER_ZONE", 
+    "DESTROY_TIMER_DANGER_ZONE_SMALL", 
+    "DESTROY_TIMER_UI", 
+    "DROWN_ICON", 
+    "ENEMY_SMOKE_ICON", 
+    "EVENTWARNING_ICON", 
+    "FIRE_CIRCLE_ICON", 
+    "FIRE_ICON", 
+    "GAS_DRAFT_ICON", 
+    "GRINCH_DANGER_ICON", 
+    "GRINCH_DART_STUN_MARK_ICON", 
+    "GRINCH_FLARE_MARK_ICON", 
+    "GRINCH_INTERRUPTED_HEALING_ICON", 
+    "GRINCH_MISSILE_ICON", 
+    "GRINCH_WARNING_ICON", 
+    "HALF_OVERTURNED_ICON", 
+    "HEAL_ICON_FRONTLINE", 
+    "HEAL_POINT_ICON", 
+    "HP_RESTORE_ON_DAMAGE_ICON", 
+    "INSPIRE_ICON", 
+    "INSPIRE_SOURCE_ICON", 
+    "ORANGE_ZONE_ICON_CONTENT", 
+    "OVERTURNED_GREEN_ICON", 
+    "OVERTURNED_ICON", 
+    "POI_GREEN_ARTILLERY_ICON", 
+    "POI_GREEN_ARTILLERY_SMALL_ICON", 
+    "POI_GREEN_ILLUMINATION_FLARE_ICON", 
+    "POI_GREEN_ILLUMINATION_FLARE_SMALL_ICON", 
+    "POI_GREEN_RECON_ICON", 
+    "POI_GREEN_RECON_SMALL_ICON", 
+    "POI_MAIN_TIMER_UI", 
+    "POI_ORANGE_ARTILLERY_ICON", 
+    "POI_ORANGE_ARTILLERY_SMALL_ICON", 
+    "POI_ORANGE_CROSS_ICON", 
+    "POI_ORANGE_CROSS_SMALL_ICON", 
+    "POI_ORANGE_ILLUMINATION_FLARE_ICON", 
+    "POI_ORANGE_ILLUMINATION_FLARE_SMALL_ICON", 
+    "POI_ORANGE_RECON_ICON", 
+    "POI_ORANGE_RECON_SMALL_ICON", 
+    "POI_SECONDARY_TIMER_UI", 
+    "POI_TIMER_UI", 
+    "RECOVERY_ICON", 
+    "RECOVERY_ICON_CONTENT", 
+    "RECOVERY_ZONE_ICON", 
+    "RESUPPLY_TIMER_SMALL_UI", 
+    "RESUPPLY_TIMER_UI", 
+    "SECONDARY_TIMER_UI", 
+    "SHIELD_ICON", 
+    "SHOT_PASSION_ICON", 
+    "SMOKE_ICON", 
+    "STATUS_NOTIFICATION_TIMER", 
+    "STEALTH_ICON", 
+    "STEALTH_INACTIVE_ICON", 
+    "STUN_ICON", 
+    "TARGET_DESIGNATOR_ICON", 
+    "THUNDER_STRIKE_ICON", 
+    "UNDER_FIRE_ICON", 
+    "WARNING_ICON"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+**Additional Topics:** User Interface, Equipment and Consumables, Social Features and Communication, Timers and Scheduling
+
+## Relationships
+
+- gui.Scaleform.genConsts.BATTLE_NOTIFICATIONS_TIMER_LINKAGES.BATTLE_NOTIFICATIONS_TIMER_LINKAGES - **INHERITS** -> __builtin__.object (Runtime class __bases__)

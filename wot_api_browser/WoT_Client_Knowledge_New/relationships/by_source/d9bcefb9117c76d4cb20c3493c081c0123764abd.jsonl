@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/VOIP.voip_constants", "source_kind": "runtime_repl", "source_name": "VOIP.voip_constants.VOIP_SUPPORTED_API", "source_path": "REPL://module/VOIP.voip_constants", "target_name": "__builtin__.object"}

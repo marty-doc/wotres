@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "XML attribute: version", "line_number": 0, "relation_type": "REFERENCES", "source": {}, "source_file": "D:/Denis/World_of_Tanks_EU\\app_type.xml", "source_kind": "game_client_folder", "source_name": "XML:/protocol", "source_path": "D:/Denis/World_of_Tanks_EU\\app_type.xml", "target_name": "3.0"}

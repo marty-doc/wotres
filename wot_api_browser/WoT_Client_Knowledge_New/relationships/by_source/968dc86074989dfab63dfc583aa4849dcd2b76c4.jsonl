@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/rent_common", "source_kind": "runtime_repl", "source_name": "rent_common.SeasonRentDuration", "source_path": "REPL://module/rent_common", "target_name": "__builtin__.object"}

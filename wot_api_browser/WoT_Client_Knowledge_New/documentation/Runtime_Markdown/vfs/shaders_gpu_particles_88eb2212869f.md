@@ -1,0 +1,113 @@
+# VFS directory: shaders/gpu_particles
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:12
+- Entries returned: 94
+- Sections inspected: 0
+
+## Subdirectories
+
+- shaders/gpu_particles/debug
+- shaders/gpu_particles/environment
+
+## Files and other entries
+
+- shaders/gpu_particles/basic_update_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/basic_update_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/collect_mesh_samples_cm.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/collect_mesh_samples_cm.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/color_property_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/color_property_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/cone_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/cone_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/cuboid_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/cuboid_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/depth_collision_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/depth_collision_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/disk_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/disk_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/editor_introspection.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/editor_introspection.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/ellipsoid_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/ellipsoid_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/emissive_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/emissive_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/external_force_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/external_force_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/fly_to_mesh_um.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/fly_to_mesh_um.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_debug_digits_drawer.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_debug_digits_drawer.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_culling.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_culling.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_debug_drawer.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_debug_drawer.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_empty_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_empty_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_imposter_pbs_ext.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_imposter_pbs_ext.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_pbs_ext.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_pbs_ext.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_water_displacement_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/gpu_particle_water_displacement_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/heat_haze_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/heat_haze_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/hemisphere_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/hemisphere_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/hit_bidirectional_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/hit_bidirectional_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/initial_direction_property_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/initial_direction_property_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/kill_by_condition_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/kill_by_condition_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/line_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/line_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/noise_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/noise_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/physical_movement_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/physical_movement_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/point_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/point_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/point_s.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/point_s.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/prepare_dead_buffer.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/prepare_dead_buffer.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/render_billboards_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/render_billboards_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/resolve_oit.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/resolve_oit.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/rotation_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/rotation_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/sensor_position_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/sensor_position_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/setup_indirect_arguments.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/setup_indirect_arguments.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/six_way_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/six_way_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/spawn_on_mesh_sm.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/spawn_on_mesh_sm.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/temperature_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/temperature_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/terrain_collision_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/terrain_collision_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/test_culling_render_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/test_culling_render_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/test_curve_visualization_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/test_curve_visualization_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/vector_field_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/vector_field_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/visualize_hiz.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/visualize_hiz.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/water_foam_r.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/water_foam_r.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/wind_impulse_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/wind_impulse_u.11.dx11.fxo — file — .fxo
+- shaders/gpu_particles/wind_sensor_u.10.dx11.fxo — file — .fxo
+- shaders/gpu_particles/wind_sensor_u.11.dx11.fxo — file — .fxo
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

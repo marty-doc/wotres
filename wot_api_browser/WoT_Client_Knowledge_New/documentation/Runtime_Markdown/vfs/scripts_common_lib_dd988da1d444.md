@@ -1,0 +1,247 @@
+# VFS directory: scripts/common/lib
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:24
+- Entries returned: 228
+- Sections inspected: 0
+
+## Subdirectories
+
+- scripts/common/lib/bsddb
+- scripts/common/lib/compiler
+- scripts/common/lib/crypto
+- scripts/common/lib/ctypes
+- scripts/common/lib/curses
+- scripts/common/lib/distutils
+- scripts/common/lib/email
+- scripts/common/lib/encodings
+- scripts/common/lib/hotshot
+- scripts/common/lib/idlelib
+- scripts/common/lib/importlib
+- scripts/common/lib/json
+- scripts/common/lib/lib-tk
+- scripts/common/lib/lib2to3
+- scripts/common/lib/logging
+- scripts/common/lib/msilib
+- scripts/common/lib/multiprocessing
+- scripts/common/lib/pydoc_data
+- scripts/common/lib/sqlite3
+- scripts/common/lib/unittest
+- scripts/common/lib/wsgiref
+- scripts/common/lib/xml
+
+## Files and other entries
+
+- scripts/common/lib/__future__.pyc — file — .pyc
+- scripts/common/lib/__phello__.foo.pyc — file — .pyc
+- scripts/common/lib/_abcoll.pyc — file — .pyc
+- scripts/common/lib/_lwpcookiejar.pyc — file — .pyc
+- scripts/common/lib/_mozillacookiejar.pyc — file — .pyc
+- scripts/common/lib/_osx_support.pyc — file — .pyc
+- scripts/common/lib/_pyio.pyc — file — .pyc
+- scripts/common/lib/_strptime.pyc — file — .pyc
+- scripts/common/lib/_threading_local.pyc — file — .pyc
+- scripts/common/lib/_weakrefset.pyc — file — .pyc
+- scripts/common/lib/abc.pyc — file — .pyc
+- scripts/common/lib/aifc.pyc — file — .pyc
+- scripts/common/lib/antigravity.pyc — file — .pyc
+- scripts/common/lib/anydbm.pyc — file — .pyc
+- scripts/common/lib/argparse.pyc — file — .pyc
+- scripts/common/lib/ast.pyc — file — .pyc
+- scripts/common/lib/asynchat.pyc — file — .pyc
+- scripts/common/lib/asyncore.pyc — file — .pyc
+- scripts/common/lib/atexit.pyc — file — .pyc
+- scripts/common/lib/audiodev.pyc — file — .pyc
+- scripts/common/lib/base64.pyc — file — .pyc
+- scripts/common/lib/basehttpserver.pyc — file — .pyc
+- scripts/common/lib/bastion.pyc — file — .pyc
+- scripts/common/lib/bdb.pyc — file — .pyc
+- scripts/common/lib/binhex.pyc — file — .pyc
+- scripts/common/lib/bisect.pyc — file — .pyc
+- scripts/common/lib/calendar.pyc — file — .pyc
+- scripts/common/lib/cgi.pyc — file — .pyc
+- scripts/common/lib/cgihttpserver.pyc — file — .pyc
+- scripts/common/lib/cgitb.pyc — file — .pyc
+- scripts/common/lib/chunk.pyc — file — .pyc
+- scripts/common/lib/cmd.pyc — file — .pyc
+- scripts/common/lib/code.pyc — file — .pyc
+- scripts/common/lib/codecs.pyc — file — .pyc
+- scripts/common/lib/codeop.pyc — file — .pyc
+- scripts/common/lib/collections.pyc — file — .pyc
+- scripts/common/lib/colorsys.pyc — file — .pyc
+- scripts/common/lib/commands.pyc — file — .pyc
+- scripts/common/lib/compileall.pyc — file — .pyc
+- scripts/common/lib/configparser.pyc — file — .pyc
+- scripts/common/lib/contextlib.pyc — file — .pyc
+- scripts/common/lib/cookie.pyc — file — .pyc
+- scripts/common/lib/cookielib.pyc — file — .pyc
+- scripts/common/lib/copy.pyc — file — .pyc
+- scripts/common/lib/copy_reg.pyc — file — .pyc
+- scripts/common/lib/cprofile.pyc — file — .pyc
+- scripts/common/lib/crypto.pyc — file — .pyc
+- scripts/common/lib/csv.pyc — file — .pyc
+- scripts/common/lib/dbhash.pyc — file — .pyc
+- scripts/common/lib/decimal.pyc — file — .pyc
+- scripts/common/lib/difflib.pyc — file — .pyc
+- scripts/common/lib/dircache.pyc — file — .pyc
+- scripts/common/lib/dis.pyc — file — .pyc
+- scripts/common/lib/doctest.pyc — file — .pyc
+- scripts/common/lib/docxmlrpcserver.pyc — file — .pyc
+- scripts/common/lib/dumbdbm.pyc — file — .pyc
+- scripts/common/lib/dummy_thread.pyc — file — .pyc
+- scripts/common/lib/dummy_threading.pyc — file — .pyc
+- scripts/common/lib/filecmp.pyc — file — .pyc
+- scripts/common/lib/fileinput.pyc — file — .pyc
+- scripts/common/lib/fnmatch.pyc — file — .pyc
+- scripts/common/lib/formatter.pyc — file — .pyc
+- scripts/common/lib/fpformat.pyc — file — .pyc
+- scripts/common/lib/fractions.pyc — file — .pyc
+- scripts/common/lib/ftplib.pyc — file — .pyc
+- scripts/common/lib/functools.pyc — file — .pyc
+- scripts/common/lib/genericpath.pyc — file — .pyc
+- scripts/common/lib/getopt.pyc — file — .pyc
+- scripts/common/lib/getpass.pyc — file — .pyc
+- scripts/common/lib/gettext.pyc — file — .pyc
+- scripts/common/lib/glob.pyc — file — .pyc
+- scripts/common/lib/gzip.pyc — file — .pyc
+- scripts/common/lib/hashlib.pyc — file — .pyc
+- scripts/common/lib/heapq.pyc — file — .pyc
+- scripts/common/lib/hmac.pyc — file — .pyc
+- scripts/common/lib/htmlentitydefs.pyc — file — .pyc
+- scripts/common/lib/htmllib.pyc — file — .pyc
+- scripts/common/lib/htmlparser.pyc — file — .pyc
+- scripts/common/lib/httplib.pyc — file — .pyc
+- scripts/common/lib/ihooks.pyc — file — .pyc
+- scripts/common/lib/imaplib.pyc — file — .pyc
+- scripts/common/lib/imghdr.pyc — file — .pyc
+- scripts/common/lib/imputil.pyc — file — .pyc
+- scripts/common/lib/inspect.pyc — file — .pyc
+- scripts/common/lib/io.pyc — file — .pyc
+- scripts/common/lib/keyword.pyc — file — .pyc
+- scripts/common/lib/linecache.pyc — file — .pyc
+- scripts/common/lib/locale.pyc — file — .pyc
+- scripts/common/lib/macpath.pyc — file — .pyc
+- scripts/common/lib/macurl2path.pyc — file — .pyc
+- scripts/common/lib/mailbox.pyc — file — .pyc
+- scripts/common/lib/mailcap.pyc — file — .pyc
+- scripts/common/lib/markupbase.pyc — file — .pyc
+- scripts/common/lib/md5.pyc — file — .pyc
+- scripts/common/lib/mhlib.pyc — file — .pyc
+- scripts/common/lib/mimetools.pyc — file — .pyc
+- scripts/common/lib/mimetypes.pyc — file — .pyc
+- scripts/common/lib/mimewriter.pyc — file — .pyc
+- scripts/common/lib/mimify.pyc — file — .pyc
+- scripts/common/lib/modulefinder.pyc — file — .pyc
+- scripts/common/lib/multifile.pyc — file — .pyc
+- scripts/common/lib/mutex.pyc — file — .pyc
+- scripts/common/lib/netrc.pyc — file — .pyc
+- scripts/common/lib/new.pyc — file — .pyc
+- scripts/common/lib/nntplib.pyc — file — .pyc
+- scripts/common/lib/ntpath.pyc — file — .pyc
+- scripts/common/lib/nturl2path.pyc — file — .pyc
+- scripts/common/lib/numbers.pyc — file — .pyc
+- scripts/common/lib/opcode.pyc — file — .pyc
+- scripts/common/lib/optparse.pyc — file — .pyc
+- scripts/common/lib/os.pyc — file — .pyc
+- scripts/common/lib/os2emxpath.pyc — file — .pyc
+- scripts/common/lib/pdb.pyc — file — .pyc
+- scripts/common/lib/pickle.pyc — file — .pyc
+- scripts/common/lib/pickletools.pyc — file — .pyc
+- scripts/common/lib/pipes.pyc — file — .pyc
+- scripts/common/lib/pkgutil.pyc — file — .pyc
+- scripts/common/lib/platform.pyc — file — .pyc
+- scripts/common/lib/plistlib.pyc — file — .pyc
+- scripts/common/lib/popen2.pyc — file — .pyc
+- scripts/common/lib/poplib.pyc — file — .pyc
+- scripts/common/lib/posixfile.pyc — file — .pyc
+- scripts/common/lib/posixpath.pyc — file — .pyc
+- scripts/common/lib/pprint.pyc — file — .pyc
+- scripts/common/lib/profile.pyc — file — .pyc
+- scripts/common/lib/pstats.pyc — file — .pyc
+- scripts/common/lib/pty.pyc — file — .pyc
+- scripts/common/lib/py_compile.pyc — file — .pyc
+- scripts/common/lib/pyclbr.pyc — file — .pyc
+- scripts/common/lib/pydoc.pyc — file — .pyc
+- scripts/common/lib/queue.pyc — file — .pyc
+- scripts/common/lib/quopri.pyc — file — .pyc
+- scripts/common/lib/random.pyc — file — .pyc
+- scripts/common/lib/re.pyc — file — .pyc
+- scripts/common/lib/repr.pyc — file — .pyc
+- scripts/common/lib/rexec.pyc — file — .pyc
+- scripts/common/lib/rfc822.pyc — file — .pyc
+- scripts/common/lib/rlcompleter.pyc — file — .pyc
+- scripts/common/lib/robotparser.pyc — file — .pyc
+- scripts/common/lib/runpy.pyc — file — .pyc
+- scripts/common/lib/sched.pyc — file — .pyc
+- scripts/common/lib/sets.pyc — file — .pyc
+- scripts/common/lib/sgmllib.pyc — file — .pyc
+- scripts/common/lib/sha.pyc — file — .pyc
+- scripts/common/lib/shelve.pyc — file — .pyc
+- scripts/common/lib/shlex.pyc — file — .pyc
+- scripts/common/lib/shutil.pyc — file — .pyc
+- scripts/common/lib/simplehttpserver.pyc — file — .pyc
+- scripts/common/lib/simplexmlrpcserver.pyc — file — .pyc
+- scripts/common/lib/site.pyc — file — .pyc
+- scripts/common/lib/smtpd.pyc — file — .pyc
+- scripts/common/lib/smtplib.pyc — file — .pyc
+- scripts/common/lib/sndhdr.pyc — file — .pyc
+- scripts/common/lib/socket.pyc — file — .pyc
+- scripts/common/lib/socketserver.pyc — file — .pyc
+- scripts/common/lib/sre.pyc — file — .pyc
+- scripts/common/lib/sre_compile.pyc — file — .pyc
+- scripts/common/lib/sre_constants.pyc — file — .pyc
+- scripts/common/lib/sre_parse.pyc — file — .pyc
+- scripts/common/lib/ssl.pyc — file — .pyc
+- scripts/common/lib/stat.pyc — file — .pyc
+- scripts/common/lib/statvfs.pyc — file — .pyc
+- scripts/common/lib/string.pyc — file — .pyc
+- scripts/common/lib/stringio.pyc — file — .pyc
+- scripts/common/lib/stringold.pyc — file — .pyc
+- scripts/common/lib/stringprep.pyc — file — .pyc
+- scripts/common/lib/struct.pyc — file — .pyc
+- scripts/common/lib/subprocess.pyc — file — .pyc
+- scripts/common/lib/sunau.pyc — file — .pyc
+- scripts/common/lib/sunaudio.pyc — file — .pyc
+- scripts/common/lib/symbol.pyc — file — .pyc
+- scripts/common/lib/symtable.pyc — file — .pyc
+- scripts/common/lib/sysconfig.pyc — file — .pyc
+- scripts/common/lib/tabnanny.pyc — file — .pyc
+- scripts/common/lib/tarfile.pyc — file — .pyc
+- scripts/common/lib/telnetlib.pyc — file — .pyc
+- scripts/common/lib/tempfile.pyc — file — .pyc
+- scripts/common/lib/textwrap.pyc — file — .pyc
+- scripts/common/lib/this.pyc — file — .pyc
+- scripts/common/lib/threading.pyc — file — .pyc
+- scripts/common/lib/timeit.pyc — file — .pyc
+- scripts/common/lib/toaiff.pyc — file — .pyc
+- scripts/common/lib/token.pyc — file — .pyc
+- scripts/common/lib/tokenize.pyc — file — .pyc
+- scripts/common/lib/trace.pyc — file — .pyc
+- scripts/common/lib/traceback.pyc — file — .pyc
+- scripts/common/lib/tty.pyc — file — .pyc
+- scripts/common/lib/types.pyc — file — .pyc
+- scripts/common/lib/urllib.pyc — file — .pyc
+- scripts/common/lib/urllib2.pyc — file — .pyc
+- scripts/common/lib/urlparse.pyc — file — .pyc
+- scripts/common/lib/user.pyc — file — .pyc
+- scripts/common/lib/userdict.pyc — file — .pyc
+- scripts/common/lib/userlist.pyc — file — .pyc
+- scripts/common/lib/userstring.pyc — file — .pyc
+- scripts/common/lib/uu.pyc — file — .pyc
+- scripts/common/lib/uuid.pyc — file — .pyc
+- scripts/common/lib/warnings.pyc — file — .pyc
+- scripts/common/lib/wave.pyc — file — .pyc
+- scripts/common/lib/weakref.pyc — file — .pyc
+- scripts/common/lib/webbrowser.pyc — file — .pyc
+- scripts/common/lib/whichdb.pyc — file — .pyc
+- scripts/common/lib/xdrlib.pyc — file — .pyc
+- scripts/common/lib/xmllib.pyc — file — .pyc
+- scripts/common/lib/xmlrpclib.pyc — file — .pyc
+- scripts/common/lib/zipfile.pyc — file — .pyc
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

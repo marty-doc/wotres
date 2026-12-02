@@ -1,0 +1,269 @@
+# VFS directory: scripts/client
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:48
+- Entries returned: 250
+- Sections inspected: 0
+
+## Subdirectories
+
+- scripts/client/account_helpers
+- scripts/client/advanced_achievements_client
+- scripts/client/arena_components
+- scripts/client/avatar_components
+- scripts/client/avatar_helpers
+- scripts/client/avatarinputhandler
+- scripts/client/battleground
+- scripts/client/cgf_components
+- scripts/client/cgf_demo_client
+- scripts/client/cgf_events
+- scripts/client/events_containers
+- scripts/client/festivity
+- scripts/client/frameworks
+- scripts/client/gameplay
+- scripts/client/gui
+- scripts/client/hangar_selectable_objects
+- scripts/client/helpers
+- scripts/client/messenger
+- scripts/client/nation_change_helpers
+- scripts/client/notification
+- scripts/client/persistent_data_cache
+- scripts/client/points_of_interest
+- scripts/client/scaleform
+- scripts/client/skeletons
+- scripts/client/standalone
+- scripts/client/tutorial
+- scripts/client/uilogging
+- scripts/client/vehicle_systems
+
+## Files and other entries
+
+- scripts/client/VehicleGunRotator.py — file — .py
+- scripts/client/VehicleGunRotator.pyc — file — .pyc
+- scripts/client/__init__.pyc — file — .pyc
+- scripts/client/_wwisestubs.pyc — file — .pyc
+- scripts/client/account.pyc — file — .pyc
+- scripts/client/accountfairplaycomponent.pyc — file — .pyc
+- scripts/client/accountpbhcomponent.pyc — file — .pyc
+- scripts/client/accuracystackscontroller.pyc — file — .pyc
+- scripts/client/affectcomponent.pyc — file — .pyc
+- scripts/client/aih_constants.pyc — file — .pyc
+- scripts/client/aimsound.pyc — file — .pyc
+- scripts/client/aimtrigger.pyc — file — .pyc
+- scripts/client/areadestructibles.pyc — file — .pyc
+- scripts/client/areaofeffect.pyc — file — .pyc
+- scripts/client/areatrigger.pyc — file — .pyc
+- scripts/client/arenacommendationsmessagecontroller.pyc — file — .pyc
+- scripts/client/arenafairplaycomponent.pyc — file — .pyc
+- scripts/client/arenainfo.pyc — file — .pyc
+- scripts/client/arenaobserverinfo.pyc — file — .pyc
+- scripts/client/arenapbhcomponent.pyc — file — .pyc
+- scripts/client/artilleryequipment.pyc — file — .pyc
+- scripts/client/atgunpoint.pyc — file — .pyc
+- scripts/client/attackartilleryfort.pyc — file — .pyc
+- scripts/client/attackbomber.pyc — file — .pyc
+- scripts/client/autocannonprojectilerelaxationcontroller.pyc — file — .pyc
+- scripts/client/autocannonsshootingcounter.pyc — file — .pyc
+- scripts/client/autodestroy.pyc — file — .pyc
+- scripts/client/autoreloadersurgecontroller.pyc — file — .pyc
+- scripts/client/autoshootguncontroller.pyc — file — .pyc
+- scripts/client/auxiliaryrocketlaunchercomponent.pyc — file — .pyc
+- scripts/client/avatar.pyc — file — .pyc
+- scripts/client/avatarcommendations.pyc — file — .pyc
+- scripts/client/avatarfairplaymessagecomponent.pyc — file — .pyc
+- scripts/client/avatarinbattlevehicleswitch.pyc — file — .pyc
+- scripts/client/avatarinfo.pyc — file — .pyc
+- scripts/client/avatarpositioncontrol.pyc — file — .pyc
+- scripts/client/avatarvehiclesinfo.pyc — file — .pyc
+- scripts/client/baseaccountextensioncomponent.pyc — file — .pyc
+- scripts/client/basicmine.pyc — file — .pyc
+- scripts/client/battlefurycontroller.pyc — file — .pyc
+- scripts/client/battlehintscomponent.pyc — file — .pyc
+- scripts/client/battlereplay.pyc — file — .pyc
+- scripts/client/benchmarklocation.pyc — file — .pyc
+- scripts/client/bomberswing.pyc — file — .pyc
+- scripts/client/botpoint.pyc — file — .pyc
+- scripts/client/bustlefeedcontroller.pyc — file — .pyc
+- scripts/client/bwobsolete_weather.pyc — file — .pyc
+- scripts/client/cameranode.pyc — file — .pyc
+- scripts/client/capturable.pyc — file — .pyc
+- scripts/client/capturecontrol.pyc — file — .pyc
+- scripts/client/chargeableburstcomponent.pyc — file — .pyc
+- scripts/client/chargeshotcomponent.pyc — file — .pyc
+- scripts/client/chatmanager.pyc — file — .pyc
+- scripts/client/circularflyer.pyc — file — .pyc
+- scripts/client/clientglobalmap.pyc — file — .pyc
+- scripts/client/clientselectablecameraobject.pyc — file — .pyc
+- scripts/client/clientselectablecameravehicle.pyc — file — .pyc
+- scripts/client/clientselectableeasteregg.pyc — file — .pyc
+- scripts/client/clientselectablehangarsswitcher.pyc — file — .pyc
+- scripts/client/clientselectableobject.pyc — file — .pyc
+- scripts/client/clientselectablerankedobject.pyc — file — .pyc
+- scripts/client/clientselectableweblinksopener.pyc — file — .pyc
+- scripts/client/combatselectedarea.pyc — file — .pyc
+- scripts/client/commandmapping.pyc — file — .pyc
+- scripts/client/concentrationmodecomponent.pyc — file — .pyc
+- scripts/client/connection_mgr.pyc — file — .pyc
+- scripts/client/contactinfo.pyc — file — .pyc
+- scripts/client/crestmovingcontroller.pyc — file — .pyc
+- scripts/client/currentvehicle.pyc — file — .pyc
+- scripts/client/customeffect.pyc — file — .pyc
+- scripts/client/customeffectmanager.pyc — file — .pyc
+- scripts/client/deathcomponent.pyc — file — .pyc
+- scripts/client/deathzoneareatriggermask.pyc — file — .pyc
+- scripts/client/debuffcontroller.pyc — file — .pyc
+- scripts/client/debugdrawentity.pyc — file — .pyc
+- scripts/client/destructibleentity.pyc — file — .pyc
+- scripts/client/destructibleentitystate.pyc — file — .pyc
+- scripts/client/destructiblestickers.pyc — file — .pyc
+- scripts/client/detachedturret.pyc — file — .pyc
+- scripts/client/dogtagcomponent.pyc — file — .pyc
+- scripts/client/dogtagsinfo.pyc — file — .pyc
+- scripts/client/dualaccuracy.pyc — file — .pyc
+- scripts/client/dyn_objects_cache.pyc — file — .pyc
+- scripts/client/dyncomponentsgroup.pyc — file — .pyc
+- scripts/client/dyncomponentsgrouphelper.pyc — file — .pyc
+- scripts/client/dynobstaclecomponent.pyc — file — .pyc
+- scripts/client/emission_params.pyc — file — .pyc
+- scripts/client/emptyentity.pyc — file — .pyc
+- scripts/client/enemyvehiclescontroller.pyc — file — .pyc
+- scripts/client/entity_world_object.pyc — file — .pyc
+- scripts/client/entityareabordercomponent.pyc — file — .pyc
+- scripts/client/entitymarkercomponent.pyc — file — .pyc
+- scripts/client/entitypolygonaltriggercomponent.pyc — file — .pyc
+- scripts/client/entityvisualscriptrunner.pyc — file — .pyc
+- scripts/client/exampledestructible.pyc — file — .pyc
+- scripts/client/extrashotclipcomponent.pyc — file — .pyc
+- scripts/client/fairplayvehiclebattlestatscomponent.pyc — file — .pyc
+- scripts/client/filterutilities.pyc — file — .pyc
+- scripts/client/fire.pyc — file — .pyc
+- scripts/client/flagmodel.pyc — file — .pyc
+- scripts/client/flagspawnpoint.pyc — file — .pyc
+- scripts/client/flock.pyc — file — .pyc
+- scripts/client/flockexotic.pyc — file — .pyc
+- scripts/client/flockmanager.pyc — file — .pyc
+- scripts/client/forcedreloadcomponent.pyc — file — .pyc
+- scripts/client/game.pyc — file — .pyc
+- scripts/client/game_params_configs.pyc — file — .pyc
+- scripts/client/gameobject.pyc — file — .pyc
+- scripts/client/generalspacedata.pyc — file — .pyc
+- scripts/client/graphicspresets.pyc — file — .pyc
+- scripts/client/gunmarkercomponent.pyc — file — .pyc
+- scripts/client/gunreloadboost.pyc — file — .pyc
+- scripts/client/hangarvehicle.pyc — file — .pyc
+- scripts/client/healthcomponent.pyc — file — .pyc
+- scripts/client/heatingzonesguncomponent.pyc — file — .pyc
+- scripts/client/herotank.pyc — file — .pyc
+- scripts/client/illuminationflaredetection.pyc — file — .pyc
+- scripts/client/illuminationflaretargetcontroller.pyc — file — .pyc
+- scripts/client/impassablezonecomponent.pyc — file — .pyc
+- scripts/client/improvedrammingcontroller.pyc — file — .pyc
+- scripts/client/inaoezone.pyc — file — .pyc
+- scripts/client/incomingdamagemodifier.pyc — file — .pyc
+- scripts/client/keys.pyc — file — .pyc
+- scripts/client/killcamdatacomponent.pyc — file — .pyc
+- scripts/client/labelcomponent.pyc — file — .pyc
+- scripts/client/limitedvisibilityentity.pyc — file — .pyc
+- scripts/client/listener.pyc — file — .pyc
+- scripts/client/livetagsinfocomponent.pyc — file — .pyc
+- scripts/client/lootablecomponent.pyc — file — .pyc
+- scripts/client/lowchargeshotcontroller.pyc — file — .pyc
+- scripts/client/lowchargeshotpubliccontroller.pyc — file — .pyc
+- scripts/client/mapactivities.pyc — file — .pyc
+- scripts/client/mapstrainingstoragecomponent.pyc — file — .pyc
+- scripts/client/markerpoint.pyc — file — .pyc
+- scripts/client/math_utils.pyc — file — .pyc
+- scripts/client/megalodchunkmodel.pyc — file — .pyc
+- scripts/client/memorycriticalcontroller.pyc — file — .pyc
+- scripts/client/musiccontrollerwwise.pyc — file — .pyc
+- scripts/client/networkentity.pyc — file — .pyc
+- scripts/client/networkreplicationpointcomponent.pyc — file — .pyc
+- scripts/client/networkvehiclehierarchy.pyc — file — .pyc
+- scripts/client/nextclipsreloader.pyc — file — .pyc
+- scripts/client/offlineentity.pyc — file — .pyc
+- scripts/client/offlinemapcreator.pyc — file — .pyc
+- scripts/client/overheatguncomponent.pyc — file — .pyc
+- scripts/client/overheatstackscontroller.pyc — file — .pyc
+- scripts/client/ownvehicle.pyc — file — .pyc
+- scripts/client/personaldeathzone.pyc — file — .pyc
+- scripts/client/pillboxsiegecomponent.pyc — file — .pyc
+- scripts/client/platoonlighting.pyc — file — .pyc
+- scripts/client/platoontank.pyc — file — .pyc
+- scripts/client/playerevents.pyc — file — .pyc
+- scripts/client/poibasecomponent.pyc — file — .pyc
+- scripts/client/poicaptureblockercomponent.pyc — file — .pyc
+- scripts/client/poicomponent.pyc — file — .pyc
+- scripts/client/poiteaminfocomponent.pyc — file — .pyc
+- scripts/client/poivehiclecomponent.pyc — file — .pyc
+- scripts/client/polygonalareatriggerudo.pyc — file — .pyc
+- scripts/client/polygonaldeathzoneareatrigger.pyc — file — .pyc
+- scripts/client/powermodecontroller.pyc — file — .pyc
+- scripts/client/predefined_hosts.pyc — file — .pyc
+- scripts/client/projectilemover.pyc — file — .pyc
+- scripts/client/propellantguncontroller.pyc — file — .pyc
+- scripts/client/protectionzone.pyc — file — .pyc
+- scripts/client/proximity.pyc — file — .pyc
+- scripts/client/pvehudwidgetsstatecomponent.pyc — file — .pyc
+- scripts/client/pveminimapcontroller.pyc — file — .pyc
+- scripts/client/python_macroses.pyc — file — .pyc
+- scripts/client/rechargeablenitrocontroller.pyc — file — .pyc
+- scripts/client/reloadeffect.pyc — file — .pyc
+- scripts/client/replayevents.pyc — file — .pyc
+- scripts/client/reservesevents.pyc — file — .pyc
+- scripts/client/rocketacceleration.pyc — file — .pyc
+- scripts/client/rocketaccelerationcontroller.pyc — file — .pyc
+- scripts/client/safeunpickler.pyc — file — .pyc
+- scripts/client/schema_manager.pyc — file — .pyc
+- scripts/client/secondaryguncomponent.pyc — file — .pyc
+- scripts/client/sector.pyc — file — .pyc
+- scripts/client/sectorbase.pyc — file — .pyc
+- scripts/client/sectorwaypoint.pyc — file — .pyc
+- scripts/client/sequencenetworksync.pyc — file — .pyc
+- scripts/client/services_config.pyc — file — .pyc
+- scripts/client/settings.pyc — file — .pyc
+- scripts/client/shellcalibrationcontroller.pyc — file — .pyc
+- scripts/client/shellparamsswitchercontroller.pyc — file — .pyc
+- scripts/client/shotsreceiver.pyc — file — .pyc
+- scripts/client/sightpointercomponent.pyc — file — .pyc
+- scripts/client/simulatedvehicle.pyc — file — .pyc
+- scripts/client/smoke_screen.pyc — file — .pyc
+- scripts/client/sound_gui_manager.pyc — file — .pyc
+- scripts/client/soundgroups.pyc — file — .pyc
+- scripts/client/spamprotectioncomponent.pyc — file — .pyc
+- scripts/client/specboostmodecomponent.pyc — file — .pyc
+- scripts/client/stagedjetboosterscontroller.pyc — file — .pyc
+- scripts/client/stancedancecontroller.pyc — file — .pyc
+- scripts/client/statemachinenetworksync.pyc — file — .pyc
+- scripts/client/staticdeathzone.pyc — file — .pyc
+- scripts/client/staticdeathzonevisual.pyc — file — .pyc
+- scripts/client/stationaryreloadcontroller.pyc — file — .pyc
+- scripts/client/steprepairpoint.pyc — file — .pyc
+- scripts/client/supportweaponcomponent.pyc — file — .pyc
+- scripts/client/system_events.pyc — file — .pyc
+- scripts/client/tankhangarshadowproxy.pyc — file — .pyc
+- scripts/client/targetdesignatorcontroller.pyc — file — .pyc
+- scripts/client/targetdesignatortargetcontroller.pyc — file — .pyc
+- scripts/client/targetdesignatorteamcontroller.pyc — file — .pyc
+- scripts/client/targetmarkerscomponent.pyc — file — .pyc
+- scripts/client/teaminfo.pyc — file — .pyc
+- scripts/client/teaminfoinbattlevehicleswitch.pyc — file — .pyc
+- scripts/client/teaminfolivescomponent.pyc — file — .pyc
+- scripts/client/teaminfopbhcomponent.pyc — file — .pyc
+- scripts/client/temperatureguncontroller.pyc — file — .pyc
+- scripts/client/testreplicablecomponent.pyc — file — .pyc
+- scripts/client/triggersmanager.pyc — file — .pyc
+- scripts/client/twinguncontroller.pyc — file — .pyc
+- scripts/client/v4shaderconsts.pyc — file — .pyc
+- scripts/client/vehicle.pyc — file — .pyc
+- scripts/client/vehicle_extras.pyc — file — .pyc
+- scripts/client/vehiclebuff.pyc — file — .pyc
+- scripts/client/vehiclecircle.pyc — file — .pyc
+- scripts/client/vehicleeffects.pyc — file — .pyc
+- scripts/client/vehiclefamiliar.pyc — file — .pyc
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

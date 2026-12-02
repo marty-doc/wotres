@@ -1,0 +1,104 @@
+# VFS directory: content/soundzoneprefabs
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:55
+- Entries returned: 85
+- Sections inspected: 0
+
+## Subdirectories
+
+- content/soundzoneprefabs/amb_map_210_bf_epic_desert
+
+## Files and other entries
+
+- content/soundzoneprefabs/01_karelia_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/02_malinovka_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/03_campania_big_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/04_himmelsdorf_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/05_prohorovka_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/06_ensk_big_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/06_ensk_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/07_lakeville_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/08_ruinberg_sm24_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/08_ruinberg_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/101_dday_sm24_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/101_dday_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/105_germany_sm24_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/105_germany_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/10_hills_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/112_eiffel_tower_ctf_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/114_czech_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/115_sweden_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/11_murovanka_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/120_graf_zeppelin_scc_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/120_graf_zeppelin_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/121_lost_paradise_v_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/127_japort_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/128_last_frontier_v_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/13_erlenberg_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/14_siegfried_line_nom_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/14_siegfried_line_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/17_munchen_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/18_cliff_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/19_monastery_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/208_bf_epic_normandy_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/209_wg_epic_suburbia_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/210_bf_epic_desert_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/212_epic_random_valley_sm25_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/212_epic_random_valley_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/217_er_alaska_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/23_westfeld_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/250_br_battle_city2-1_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/251_br_battle_city3_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/252_br_battle_city4_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/28_desert_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/29_el_hallouf_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/31_airfield_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/33_fjord_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/34_redshire_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/35_steppes_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/36_fishing_bay_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/37_caucasus_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/38_mannerheim_line_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/44_north_america_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/45_north_america_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/47_canada_a_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/59_asia_great_wall_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/60_asia_miao_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/63_tundra_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/95_lost_city_ctf_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/99_poland_soundtriggerzones.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_06_ensk_big_river.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_beach.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_factory_north.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_factory_south.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_graf_zeppelin_mountain.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_graf_zeppelin_waves.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_mountain.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_rocket_bunker.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_120_seagulls.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_channel.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_forest_wind.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_sea.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_seaside_01.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_seaside_02.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_seaside_03.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_shallow_01.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_121_lost_paradise_trigger_outland_battle.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_128_last_frontier_cannonade.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_128_last_frontier_water_calm_1.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_128_last_frontier_water_flow.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_13_erlenberg_water_calm.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_252_snow_storm.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_31_airfield_cave.prefab — file — .prefab
+- content/soundzoneprefabs/amb_map_33_fjord_bunker.prefab — file — .prefab
+- content/soundzoneprefabs/gunshottailenvironment.prefab — file — .prefab
+- content/soundzoneprefabs/hangar_v4_sound_ambient.prefab — file — .prefab
+- content/soundzoneprefabs/soundtriggerzone.prefab — file — .prefab
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/metaclass", "source_kind": "runtime_repl", "source_name": "metaclass.Metaclass", "source_path": "REPL://module/metaclass", "target_name": "__builtin__.type"}

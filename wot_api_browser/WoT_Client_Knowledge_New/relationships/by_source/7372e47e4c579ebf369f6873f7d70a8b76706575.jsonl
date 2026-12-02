@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/auto_shoot_guns", "source_kind": "runtime_repl", "source_name": "auto_shoot_guns", "source_path": "REPL://module/auto_shoot_guns", "target_name": "auto_shoot_guns.auto_shoot_guns_common"}

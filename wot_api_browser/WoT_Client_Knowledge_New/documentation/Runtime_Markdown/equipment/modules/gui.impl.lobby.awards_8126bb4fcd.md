@@ -1,0 +1,180 @@
+# gui.impl.lobby.awards
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** Equipment and Consumables
+- **Identifier:** REPL://module/gui.impl.lobby.awards
+- **Objects:** 9
+- **Updated:** 2026-12-02 11:10:30
+
+## Objects
+
+### gui.impl.lobby.awards
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/impl/lobby/awards/__init__.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 13, 
+  "attribute_names": [
+    "CONST_CONTAINER", 
+    "SupportedTokenTypes", 
+    "items_collection_provider", 
+    "packers", 
+    "prefetch", 
+    "tooltip"
+  ]
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "ALL", 
+    "_CONST_CONTAINER__doInit", 
+    "_CONST_CONTAINER__keyByValue", 
+    "getIterator", 
+    "getKeyByValue", 
+    "hasKey", 
+    "hasValue"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER.ALL
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER._CONST_CONTAINER__doInit
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER.getIterator
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER.getKeyByValue
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, value)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER.hasKey
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, key)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.CONST_CONTAINER.hasValue
+
+- Type: method
+- Evidence Levels: CONFIRMED
+- Signature: (cls, value)
+
+**Attributes and Metadata (JSON):**
+
+{
+  "owner_class": "gui.impl.lobby.awards.CONST_CONTAINER"
+}
+
+**Additional Topics:** User Interface
+
+### gui.impl.lobby.awards.SupportedTokenTypes
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 5, 
+  "attribute_names": [
+    "BATTLE_TOKEN", 
+    "PROGRESSION_XP_TOKEN", 
+    "TOKENS"
+  ], 
+  "bases": [
+    "shared_utils.CONST_CONTAINER"
+  ]
+}
+
+**Additional Topics:** User Interface
+
+## Relationships
+
+- gui.impl.lobby.awards.CONST_CONTAINER - **INHERITS** -> __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER.getKeyByValue (Runtime class dictionary)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER._CONST_CONTAINER__doInit (Runtime class dictionary)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER.getIterator (Runtime class dictionary)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER.hasValue (Runtime class dictionary)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER.ALL (Runtime class dictionary)
+- gui.impl.lobby.awards.CONST_CONTAINER - **DECLARES_METHOD** -> gui.impl.lobby.awards.CONST_CONTAINER.hasKey (Runtime class dictionary)
+- gui.impl.lobby.awards - **IMPORTS** -> gui.impl.lobby.awards.tooltip (Runtime module namespace reference)
+- gui.impl.lobby.awards - **IMPORTS** -> gui.impl.lobby.awards.items_collection_provider (Runtime module namespace reference)
+- gui.impl.lobby.awards - **IMPORTS** -> gui.impl.lobby.awards.prefetch (Runtime module namespace reference)
+- gui.impl.lobby.awards.SupportedTokenTypes - **INHERITS** -> shared_utils.CONST_CONTAINER (Runtime class __bases__)
+- gui.impl.lobby.awards - **IMPORTS** -> gui.impl.lobby.awards.packers (Runtime module namespace reference)

@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/gui.lootbox_system", "source_kind": "runtime_repl", "source_name": "gui.lootbox_system", "source_path": "REPL://module/gui.lootbox_system", "target_name": "gui.lootbox_system.base"}

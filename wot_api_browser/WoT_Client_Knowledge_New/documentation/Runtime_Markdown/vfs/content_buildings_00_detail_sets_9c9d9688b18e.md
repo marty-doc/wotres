@@ -1,0 +1,161 @@
+# VFS directory: content/buildings/00_detail_sets
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:53:25
+- Entries returned: 141
+- Sections inspected: 0
+
+## Subdirectories
+
+- None reported
+
+## Files and other entries
+
+- content/buildings/00_detail_sets/detail_set_airfield_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_airfield_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_airfield_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_am_city_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_03_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_03_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_asianhouses_03_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_bricks_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_bricks_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_bricks_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_bricks_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_bricks_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cardboardtrims_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cardboardtrims_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cardboardtrims_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_castle_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cathedral_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cathedral_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_cathedral_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_caucasusbridge_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_caucasusbridge_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_caucasusbridge_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_church_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_church_01_am2.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_church_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_church_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_desert_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_desert_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_desert_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_egyptcitypoor_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_egyptcitypoor_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_egyptcitypoor_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_03_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_03_gbmt.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_03_mao.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_04_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_04_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_04_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_05_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_05_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_epic_desert_05_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_factory_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_factory_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_factory_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_firestairs_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_firestairs_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_firestairs_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_fjord_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_fjord_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_fjord_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_03_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_03_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_glass_03_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_industrial_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_industrial_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_industrial_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_lost_city_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_lost_city_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_lost_city_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_monastery_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_monastery_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_monastery_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_newcity_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_newcity_01_am2.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_newcity_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_newcity_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_newcity_02_am2.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_03_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_03_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_03_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_04_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_04_am2.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_04_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_04_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_05_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_05_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_oldcity_05_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_railroadstation_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_railroadstation_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_railroadstation_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_reichstag_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_reichstag_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_reichstag_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_skyscraper_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_skyscraper_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_skyscraper_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_sovietcity_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_sovietcity_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_sovietcity_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_02_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_02_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_stone_02_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_thermalpowerplant_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_thermalpowerplant_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_thermalpowerplant_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_townhall_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_townhall_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_townhall_01_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertank_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertank_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertank_gmm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertower_01_am.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertower_01_anm.dds — file — .dds
+- content/buildings/00_detail_sets/detail_set_watertower_01_gmm.dds — file — .dds
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

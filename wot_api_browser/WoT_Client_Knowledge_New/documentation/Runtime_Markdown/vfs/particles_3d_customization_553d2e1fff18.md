@@ -1,0 +1,117 @@
+# VFS directory: particles/3d_customization
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:49:56
+- Entries returned: 98
+- Sections inspected: 0
+
+## Subdirectories
+
+- particles/3d_customization/cus_03_brutal_night_vision_device
+- particles/3d_customization/cus_04_brutal_machine_gun
+- particles/3d_customization/cus_07_scout_motobike
+- particles/3d_customization/cus_101_wt_container
+- particles/3d_customization/cus_103_a15_mouse_mascot
+- particles/3d_customization/cus_109_celestial_bell
+- particles/3d_customization/cus_10_marine_harpoon
+- particles/3d_customization/cus_111_celestial_chest
+- particles/3d_customization/cus_113_historical_m129
+- particles/3d_customization/cus_11_marine_shark
+- particles/3d_customization/cus_120_biker_engine
+- particles/3d_customization/cus_121_biker_bike
+- particles/3d_customization/cus_123_aviation_radar
+- particles/3d_customization/cus_129_revelry_gnome
+- particles/3d_customization/cus_12_asia_dragon_head
+- particles/3d_customization/cus_135_armiesa_projector
+- particles/3d_customization/cus_137_bp18_machinegun
+- particles/3d_customization/cus_138_bp18_locker
+- particles/3d_customization/cus_146_cs_radar
+- particles/3d_customization/cus_14_asia_dragon_weapon
+- particles/3d_customization/cus_166_armiesgb_machinegun
+- particles/3d_customization/cus_170_lunar_horse
+- particles/3d_customization/cus_171_lunar_fireworks
+- particles/3d_customization/cus_182_bp19_barsign
+- particles/3d_customization/cus_185_sp_spotlighter
+- particles/3d_customization/cus_188_sp_welders
+- particles/3d_customization/cus_190_armiesa_signallamp
+- particles/3d_customization/cus_201_ls_emp_plazmoid
+- particles/3d_customization/cus_203_ls_emp_gunlamp
+- particles/3d_customization/cus_209_ob_lantern
+- particles/3d_customization/cus_20_rock_guitar
+- particles/3d_customization/cus_213_ob_lamellararmor
+- particles/3d_customization/cus_215_ls_machinegun
+- particles/3d_customization/cus_216_ls_gasbaloons
+- particles/3d_customization/cus_219_fb26_ball
+- particles/3d_customization/cus_21_rock_stage_fire_generator
+- particles/3d_customization/cus_220_fb26_referee
+- particles/3d_customization/cus_224_db_basket
+- particles/3d_customization/cus_225_db_boat
+- particles/3d_customization/cus_229_challenges_insignia
+- particles/3d_customization/cus_22_rock_soffits
+- particles/3d_customization/cus_233_challenges_armor
+- particles/3d_customization/cus_236_ls_reinforcedflashlight
+- particles/3d_customization/cus_238_ls_trophywheels
+- particles/3d_customization/cus_242_jm_lighting
+- particles/3d_customization/cus_243_jm_bbq
+- particles/3d_customization/cus_244_bp21_gb_browning
+- particles/3d_customization/cus_249_bp21_j_machinegun
+- particles/3d_customization/cus_250_bp21_j_searchlight_01
+- particles/3d_customization/cus_254_bp21_r_machinegun
+- particles/3d_customization/cus_261_fcn_tiger
+- particles/3d_customization/cus_265_wt_gun
+- particles/3d_customization/cus_267_wt_trap
+- particles/3d_customization/cus_26_mystic_mirror
+- particles/3d_customization/cus_271_space_crewstuff
+- particles/3d_customization/cus_274_polar_lights
+- particles/3d_customization/cus_280_pm3_laser
+- particles/3d_customization/cus_281_pm3_rifle
+- particles/3d_customization/cus_284_fcn_totem
+- particles/3d_customization/cus_289_hw_spiderspotlight
+- particles/3d_customization/cus_28_mystic_monkey
+- particles/3d_customization/cus_296_takeout_popcorn
+- particles/3d_customization/cus_299_retro_tv
+- particles/3d_customization/cus_29_mystic_suitcases
+- particles/3d_customization/cus_301_retro_lan
+- particles/3d_customization/cus_304_bp21_demon
+- particles/3d_customization/cus_314_telemetry_plotter
+- particles/3d_customization/cus_315_orbiter_prototype
+- particles/3d_customization/cus_31_sp_horseshoe
+- particles/3d_customization/cus_32_sp_goldpot
+- particles/3d_customization/cus_339_ho_camera
+- particles/3d_customization/cus_341_ho_detectiveoffice
+- particles/3d_customization/cus_36_fgm_machinegun
+- particles/3d_customization/cus_37_fgm_projector
+- particles/3d_customization/cus_45_fgm_brokencontainer
+- particles/3d_customization/cus_46_ls_tv_01
+- particles/3d_customization/cus_47_ls_tv_02
+- particles/3d_customization/cus_53_armiesg_projector
+- particles/3d_customization/cus_56_armiesa_searchlight
+- particles/3d_customization/cus_66_pm3_jetpack
+- particles/3d_customization/cus_68_pm3_goliaph
+- particles/3d_customization/cus_70_pm3_camera
+- particles/3d_customization/cus_78_nationsa_lamp
+- particles/3d_customization/cus_94_wt_electricgun
+- particles/3d_customization/cus_97_wt_electriccontainer
+- particles/3d_customization/cus_99_wt_machinegun
+
+## Files and other entries
+
+- particles/3d_customization/cus_hang_gunslot_epic.effbin — file — .effbin
+- particles/3d_customization/cus_hang_gunslot_legendary_trail.effbin — file — .effbin
+- particles/3d_customization/cus_hanging_gunslot_epic.seq — file — .seq
+- particles/3d_customization/cus_hanging_gunslot_legendary.seq — file — .seq
+- particles/3d_customization/cus_hanging_horizontal_epic.seq — file — .seq
+- particles/3d_customization/cus_hanging_horizontal_legendary.seq — file — .seq
+- particles/3d_customization/cus_hanging_vertical_epic.seq — file — .seq
+- particles/3d_customization/cus_hanging_vertical_legendary.seq — file — .seq
+- particles/3d_customization/cus_welding_horizontal_epic.effbin — file — .effbin
+- particles/3d_customization/cus_welding_horizontal_legendary.effbin — file — .effbin
+- particles/3d_customization/cus_welding_vertical_epic.effbin — file — .effbin
+- particles/3d_customization/cus_welding_vertical_legendary.effbin — file — .effbin
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

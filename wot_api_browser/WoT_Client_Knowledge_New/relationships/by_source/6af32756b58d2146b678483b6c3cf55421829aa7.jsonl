@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/hints", "source_kind": "runtime_repl", "source_name": "hints", "source_path": "REPL://module/hints", "target_name": "hints.battle"}

@@ -1,0 +1,187 @@
+# VFS directory: system/maps
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:10
+- Entries returned: 168
+- Sections inspected: 0
+
+## Subdirectories
+
+- system/maps/ocean
+- system/maps/post_processing
+- system/maps/shimmer
+
+## Files and other entries
+
+- system/maps/aid_null.dds — file — .dds
+- system/maps/beastroomcubemap01.dds — file — .dds
+- system/maps/black1x1.dds — file — .dds
+- system/maps/bubbles.dds — file — .dds
+- system/maps/cloud_edges.dds — file — .dds
+- system/maps/cloud_edges_.dds — file — .dds
+- system/maps/cloud_loom_brood.dds — file — .dds
+- system/maps/cloud_loom_brood_.dds — file — .dds
+- system/maps/clouds_mask.dds — file — .dds
+- system/maps/col_black.dds — file — .dds
+- system/maps/col_white.dds — file — .dds
+- system/maps/cubemap_desert.dds — file — .dds
+- system/maps/dapple_map.dds — file — .dds
+- system/maps/debug_texture1.dds — file — .dds
+- system/maps/debug_texture2.dds — file — .dds
+- system/maps/decal_default.dds — file — .dds
+- system/maps/decal_default_normal.dds — file — .dds
+- system/maps/default_camouflage_map.dds — file — .dds
+- system/maps/default_norms.dds — file — .dds
+- system/maps/dithering.dds — file — .dds
+- system/maps/earth_01.dds — file — .dds
+- system/maps/edge_drawer_destructible_overlay.dds — file — .dds
+- system/maps/edge_drawer_overlay.dds — file — .dds
+- system/maps/env_brdf_lut.dds — file — .dds
+- system/maps/evening_cch.dds — file — .dds
+- system/maps/expo_cch.dds — file — .dds
+- system/maps/fadetoblack.dds — file — .dds
+- system/maps/foam.dds — file — .dds
+- system/maps/footprint.dds — file — .dds
+- system/maps/footprint.texformat — file — .texformat
+- system/maps/forward_tex_generator_spec_irradiance.dds — file — .dds
+- system/maps/fx_arc.dds — file — .dds
+- system/maps/fx_flare_dowlight.dds — file — .dds
+- system/maps/fx_flare_glow.dds — file — .dds
+- system/maps/fx_flare_glow_2.dds — file — .dds
+- system/maps/fx_flare_glow_4.dds — file — .dds
+- system/maps/fx_flare_halo.dds — file — .dds
+- system/maps/fx_flare_lamplight.dds — file — .dds
+- system/maps/fx_flare_sparks.dds — file — .dds
+- system/maps/fx_flare_trees.dds — file — .dds
+- system/maps/fx_flare_trees.texformat — file — .texformat
+- system/maps/fx_flare_volumelight.dds — file — .dds
+- system/maps/fx_mask_flare.dds — file — .dds
+- system/maps/fx_mask_flare.texformat — file — .texformat
+- system/maps/fx_mask_flare_2.dds — file — .dds
+- system/maps/fx_mask_flare_new.dds — file — .dds
+- system/maps/fx_puff.dds — file — .dds
+- system/maps/gamma_wizard_logo.dds — file — .dds
+- system/maps/gamma_wizard_logo.texformat — file — .texformat
+- system/maps/gamma_wizard_pattern.dds — file — .dds
+- system/maps/gamma_wizard_pattern.texformat — file — .texformat
+- system/maps/gradient.dds — file — .dds
+- system/maps/gradient.texformat — file — .texformat
+- system/maps/ice_lut.dds — file — .dds
+- system/maps/inv_table_float_r32.dds — file — .dds
+- system/maps/invalid_decal_am_ati1n.dds — file — .dds
+- system/maps/invalid_decal_am_bc7.dds — file — .dds
+- system/maps/invalid_decal_am_dxt1.dds — file — .dds
+- system/maps/invalid_decal_am_dxt3.dds — file — .dds
+- system/maps/invalid_decal_am_dxt5.dds — file — .dds
+- system/maps/invalid_decal_gmm_ati1n.dds — file — .dds
+- system/maps/invalid_decal_gmm_bc7.dds — file — .dds
+- system/maps/invalid_decal_gmm_dxt1.dds — file — .dds
+- system/maps/invalid_decal_gmm_dxt3.dds — file — .dds
+- system/maps/invalid_decal_gmm_dxt5.dds — file — .dds
+- system/maps/invalid_decal_nm_ati1n.dds — file — .dds
+- system/maps/invalid_decal_nm_bc7.dds — file — .dds
+- system/maps/invalid_decal_nm_dxt1.dds — file — .dds
+- system/maps/invalid_decal_nm_dxt3.dds — file — .dds
+- system/maps/invalid_decal_nm_dxt5.dds — file — .dds
+- system/maps/invalid_decal_nocomp.dds — file — .dds
+- system/maps/invalid_decal_other_ati1n.dds — file — .dds
+- system/maps/invalid_decal_other_bc7.dds — file — .dds
+- system/maps/invalid_decal_other_dxt1.dds — file — .dds
+- system/maps/invalid_decal_other_dxt3.dds — file — .dds
+- system/maps/invalid_decal_other_dxt5.dds — file — .dds
+- system/maps/lens_dust.dds — file — .dds
+- system/maps/lens_dust2.dds — file — .dds
+- system/maps/lens_dust_mask.dds — file — .dds
+- system/maps/lenscolor.dds — file — .dds
+- system/maps/lenscolor3.dds — file — .dds
+- system/maps/lenscolorf.dds — file — .dds
+- system/maps/lensdiffract.dds — file — .dds
+- system/maps/lensdirt.dds — file — .dds
+- system/maps/lensdirt2.dds — file — .dds
+- system/maps/lensdirt3.dds — file — .dds
+- system/maps/lensdirtcaptured.dds — file — .dds
+- system/maps/lensdirtcaptured2.dds — file — .dds
+- system/maps/lensdirtdef.dds — file — .dds
+- system/maps/lensstar.dds — file — .dds
+- system/maps/lensstar3.dds — file — .dds
+- system/maps/lensstar4.dds — file — .dds
+- system/maps/lut_night.dds — file — .dds
+- system/maps/malinovka_fog.dds — file — .dds
+- system/maps/mark3_cch.dds — file — .dds
+- system/maps/mask.dds — file — .dds
+- system/maps/mask_glow.dds — file — .dds
+- system/maps/mask_glow_alpha.dds — file — .dds
+- system/maps/mie_gradient.dds — file — .dds
+- system/maps/mie_gradient.texformat — file — .texformat
+- system/maps/moon.dds — file — .dds
+- system/maps/moon_hangar.dds — file — .dds
+- system/maps/moon_ny.dds — file — .dds
+- system/maps/moon_ny_2016.dds — file — .dds
+- system/maps/moon_ny_2019.dds — file — .dds
+- system/maps/moon_opacity.dds — file — .dds
+- system/maps/noise.dds — file — .dds
+- system/maps/noise3x3.dds — file — .dds
+- system/maps/noise4x4.dds — file — .dds
+- system/maps/noise6x6.dds — file — .dds
+- system/maps/normals_ggx_rough.dds — file — .dds
+- system/maps/notfound.dds — file — .dds
+- system/maps/null_sim.dds — file — .dds
+- system/maps/pmrem.dds — file — .dds
+- system/maps/points_on_sphere.dds — file — .dds
+- system/maps/projection_decal_default_gm.dds — file — .dds
+- system/maps/psf.dds — file — .dds
+- system/maps/psf2_ldr.dds — file — .dds
+- system/maps/psf_ldr.dds — file — .dds
+- system/maps/psf_ldr1.dds — file — .dds
+- system/maps/psf_ldr2.dds — file — .dds
+- system/maps/psf_rgbe.dds — file — .dds
+- system/maps/rain_dash.dds — file — .dds
+- system/maps/rain_dash.texformat — file — .texformat
+- system/maps/rain_splat_alpha.dds — file — .dds
+- system/maps/rain_splat_alpha_cam2.dds — file — .dds
+- system/maps/raindrop01.dds — file — .dds
+- system/maps/raindrop02.dds — file — .dds
+- system/maps/raindropsbig.dds — file — .dds
+- system/maps/raindust.dds — file — .dds
+- system/maps/ref_bwclouds.dds — file — .dds
+- system/maps/ref_industrial.dds — file — .dds
+- system/maps/rem.dds — file — .dds
+- system/maps/shadow.dds — file — .dds
+- system/maps/slens_map.dds — file — .dds
+- system/maps/slens_nornal.dds — file — .dds
+- system/maps/snow_flakes.dds — file — .dds
+- system/maps/splodge.dds — file — .dds
+- system/maps/splodge.texformat — file — .texformat
+- system/maps/stars.dds — file — .dds
+- system/maps/stipple.dds — file — .dds
+- system/maps/sun.dds — file — .dds
+- system/maps/sun.texformat — file — .texformat
+- system/maps/sun_1.dds — file — .dds
+- system/maps/sun_3.dds — file — .dds
+- system/maps/sun_aberation3.dds — file — .dds
+- system/maps/sun_small.dds — file — .dds
+- system/maps/void_cch.dds — file — .dds
+- system/maps/void_cch1.dds — file — .dds
+- system/maps/void_cch3.dds — file — .dds
+- system/maps/void_cch_default.dds — file — .dds
+- system/maps/void_cch_h_gf.dds — file — .dds
+- system/maps/void_cch_h_vd.dds — file — .dds
+- system/maps/vt_mask.dds — file — .dds
+- system/maps/water_cookie.dds — file — .dds
+- system/maps/water_impact.dds — file — .dds
+- system/maps/water_impact_alpha.dds — file — .dds
+- system/maps/water_splash.dds — file — .dds
+- system/maps/waves1_norms.dds — file — .dds
+- system/maps/waves2.dds — file — .dds
+- system/maps/waves3_n.dds — file — .dds
+- system/maps/waves_sea.dds — file — .dds
+- system/maps/wetness_waves.dds — file — .dds
+- system/maps/wg_emblem.dds — file — .dds
+- system/maps/wire_n.dds — file — .dds
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime class __bases__", "line_number": 0, "relation_type": "INHERITS", "source": {}, "source_file": "REPL://module/helpers.ro_property", "source_kind": "runtime_repl", "source_name": "helpers.ro_property.ROPropertyMeta", "source_path": "REPL://module/helpers.ro_property", "target_name": "__builtin__.type"}

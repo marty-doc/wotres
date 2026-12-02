@@ -1,0 +1,96 @@
+# gui.Scaleform.genConsts.CLANS_ALIASES
+
+- **Source:** REPL
+- **Source Status:** CONFIRMED
+- **Topic:** Clans and Team Play
+- **Identifier:** REPL://module/gui.Scaleform.genConsts.CLANS_ALIASES
+- **Objects:** 2
+- **Updated:** 2026-12-02 11:03:33
+
+## Objects
+
+### gui.Scaleform.genConsts.CLANS_ALIASES
+
+- Type: module
+- Evidence Levels: CONFIRMED
+
+**Representation:**
+
+scripts/client/gui/Scaleform/genConsts/CLANS_ALIASES.pyc
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "CLANS_ALIASES"
+  ]
+}
+
+**Additional Topics:** User Interface, Equipment and Consumables
+
+### gui.Scaleform.genConsts.CLANS_ALIASES.CLANS_ALIASES
+
+- Type: class
+- Evidence Levels: CONFIRMED
+
+**Attributes and Metadata (JSON):**
+
+{
+  "attribute_count": 48, 
+  "attribute_names": [
+    "CLAN_PERSONAL_INVITES_VIEW_ALIAS", 
+    "CLAN_PERSONAL_INVITES_WINDOW_PY", 
+    "CLAN_PERSONAL_INVITES_WINDOW_UI", 
+    "CLAN_PROFILE_GLOBALMAP_INFO_VIEW_ALIAS", 
+    "CLAN_PROFILE_GLOBALMAP_INFO_VIEW_LINKAGE", 
+    "CLAN_PROFILE_GLOBALMAP_PROMO_VIEW_ALIAS", 
+    "CLAN_PROFILE_GLOBALMAP_PROMO_VIEW_LINKAGE", 
+    "CLAN_PROFILE_GLOBALMAP_VIEW_ALIAS", 
+    "CLAN_PROFILE_GLOBALMAP_VIEW_LINKAGE", 
+    "CLAN_PROFILE_INVITES_VIEW_ALIAS", 
+    "CLAN_PROFILE_INVITES_VIEW_LINKAGE", 
+    "CLAN_PROFILE_INVITES_WINDOW_PY", 
+    "CLAN_PROFILE_MAIN_WINDOW_PY", 
+    "CLAN_PROFILE_MAIN_WINDOW_UI", 
+    "CLAN_PROFILE_PERSONNEL_VIEW_ALIAS", 
+    "CLAN_PROFILE_PERSONNEL_VIEW_LINKAGE", 
+    "CLAN_PROFILE_PROVINCE_RENDERER", 
+    "CLAN_PROFILE_REQUESTS_VIEW_ALIAS", 
+    "CLAN_PROFILE_REQUESTS_VIEW_LINKAGE", 
+    "CLAN_PROFILE_SELF_PROVINCE_RENDERER", 
+    "CLAN_PROFILE_SEND_INVITES_WINDOW_PY", 
+    "CLAN_PROFILE_STRONGHOLDS_VIEW_ALIAS", 
+    "CLAN_PROFILE_STRONGHOLDS_VIEW_LINKAGE", 
+    "CLAN_PROFILE_SUMMARY_VIEW_ALIAS", 
+    "CLAN_PROFILE_SUMMARY_VIEW_LINKAGE", 
+    "CLAN_PROFILE_TABLE_STATISTICS_VIEW_ALIAS", 
+    "CLAN_PROFILE_TABLE_STATISTICS_VIEW_LINKAGE", 
+    "CLAN_SEARCH_INFO_PY", 
+    "CLAN_SEARCH_WINDOW_PY", 
+    "INVITE_WINDOW_DUMMY_NO_ACTUAL", 
+    "INVITE_WINDOW_DUMMY_NO_EXPIRED", 
+    "INVITE_WINDOW_DUMMY_NO_INVITES_ACTUAL", 
+    "INVITE_WINDOW_DUMMY_NO_INVITES_ALL", 
+    "INVITE_WINDOW_DUMMY_NO_INVITES_EXPIRED", 
+    "INVITE_WINDOW_DUMMY_NO_INVITES_PROCESSED", 
+    "INVITE_WINDOW_DUMMY_NO_PERSONAL_INVITES", 
+    "INVITE_WINDOW_DUMMY_NO_PROCESSED", 
+    "INVITE_WINDOW_DUMMY_SERVER_ERROR", 
+    "INVITE_WINDOW_FILTER_ACTUAL", 
+    "INVITE_WINDOW_FILTER_ALL", 
+    "INVITE_WINDOW_FILTER_EXPIRED", 
+    "INVITE_WINDOW_FILTER_PROCESSED", 
+    "INVITE_WINDOW_INVITES_FILTERS", 
+    "INVITE_WINDOW_REQUESTS_FILTERS"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+**Additional Topics:** User Interface, Equipment and Consumables
+
+## Relationships
+
+- gui.Scaleform.genConsts.CLANS_ALIASES.CLANS_ALIASES - **INHERITS** -> __builtin__.object (Runtime class __bases__)

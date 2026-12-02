@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/xml.parsers", "source_kind": "runtime_repl", "source_name": "xml.parsers", "source_path": "REPL://module/xml.parsers", "target_name": "xml.parsers.expat"}

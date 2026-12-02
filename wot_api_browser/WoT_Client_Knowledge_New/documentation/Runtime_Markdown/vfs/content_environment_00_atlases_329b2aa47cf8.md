@@ -1,0 +1,153 @@
+# VFS directory: content/environment/00_atlases
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:54:13
+- Entries returned: 133
+- Sections inspected: 0
+
+## Subdirectories
+
+- None reported
+
+## Files and other entries
+
+- content/environment/00_atlases/atlas_flowers_01_am.dds — file — .dds
+- content/environment/00_atlases/atlas_flowers_01_anm.dds — file — .dds
+- content/environment/00_atlases/atlas_flowers_01_gmm.dds — file — .dds
+- content/environment/00_atlases/env213_atlas_am.dds — file — .dds
+- content/environment/00_atlases/env213_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/env213_atlas_gbmt.dds — file — .dds
+- content/environment/00_atlases/env213_atlas_mao.dds — file — .dds
+- content/environment/00_atlases/hd_env_045_sand_cliffs_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_045_sand_cliffs_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_045_sand_cliffs_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_045_sand_cliffs_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_059_caucasus_rocks_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_059_caucasus_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_059_caucasus_rocks_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_059_caucasus_rocks_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_063_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_as_032_coverstones_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_as_033_paddyfiled_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_as_033_paddyfiled_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_as_033_paddyfiled_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_as_033_paddyfiled_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_asjp_007_barge_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_001_cliff_rocks_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_001_cliff_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_001_cliff_rocks_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_001_cliff_rocks_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_001_karelia_stones_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_003_cliff_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_01_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_02_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_03_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_04_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_05_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_06_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_cliff_07_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_004_snow_rocks_01_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_004_snow_rocks_01_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_004_snow_rocks_01_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_004_snow_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_01_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_02_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_03_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_04_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_05_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_06_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_cliff_07_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_rocks_atlas_am.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_rocks_atlas_gbmt.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_005_cliff_rocks_atlas_mao.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_044_cliff_stone_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_044_cliff_stone_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_044_cliff_stone_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_044_cliff_stones_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_049_caucasuscliffs_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_049_caucasuscliffs_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_059_greatwallrocks_01_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_060_rockcliffs_atlas_am_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_060_rockcliffs_atlas_am_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_060_rockcliffs_atlas_am_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_cliff_rock_01_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_cliff_rock_01_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_cliff_rock_01_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_01-02_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_03-04_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_05-07_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_08_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_09_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarock_11_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_063_tundrarocks_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_tundrarocks_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_063_tundrarocks_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_101_14_stones_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_101_cliff_rocks_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_101_cliff_rocks_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_101_cliff_rocks_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_101_rockpiles_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_465_icefall_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_477_stella_figure_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_477_stella_figure_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_477_stella_figure_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_477_stella_figure_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_eu_500_swedishpeak_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_eu_60_rockcliffs_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_na_047_canada_coverstones_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_su_079_rustyvessel_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_su_079_rustyvessel_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_su_079_rustyvessel_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_su_092_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_uni_003_sandsteep_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_003_sandsteep_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_uni_003_sandsteep_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_003_sandsteep_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_089_heapofsand_01_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_uni_089_heapofsand_02_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_uni_623_rotaryexcavator_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_623_rotaryexcavator_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_env_uni_623_rotaryexcavator_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_623_rotaryexcavator_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_env_uni_635_icechunks1_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_030_rock_desert_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_envaf_030_rock_desert_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_030_rock_desert_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_envaf_030_rock_desert_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_envaf_033_cliff_cliff_01_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_033_cliff_cliff_04_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_033_cliff_cliff_06_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_033_cliff_rocks_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_envaf_033_cliff_rocks_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_envaf_033_cliff_rocks_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_envaf_033_cliff_rocks_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_eu_006_swedenmountains_atlas_blend.dds — file — .dds
+- content/environment/00_atlases/hd_out_eu_063_mountains_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_eu_063_mountains_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_eu_063_mountains_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacier_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacier_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacier_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacierice_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacierice_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_002_glacierice_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_004_quarry_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_004_quarry_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/hd_out_uni_004_quarry_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/icechunks_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/icechunks_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/icechunks_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_02_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_02_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_02_atlas_mao.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_atlas_am.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_atlas_gbmt.atlas_processed — file — .atlas_processed
+- content/environment/00_atlases/sandsteep_snow_atlas_mao.atlas_processed — file — .atlas_processed
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

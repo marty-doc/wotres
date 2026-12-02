@@ -1,0 +1,104 @@
+# VFS directory: scripts/client/gui
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:15
+- Entries returned: 85
+- Sections inspected: 0
+
+## Subdirectories
+
+- scripts/client/gui/achievements
+- scripts/client/gui/anonymizer
+- scripts/client/gui/app_loader
+- scripts/client/gui/armor_flashlight
+- scripts/client/gui/awards
+- scripts/client/gui/badges
+- scripts/client/gui/battle_control
+- scripts/client/gui/battle_hints
+- scripts/client/gui/battle_pass
+- scripts/client/gui/battle_results
+- scripts/client/gui/challenges
+- scripts/client/gui/clans
+- scripts/client/gui/collection
+- scripts/client/gui/customization
+- scripts/client/gui/doc_loaders
+- scripts/client/gui/easy_tank_equip
+- scripts/client/gui/entitlements
+- scripts/client/gui/event_boards
+- scripts/client/gui/filters
+- scripts/client/gui/game_control
+- scripts/client/gui/game_loading
+- scripts/client/gui/gift_system
+- scripts/client/gui/goodies
+- scripts/client/gui/graphics_optimization_controller
+- scripts/client/gui/hangar_cameras
+- scripts/client/gui/hangar_presets
+- scripts/client/gui/impl
+- scripts/client/gui/ingame_help
+- scripts/client/gui/integrated_auction
+- scripts/client/gui/limited_ui
+- scripts/client/gui/lobby_state_machine
+- scripts/client/gui/login
+- scripts/client/gui/lootbox_system
+- scripts/client/gui/mapbox
+- scripts/client/gui/marathon
+- scripts/client/gui/mods
+- scripts/client/gui/offers
+- scripts/client/gui/periodic_battles
+- scripts/client/gui/pet_system
+- scripts/client/gui/platform
+- scripts/client/gui/prb_control
+- scripts/client/gui/prebattle_hints
+- scripts/client/gui/prestige
+- scripts/client/gui/promo
+- scripts/client/gui/ranked_battles
+- scripts/client/gui/scaleform
+- scripts/client/gui/selectable_reward
+- scripts/client/gui/server_events
+- scripts/client/gui/shared
+- scripts/client/gui/sounds
+- scripts/client/gui/subhangar
+- scripts/client/gui/tournament
+- scripts/client/gui/veh_mechanics
+- scripts/client/gui/veh_post_progression
+- scripts/client/gui/wgcg
+- scripts/client/gui/wgnc
+- scripts/client/gui/winback
+
+## Files and other entries
+
+- scripts/client/gui/__init__.pyc — file — .pyc
+- scripts/client/gui/active_vehicle.pyc — file — .pyc
+- scripts/client/gui/browser.pyc — file — .pyc
+- scripts/client/gui/clienthangarspace.pyc — file — .pyc
+- scripts/client/gui/clientupdatemanager.pyc — file — .pyc
+- scripts/client/gui/debugmonitorview.pyc — file — .pyc
+- scripts/client/gui/debugview.pyc — file — .pyc
+- scripts/client/gui/dialogsinterface.pyc — file — .pyc
+- scripts/client/gui/dog_tag_composer.pyc — file — .pyc
+- scripts/client/gui/guisettings.pyc — file — .pyc
+- scripts/client/gui/hangar_cam_settings.pyc — file — .pyc
+- scripts/client/gui/hangar_config.pyc — file — .pyc
+- scripts/client/gui/hangar_vehicle_appearance.pyc — file — .pyc
+- scripts/client/gui/hangar_vehicle_appearance_system.pyc — file — .pyc
+- scripts/client/gui/ingamesoundnotifications.pyc — file — .pyc
+- scripts/client/gui/inputhandler.pyc — file — .pyc
+- scripts/client/gui/lobby_context.pyc — file — .pyc
+- scripts/client/gui/lobby_ctx_listener.pyc — file — .pyc
+- scripts/client/gui/lobby_ctx_notifiers.pyc — file — .pyc
+- scripts/client/gui/macroses.pyc — file — .pyc
+- scripts/client/gui/override_scaleform_views_manager.pyc — file — .pyc
+- scripts/client/gui/referral_program.pyc — file — .pyc
+- scripts/client/gui/shop.pyc — file — .pyc
+- scripts/client/gui/simple_turret_rotator.pyc — file — .pyc
+- scripts/client/gui/systemmessages.pyc — file — .pyc
+- scripts/client/gui/training_room_external_handlers.pyc — file — .pyc
+- scripts/client/gui/turret_gun_angles.pyc — file — .pyc
+- scripts/client/gui/vehicle_view_states.pyc — file — .pyc
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

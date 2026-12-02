@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/gui.veh_mechanics", "source_kind": "runtime_repl", "source_name": "gui.veh_mechanics", "source_path": "REPL://module/gui.veh_mechanics", "target_name": "gui.veh_mechanics.battle"}

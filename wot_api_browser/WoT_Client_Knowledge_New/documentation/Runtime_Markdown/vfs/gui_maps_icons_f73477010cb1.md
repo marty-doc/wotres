@@ -1,0 +1,161 @@
+# VFS directory: gui/maps/icons
+
+- Source: ResMgr.readDirectory
+- Evidence: CONFIRMED_RUNTIME
+- Updated: 2026-12-02 10:50:28
+- Entries returned: 142
+- Sections inspected: 0
+
+## Subdirectories
+
+- gui/maps/icons/account_completion
+- gui/maps/icons/account_dashboard
+- gui/maps/icons/achievement
+- gui/maps/icons/achievements
+- gui/maps/icons/actions
+- gui/maps/icons/advanced_achievements
+- gui/maps/icons/ammopanel
+- gui/maps/icons/armor_inspector
+- gui/maps/icons/artefact
+- gui/maps/icons/attachments_preview
+- gui/maps/icons/awards
+- gui/maps/icons/battle
+- gui/maps/icons/battlehelp
+- gui/maps/icons/battleloading
+- gui/maps/icons/battlematters
+- gui/maps/icons/battlenotifier
+- gui/maps/icons/battlepass
+- gui/maps/icons/battleroyale
+- gui/maps/icons/battletypes
+- gui/maps/icons/blueprints
+- gui/maps/icons/boosters
+- gui/maps/icons/buttons
+- gui/maps/icons/challenges
+- gui/maps/icons/clans
+- gui/maps/icons/clansupply
+- gui/maps/icons/collectionitems
+- gui/maps/icons/collections
+- gui/maps/icons/commendations
+- gui/maps/icons/common
+- gui/maps/icons/components
+- gui/maps/icons/crew
+- gui/maps/icons/crewbooks
+- gui/maps/icons/crewbundles
+- gui/maps/icons/crewheader
+- gui/maps/icons/crewwidget
+- gui/maps/icons/crystalsinfo
+- gui/maps/icons/customization
+- gui/maps/icons/death_cam
+- gui/maps/icons/dedication
+- gui/maps/icons/demountkit
+- gui/maps/icons/dogtags
+- gui/maps/icons/elitewindow
+- gui/maps/icons/emoji
+- gui/maps/icons/epicbattles
+- gui/maps/icons/event
+- gui/maps/icons/eventboards
+- gui/maps/icons/excluded_maps
+- gui/maps/icons/filters
+- gui/maps/icons/flags
+- gui/maps/icons/formation
+- gui/maps/icons/hangar
+- gui/maps/icons/hangareventbanners
+- gui/maps/icons/hangartutorial
+- gui/maps/icons/header_footer
+- gui/maps/icons/historicalbattles
+- gui/maps/icons/hof
+- gui/maps/icons/imageview
+- gui/maps/icons/levels
+- gui/maps/icons/library
+- gui/maps/icons/liveops
+- gui/maps/icons/loadout
+- gui/maps/icons/lobby
+- gui/maps/icons/lootboxsystem
+- gui/maps/icons/manual
+- gui/maps/icons/map
+- gui/maps/icons/mapbox
+- gui/maps/icons/mapstraining
+- gui/maps/icons/marathon
+- gui/maps/icons/marksongun
+- gui/maps/icons/matchmaker
+- gui/maps/icons/mentoring_license
+- gui/maps/icons/messenger
+- gui/maps/icons/militarybadge
+- gui/maps/icons/missions
+- gui/maps/icons/mode_selector
+- gui/maps/icons/modules
+- gui/maps/icons/moduletypes
+- gui/maps/icons/nationchange
+- gui/maps/icons/nations
+- gui/maps/icons/numerical_stepper
+- gui/maps/icons/offers
+- gui/maps/icons/orders
+- gui/maps/icons/personal_missions_30
+- gui/maps/icons/personal_reserves
+- gui/maps/icons/personalexchangerates
+- gui/maps/icons/personalmissions
+- gui/maps/icons/petsystem
+- gui/maps/icons/pingstatus
+- gui/maps/icons/platoon
+- gui/maps/icons/player_subscriptions
+- gui/maps/icons/pointsofinterest
+- gui/maps/icons/popovers
+- gui/maps/icons/post_battle
+- gui/maps/icons/prebattle_highlights
+- gui/maps/icons/premacc
+- gui/maps/icons/prestige
+- gui/maps/icons/progressbarub
+- gui/maps/icons/progressivereward
+- gui/maps/icons/quests
+- gui/maps/icons/rankedbattles
+- gui/maps/icons/recertification
+- gui/maps/icons/referral
+- gui/maps/icons/research
+- gui/maps/icons/reserves
+- gui/maps/icons/reservetypes
+- gui/maps/icons/roleexp
+- gui/maps/icons/roleskills
+- gui/maps/icons/seasons
+- gui/maps/icons/selectablereward
+- gui/maps/icons/seniorityawards
+- gui/maps/icons/sequence
+- gui/maps/icons/settings
+- gui/maps/icons/shell
+- gui/maps/icons/shellmodes
+- gui/maps/icons/skilltree
+- gui/maps/icons/specialization
+- gui/maps/icons/statistic
+- gui/maps/icons/storage
+- gui/maps/icons/store
+- gui/maps/icons/stronghold_event
+- gui/maps/icons/subscription
+- gui/maps/icons/tankmen
+- gui/maps/icons/tanksetup
+- gui/maps/icons/tech_tree
+- gui/maps/icons/tooltip
+- gui/maps/icons/tradein
+- gui/maps/icons/ui
+- gui/maps/icons/ui_kit
+- gui/maps/icons/usermissions
+- gui/maps/icons/vehcompare
+- gui/maps/icons/vehicle
+- gui/maps/icons/vehicle_hub
+- gui/maps/icons/vehiclecollector
+- gui/maps/icons/vehicleroles
+- gui/maps/icons/vehiclestates
+- gui/maps/icons/vehicletypes
+- gui/maps/icons/vehparams
+- gui/maps/icons/vehpostprogression
+- gui/maps/icons/vehpreview
+- gui/maps/icons/winback
+- gui/maps/icons/windows
+
+## Files and other entries
+
+- gui/maps/icons/img.png — file — .png
+## Collection limits
+
+- Directory entries are bounded per job.
+- DataSection traversal is read-only and depth/node limited.
+- Binary payloads are not copied into Markdown.
+- Absence from this report does not prove absence from every VFS package.

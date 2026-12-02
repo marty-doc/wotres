@@ -1,0 +1,1 @@
+{"category": "relationships", "coverage": "FOUND", "evidence": "Runtime module namespace reference", "line_number": 0, "relation_type": "IMPORTS", "source": {}, "source_file": "REPL://module/Crypto.Util._number_new", "source_kind": "runtime_repl", "source_name": "Crypto.Util._number_new", "source_path": "REPL://module/Crypto.Util._number_new", "target_name": "sys"}
