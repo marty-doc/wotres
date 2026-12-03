@@ -659,6 +659,35 @@ def transform_mesh(mesh, scale_x=1.0, scale_y=1.0,
     return result
 
 
+def apply_mesh_origin(mesh, mode):
+    """Return a translated mesh whose selected origin is at (0, 0, 0).
+
+    The mesh shape and dimensions are preserved. Reapplying the same mode
+    produces no additional translation.
+    """
+    if mesh is None or not mesh.vertices:
+        return mesh
+
+    minimum, maximum = mesh.bounds()
+    center_x = (minimum[0] + maximum[0]) / 2.0
+    center_z = (minimum[2] + maximum[2]) / 2.0
+
+    mode = str(mode).strip().lower()
+    if mode == "middle center":
+        origin_y = (minimum[1] + maximum[1]) / 2.0
+    elif mode == "top center":
+        origin_y = maximum[1]
+    else:
+        origin_y = minimum[1]
+
+    return transform_mesh(
+        mesh,
+        offset_x=-center_x,
+        offset_y=-origin_y,
+        offset_z=-center_z
+    )
+
+
 def normalize_mesh(mesh):
     if not mesh.vertices:
         return mesh
@@ -1538,6 +1567,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.controls_frame = controls
 
         self._build_geometry_controls(controls)
+        self._build_origin_controls(controls)
         self._build_transform_controls(controls)
         self._build_display_controls(controls)
         self._build_export_controls(controls)
@@ -1671,6 +1701,32 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.top_diameter_label.configure(
             text="Top diameter: %.3f m" % (top_radius * 2.0)
         )
+
+    def _build_origin_controls(self, parent):
+        frame = self._section(parent, "Origin Position (Coordinate Origin)")
+
+        ttk.Label(frame, text="Coordinate origin").pack(anchor=tk.W)
+        self.origin_var = tk.StringVar()
+        self.origin_var.set("Bottom Center")
+        self.origin_combo = ttk.Combobox(
+            frame,
+            textvariable=self.origin_var,
+            values=("Bottom Center", "Middle Center", "Top Center"),
+            state="readonly"
+        )
+        self.origin_combo.pack(fill=tk.X, pady=3)
+
+        ttk.Button(
+            frame,
+            text="Apply Origin",
+            command=self._apply_origin
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Label(
+            frame,
+            text="X/Z: model centre; Y = 0: selected height",
+            wraplength=270
+        ).pack(anchor=tk.W, pady=(1, 2))
 
     def _build_transform_controls(self, parent):
         frame = self._section(parent, "Position (metres)")
@@ -1955,6 +2011,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             values = self._collect_geometry_values()
 
             mesh = create_geometry(kind, values)
+            mesh = apply_mesh_origin(mesh, self.origin_var.get())
 
             position = (
                 self._get_value("pos_x"),
@@ -1980,6 +2037,24 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         except Exception as error:
             messagebox.showerror(
                 "Geometry error",
+                str(error),
+                parent=self
+            )
+
+    def _apply_origin(self):
+        if self.mesh is None:
+            return
+
+        try:
+            self.mesh = apply_mesh_origin(
+                self.mesh, self.origin_var.get()
+            )
+            if self.viewport is not None:
+                self.viewport.set_mesh(self.mesh, auto_center=False)
+            self._update_model_info()
+        except Exception as error:
+            messagebox.showerror(
+                "Origin error",
                 str(error),
                 parent=self
             )
@@ -2187,7 +2262,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             return
 
         try:
-            self.mesh = import_obj(path)
+            self.mesh = apply_mesh_origin(
+                import_obj(path), self.origin_var.get()
+            )
 
             if self.viewport is not None:
                 self.viewport.set_mesh(self.mesh)
