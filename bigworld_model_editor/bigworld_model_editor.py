@@ -30,6 +30,26 @@ except Exception:
     OpenGLFrame = object
 
 
+try:
+    text_type = unicode
+except NameError:
+    text_type = str
+
+
+def obj_unicode(value):
+    if isinstance(value, text_type):
+        return value
+    if sys.version_info[0] < 3 and isinstance(value, str):
+        try:
+            return value.decode("utf-8")
+        except Exception:
+            try:
+                return value.decode("cp1251")
+            except Exception:
+                return value.decode("latin-1")
+    return text_type(value)
+
+
 APP_TITLE = "BigWorld Model Editor"
 
 BW_MAGIC = 0x62A14E45
@@ -734,6 +754,12 @@ def transform_mesh(mesh, scale_x=1.0, scale_y=1.0,
 
     for face in mesh.faces:
         result.add_face(*face)
+    result.uvs = list(getattr(mesh, "uvs", []))
+    result.face_uvs = list(getattr(mesh, "face_uvs", []))
+    result.face_normal_indices = list(getattr(mesh, "face_normal_indices", []))
+    result.obj_normals = list(getattr(mesh, "obj_normals", []))
+    result.materials = dict(getattr(mesh, "materials", {}))
+    result.face_materials = list(getattr(mesh, "face_materials", []))
 
     result.calculate_normals()
     return result
@@ -892,7 +918,7 @@ def export_obj(mesh, path):
     base = os.path.splitext(path)[0]
     mtl_path = base + ".mtl"
     mtl_name = os.path.basename(mtl_path)
-    name = to_text(mesh.name).replace(" ", "_")
+    name = obj_unicode(mesh.name).replace(" ", "_")
     handle = io.open(path, "w", encoding="utf-8", newline="\n")
     try:
         handle.write(u"# BigWorld Model Editor\n# Units: metres\n")
@@ -912,11 +938,11 @@ def export_obj(mesh, path):
         for fi, face in enumerate(mesh.faces):
             material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
             if material != current_material and material:
-                handle.write(u"usemtl %s\n" % to_text(material).replace(" ", "_"))
+                handle.write(u"usemtl %s\n" % obj_unicode(material).replace(" ", "_"))
                 current_material = material
             uv_indices = mesh.face_uvs[fi] if fi < len(mesh.face_uvs) else (None,None,None)
             normal_indices = mesh.face_normal_indices[fi] if fi < len(mesh.face_normal_indices) else None
-            if normal_indices is None and len(source_normals) == len(mesh.faces):
+            if (not normal_indices or all(v is None for v in normal_indices)) and len(source_normals) == len(mesh.faces):
                 normal_indices = (fi,fi,fi)
             tokens = []
             for corner in range(3):
@@ -938,7 +964,7 @@ def export_obj(mesh, path):
         mtl = io.open(mtl_path, "w", encoding="utf-8", newline="\n")
         try:
             for material_name, props in mesh.materials.items():
-                mtl.write(u"newmtl %s\n" % to_text(material_name).replace(" ", "_"))
+                mtl.write(u"newmtl %s\n" % obj_unicode(material_name).replace(" ", "_"))
                 for key in ("Ka","Kd","Ks"):
                     if key in props:
                         mtl.write(u"%s %.6f %.6f %.6f\n" % ((key,) + tuple(props[key])))
@@ -946,7 +972,7 @@ def export_obj(mesh, path):
                     if key in props:
                         mtl.write(u"%s %.6f\n" % (key, props[key]))
                 if "map_Kd" in props:
-                    mtl.write(u"map_Kd %s\n" % to_text(props["map_Kd"]))
+                    mtl.write(u"map_Kd %s\n" % obj_unicode(props["map_Kd"]))
                 mtl.write(u"\n")
         finally:
             mtl.close()
@@ -1381,16 +1407,10 @@ class BigWorldViewport(OpenGLFrame):
     def _draw_mesh(self, mesh):
         if not mesh.vertices or not mesh.faces:
             return
-
-        glColor4f(
-            self.object_color[0],
-            self.object_color[1],
-            self.object_color[2],
-            self.object_alpha
-        )
-
         glPushAttrib(GL_ALL_ATTRIB_BITS)
         try:
+            glColor4f(self.object_color[0], self.object_color[1],
+                      self.object_color[2], self.object_alpha)
             if self.wireframe:
                 glDisable(GL_LIGHTING)
                 glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
@@ -1399,24 +1419,25 @@ class BigWorldViewport(OpenGLFrame):
                 glEnable(GL_LIGHTING)
                 glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
             glPushMatrix()
-        cx, cy, cz = self.pivot
-        glTranslatef(cx, cy, cz)
-        glRotatef(self.model_rotation_x, 1.0, 0.0, 0.0)
-        glRotatef(self.model_rotation_y, 0.0, 1.0, 0.0)
-        glTranslatef(-cx, -cy, -cz)
-
-            glBegin(GL_TRIANGLES)
-            for face_index, face in enumerate(mesh.faces):
-                if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
-                    continue
-                if face_index < len(mesh.normals):
-                    normal = mesh.normals[face_index]
-                    glNormal3f(normal[0], normal[1], normal[2])
-                for index in face:
-                    vertex = mesh.vertices[index]
-                    glVertex3f(vertex[0], vertex[1], vertex[2])
-            glEnd()
-            glPopMatrix()
+            try:
+                cx, cy, cz = self.pivot
+                glTranslatef(cx, cy, cz)
+                glRotatef(self.model_rotation_x, 1.0, 0.0, 0.0)
+                glRotatef(self.model_rotation_y, 0.0, 1.0, 0.0)
+                glTranslatef(-cx, -cy, -cz)
+                glBegin(GL_TRIANGLES)
+                for face_index, face in enumerate(mesh.faces):
+                    if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+                        continue
+                    if face_index < len(mesh.normals):
+                        normal = mesh.normals[face_index]
+                        glNormal3f(normal[0], normal[1], normal[2])
+                    for index in face:
+                        vertex = mesh.vertices[index]
+                        glVertex3f(vertex[0], vertex[1], vertex[2])
+                glEnd()
+            finally:
+                glPopMatrix()
         finally:
             glPopAttrib()
 
