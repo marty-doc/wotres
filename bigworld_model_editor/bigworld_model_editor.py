@@ -2,6 +2,7 @@
 from __future__ import print_function
 
 import os
+import io
 import sys
 import math
 import struct
@@ -278,6 +279,7 @@ class Mesh(object):
         self.uvs = []
         self.face_uvs = []
         self.face_normal_indices = []
+        self.obj_normals = []
         self.materials = {}
         self.face_materials = []
         self._bounds_cache = None
@@ -710,6 +712,8 @@ def clone_mesh(mesh):
         result.add_face(*face)
     result.uvs = list(getattr(mesh, "uvs", []))
     result.face_uvs = list(getattr(mesh, "face_uvs", []))
+    result.face_normal_indices = list(getattr(mesh, "face_normal_indices", []))
+    result.obj_normals = list(getattr(mesh, "obj_normals", []))
     result.materials = dict(getattr(mesh, "materials", {}))
     result.face_materials = list(getattr(mesh, "face_materials", []))
     result.calculate_normals()
@@ -796,90 +800,209 @@ def normalize_mesh(mesh):
 # OBJ import/export
 # ============================================================
 
-def export_obj(mesh, path):
-    handle = open(path, "w")
+def _obj_index(value, count, label):
+    index = int(value)
+    if index < 0:
+        index = count + index
+    else:
+        index -= 1
+    if index < 0 or index >= count:
+        raise ValueError("OBJ %s index out of range: %s" % (label, value))
+    return index
 
+
+def _triangulate_obj_polygon(points):
+    """Ear-clipping triangulation for simple concave polygons."""
+    if len(points) == 3:
+        return [(0, 1, 2)]
+    normal = [0.0, 0.0, 0.0]
+    for i in range(len(points)):
+        p, q = points[i], points[(i+1) % len(points)]
+        normal[0] += (p[1]-q[1])*(p[2]+q[2])
+        normal[1] += (p[2]-q[2])*(p[0]+q[0])
+        normal[2] += (p[0]-q[0])*(p[1]+q[1])
+    axis = max(range(3), key=lambda k: abs(normal[k]))
+    projected = [tuple(p[k] for k in range(3) if k != axis) for p in points]
+    area = 0.0
+    for i in range(len(projected)):
+        x1,y1 = projected[i]
+        x2,y2 = projected[(i+1) % len(projected)]
+        area += x1*y2-x2*y1
+    if abs(area) < 1e-12:
+        raise ValueError("OBJ polygon is degenerate and cannot be triangulated")
+    orient = 1.0 if area > 0 else -1.0
+    remaining = list(range(len(points)))
+    result = []
+    def cross2(a,b,c):
+        return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    def inside(p,a,b,c):
+        e1=orient*cross2(a,b,p); e2=orient*cross2(b,c,p); e3=orient*cross2(c,a,p)
+        return e1 >= -1e-10 and e2 >= -1e-10 and e3 >= -1e-10
+    guard = 0
+    while len(remaining) > 3 and guard < len(points)*len(points):
+        guard += 1
+        ear_found = False
+        for j in range(len(remaining)):
+            ia, ib, ic = remaining[j-1], remaining[j], remaining[(j+1) % len(remaining)]
+            a,b,c = projected[ia],projected[ib],projected[ic]
+            if orient*cross2(a,b,c) <= 1e-12:
+                continue
+            if any(inside(projected[k],a,b,c) for k in remaining if k not in (ia,ib,ic)):
+                continue
+            result.append((ia,ib,ic))
+            del remaining[j]
+            ear_found = True
+            break
+        if not ear_found:
+            raise ValueError("OBJ polygon is self-intersecting or too degenerate")
+    if len(remaining) == 3:
+        result.append(tuple(remaining))
+    return result
+
+
+def _read_mtl(path):
+    materials = {}
+    current = None
+    if not os.path.isfile(path):
+        return materials
+    handle = io.open(path, "r", encoding="utf-8", errors="replace")
     try:
-        handle.write("# BigWorld Model Editor\n")
-        handle.write("# Units: metres\n")
-        handle.write("o %s\n" % mesh.name.replace(" ", "_"))
-
-        for vertex in mesh.vertices:
-            handle.write(
-                "v %.9f %.9f %.9f\n" %
-                (vertex[0], vertex[1], vertex[2])
-            )
-
-        for face in mesh.faces:
-            handle.write(
-                "f %d %d %d\n" %
-                (face[0] + 1, face[1] + 1, face[2] + 1)
-            )
-
+        for raw in handle:
+            parts = raw.strip().split()
+            if not parts:
+                continue
+            key = parts[0]
+            if key == "newmtl" and len(parts) > 1:
+                current = parts[1]
+                materials[current] = {}
+            elif current is not None and key in ("Ka", "Kd", "Ks") and len(parts) >= 4:
+                materials[current][key] = tuple(float(v) for v in parts[1:4])
+            elif current is not None and key in ("Ns", "d", "Tr") and len(parts) > 1:
+                materials[current][key] = float(parts[1])
+            elif current is not None and key == "map_Kd" and len(parts) > 1:
+                materials[current][key] = " ".join(parts[1:])
     finally:
         handle.close()
+    return materials
+
+
+def export_obj(mesh, path):
+    if mesh is None:
+        raise ValueError("No mesh to export")
+    base = os.path.splitext(path)[0]
+    mtl_path = base + ".mtl"
+    mtl_name = os.path.basename(mtl_path)
+    name = to_text(mesh.name).replace(" ", "_")
+    handle = io.open(path, "w", encoding="utf-8", newline="\n")
+    try:
+        handle.write(u"# BigWorld Model Editor\n# Units: metres\n")
+        handle.write(u"mtllib %s\n" % mtl_name)
+        handle.write(u"o %s\n" % name)
+        for v in mesh.vertices:
+            handle.write(u"v %.9f %.9f %.9f\n" % v)
+        for uv in mesh.uvs:
+            handle.write(u"vt %.9f %.9f\n" % (uv[0], uv[1]))
+        source_normals = list(getattr(mesh, "obj_normals", []))
+        if not source_normals:
+            mesh.calculate_normals()
+            source_normals = list(mesh.normals)
+        for n in source_normals:
+            handle.write(u"vn %.9f %.9f %.9f\n" % (n[0], n[1], n[2]))
+        current_material = None
+        for fi, face in enumerate(mesh.faces):
+            material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
+            if material != current_material and material:
+                handle.write(u"usemtl %s\n" % to_text(material).replace(" ", "_"))
+                current_material = material
+            uv_indices = mesh.face_uvs[fi] if fi < len(mesh.face_uvs) else (None,None,None)
+            normal_indices = mesh.face_normal_indices[fi] if fi < len(mesh.face_normal_indices) else None
+            if normal_indices is None and len(source_normals) == len(mesh.faces):
+                normal_indices = (fi,fi,fi)
+            tokens = []
+            for corner in range(3):
+                vi = face[corner] + 1
+                ti = uv_indices[corner] + 1 if uv_indices and uv_indices[corner] is not None else None
+                ni = normal_indices[corner] + 1 if normal_indices and normal_indices[corner] is not None else None
+                if ti is not None and ni is not None:
+                    tokens.append(u"%d/%d/%d" % (vi,ti,ni))
+                elif ti is not None:
+                    tokens.append(u"%d/%d" % (vi,ti))
+                elif ni is not None:
+                    tokens.append(u"%d//%d" % (vi,ni))
+                else:
+                    tokens.append(u"%d" % vi)
+            handle.write(u"f %s\n" % u" ".join(tokens))
+    finally:
+        handle.close()
+    if mesh.materials:
+        mtl = io.open(mtl_path, "w", encoding="utf-8", newline="\n")
+        try:
+            for material_name, props in mesh.materials.items():
+                mtl.write(u"newmtl %s\n" % to_text(material_name).replace(" ", "_"))
+                for key in ("Ka","Kd","Ks"):
+                    if key in props:
+                        mtl.write(u"%s %.6f %.6f %.6f\n" % ((key,) + tuple(props[key])))
+                for key in ("Ns","d","Tr"):
+                    if key in props:
+                        mtl.write(u"%s %.6f\n" % (key, props[key]))
+                if "map_Kd" in props:
+                    mtl.write(u"map_Kd %s\n" % to_text(props["map_Kd"]))
+                mtl.write(u"\n")
+        finally:
+            mtl.close()
 
 
 def import_obj(path):
     mesh = Mesh(os.path.splitext(os.path.basename(path))[0])
-
-    handle = open(path, "r")
-
+    source_normals = []
+    current_material = None
+    mtl_files = []
+    handle = io.open(path, "r", encoding="utf-8-sig", errors="replace")
     try:
-        for line in handle:
-            line = line.strip()
-
+        for raw in handle:
+            line = raw.strip()
             if not line or line.startswith("#"):
                 continue
-
             parts = line.split()
-
-            if not parts:
-                continue
-
-            if parts[0] == "v" and len(parts) >= 4:
-                mesh.add_vertex(
-                    float(parts[1]),
-                    float(parts[2]),
-                    float(parts[3])
-                )
-
-            elif parts[0] == "f" and len(parts) >= 4:
-                indices = []
-
+            key = parts[0]
+            if key == "o" and len(parts) > 1:
+                mesh.name = " ".join(parts[1:])
+            elif key == "v" and len(parts) >= 4:
+                mesh.add_vertex(float(parts[1]),float(parts[2]),float(parts[3]))
+            elif key == "vt" and len(parts) >= 3:
+                mesh.uvs.append((float(parts[1]),float(parts[2])))
+            elif key == "vn" and len(parts) >= 4:
+                source_normals.append((float(parts[1]),float(parts[2]),float(parts[3])))
+            elif key == "mtllib" and len(parts) > 1:
+                mtl_files.extend(parts[1:])
+            elif key == "usemtl" and len(parts) > 1:
+                current_material = " ".join(parts[1:])
+            elif key == "f" and len(parts) >= 4:
+                corners = []
                 for token in parts[1:]:
-                    index_text = token.split("/")[0]
-                    index = int(index_text)
-
-                    if index < 0:
-                        index = len(mesh.vertices) + index
-                    else:
-                        index -= 1
-
-                    if index < 0 or index >= len(mesh.vertices):
-                        raise ValueError(
-                            "OBJ face index out of range: %s" % token
-                        )
-
-                    indices.append(index)
-
-                # OBJ polygons are triangulated as a fan.
-                for i in range(1, len(indices) - 1):
-                    mesh.add_face(
-                        indices[0],
-                        indices[i],
-                        indices[i + 1]
-                    )
-
+                    fields = token.split("/")
+                    vi = _obj_index(fields[0],len(mesh.vertices),"vertex")
+                    ti = _obj_index(fields[1],len(mesh.uvs),"texture") if len(fields)>1 and fields[1] else None
+                    ni = _obj_index(fields[2],len(source_normals),"normal") if len(fields)>2 and fields[2] else None
+                    corners.append((vi,ti,ni))
+                points = [mesh.vertices[c[0]] for c in corners]
+                for tri in _triangulate_obj_polygon(points):
+                    selected = [corners[i] for i in tri]
+                    mesh.add_face(selected[0][0],selected[1][0],selected[2][0])
+                    mesh.face_uvs.append(tuple(c[1] for c in selected))
+                    mesh.face_normal_indices.append(tuple(c[2] for c in selected))
+                    mesh.face_materials.append(current_material)
     finally:
         handle.close()
-
+    directory = os.path.dirname(os.path.abspath(path))
+    for mtl_file in mtl_files:
+        mesh.materials.update(_read_mtl(os.path.join(directory, mtl_file)))
+    mesh.obj_normals = source_normals
     mesh.calculate_normals()
-
     if not mesh.vertices:
         raise ValueError("OBJ file contains no vertices")
-
     return mesh
+
 
 
 # ============================================================
