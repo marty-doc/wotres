@@ -276,14 +276,30 @@ class Mesh(object):
         self.faces = []
         self.normals = []
         self.uvs = []
+        self.face_uvs = []
+        self.face_normal_indices = []
+        self.materials = {}
+        self.face_materials = []
         self._bounds_cache = None
 
     def add_vertex(self, x, y, z):
-        self.vertices.append((float(x), float(y), float(z)))
+        values = (float(x), float(y), float(z))
+        if any(math.isnan(v) or math.isinf(v) for v in values):
+            raise ValueError("Geometry contains NaN or Infinity")
+        if any(abs(v) > 1000000.0 for v in values):
+            raise ValueError("Geometry coordinate exceeds the 1,000,000 metre safety limit")
+        if len(self.vertices) >= 250000:
+            raise ValueError("Geometry exceeds the 250,000 vertex safety limit")
+        self.vertices.append(values)
         self._bounds_cache = None
 
     def add_face(self, a, b, c):
-        self.faces.append((int(a), int(b), int(c)))
+        face = (int(a), int(b), int(c))
+        if any(index < 0 or index >= len(self.vertices) for index in face):
+            raise ValueError("Face index is outside the vertex array")
+        if len(self.faces) >= 500000:
+            raise ValueError("Geometry exceeds the 500,000 triangle safety limit")
+        self.faces.append(face)
         self.normals = []
 
     def calculate_normals(self):
@@ -380,6 +396,58 @@ class Mesh(object):
 # Geometry generators
 # ============================================================
 
+def orient_mesh_outward(mesh, torus_major_radius=None):
+    """Orient triangles toward the outside of a closed generated primitive."""
+    if mesh is None or not mesh.vertices:
+        return mesh
+    center = mesh.center()
+    fixed = []
+    for face in mesh.faces:
+        if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+            continue
+        a, b, c = [mesh.vertices[i] for i in face]
+        ab = (b[0]-a[0], b[1]-a[1], b[2]-a[2])
+        ac = (c[0]-a[0], c[1]-a[1], c[2]-a[2])
+        n = (ab[1]*ac[2]-ab[2]*ac[1], ab[2]*ac[0]-ab[0]*ac[2], ab[0]*ac[1]-ab[1]*ac[0])
+        p = ((a[0]+b[0]+c[0])/3.0, (a[1]+b[1]+c[1])/3.0, (a[2]+b[2]+c[2])/3.0)
+        if torus_major_radius is None:
+            out = (p[0]-center[0], p[1]-center[1], p[2]-center[2])
+        else:
+            radial = math.sqrt(p[0]*p[0] + p[2]*p[2])
+            out = (p[0]-torus_major_radius*p[0]/radial, p[1], p[2]-torus_major_radius*p[2]/radial) if radial > 1e-9 else (0.0, p[1], 0.0)
+        if n[0]*out[0] + n[1]*out[1] + n[2]*out[2] < 0.0:
+            face = (face[0], face[2], face[1])
+        fixed.append(face)
+    mesh.faces = fixed
+    mesh.calculate_normals()
+    return mesh
+
+
+def validate_mesh_geometry(mesh, repair_winding=False):
+    report = {"vertices": len(mesh.vertices), "triangles": len(mesh.faces),
+              "invalid_indices": 0, "degenerate_faces": 0, "non_finite_vertices": 0}
+    for vertex in mesh.vertices:
+        if any(math.isnan(v) or math.isinf(v) for v in vertex):
+            report["non_finite_vertices"] += 1
+    for face in mesh.faces:
+        if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+            report["invalid_indices"] += 1
+            continue
+        if len(set(face)) != 3:
+            report["degenerate_faces"] += 1
+            continue
+        a, b, c = [mesh.vertices[i] for i in face]
+        ab = (b[0]-a[0], b[1]-a[1], b[2]-a[2])
+        ac = (c[0]-a[0], c[1]-a[1], c[2]-a[2])
+        n = (ab[1]*ac[2]-ab[2]*ac[1], ab[2]*ac[0]-ab[0]*ac[2], ab[0]*ac[1]-ab[1]*ac[0])
+        if sum(v*v for v in n) <= 1e-20:
+            report["degenerate_faces"] += 1
+    if repair_winding and not report["invalid_indices"] and not report["degenerate_faces"]:
+        orient_mesh_outward(mesh)
+    report["valid"] = not (report["invalid_indices"] or report["degenerate_faces"] or report["non_finite_vertices"])
+    return report
+
+
 def make_cube(width=1.0, height=1.0, depth=1.0):
     mesh = Mesh("Cube")
 
@@ -413,8 +481,7 @@ def make_cube(width=1.0, height=1.0, depth=1.0):
     for face in faces:
         mesh.add_face(*face)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh)
 
 
 def make_box(width=1.0, height=1.0, depth=1.0):
@@ -425,36 +492,36 @@ def make_box(width=1.0, height=1.0, depth=1.0):
 
 def make_sphere(radius=0.5, segments=24, rings=16):
     mesh = Mesh("Sphere")
-
-    segments = max(3, int(segments))
-    rings = max(2, int(rings))
-
-    for ring in range(rings + 1):
+    radius = abs(safe_float(radius, 0.5))
+    segments = int(clamp(int(segments), 3, 512))
+    rings = int(clamp(int(rings), 2, 512))
+    top = len(mesh.vertices)
+    mesh.add_vertex(0.0, radius, 0.0)
+    rows = []
+    for ring in range(1, rings):
         phi = math.pi * float(ring) / float(rings)
-
-        for segment in range(segments + 1):
-            theta = 2.0 * math.pi * float(segment) / float(segments)
-
-            x = radius * math.sin(phi) * math.cos(theta)
-            y = radius * math.cos(phi)
-            z = radius * math.sin(phi) * math.sin(theta)
-
-            mesh.add_vertex(x, y, z)
-
-    row = segments + 1
-
-    for ring in range(rings):
+        row = []
         for segment in range(segments):
-            a = ring * row + segment
-            b = a + 1
-            c = a + row
-            d = c + 1
+            theta = 2.0 * math.pi * float(segment) / float(segments)
+            row.append(len(mesh.vertices))
+            mesh.add_vertex(radius*math.sin(phi)*math.cos(theta), radius*math.cos(phi), radius*math.sin(phi)*math.sin(theta))
+        rows.append(row)
+    bottom = len(mesh.vertices)
+    mesh.add_vertex(0.0, -radius, 0.0)
+    for segment in range(segments):
+        nxt = (segment + 1) % segments
+        mesh.add_face(top, rows[0][segment], rows[0][nxt])
+    for ring in range(len(rows)-1):
+        upper, lower = rows[ring], rows[ring+1]
+        for segment in range(segments):
+            nxt = (segment + 1) % segments
+            mesh.add_face(upper[segment], lower[segment], upper[nxt])
+            mesh.add_face(upper[nxt], lower[segment], lower[nxt])
+    for segment in range(segments):
+        nxt = (segment + 1) % segments
+        mesh.add_face(rows[-1][segment], bottom, rows[-1][nxt])
+    return orient_mesh_outward(mesh)
 
-            mesh.add_face(a, c, b)
-            mesh.add_face(b, c, d)
-
-    mesh.calculate_normals()
-    return mesh
 
 
 def make_cylinder(radius=0.5, height=1.0, segments=32):
@@ -491,8 +558,7 @@ def make_cylinder(radius=0.5, height=1.0, segments=32):
         # Top
         mesh.add_face(top_center, segments + i, segments + nxt)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh)
 
 
 def make_cone(radius=0.5, height=1.0, segments=32):
@@ -521,8 +587,7 @@ def make_cone(radius=0.5, height=1.0, segments=32):
         mesh.add_face(i, nxt, tip)
         mesh.add_face(center, nxt, i)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh)
 
 
 def make_frustum(bottom_radius=0.5, top_radius=0.25,
@@ -560,8 +625,7 @@ def make_frustum(bottom_radius=0.5, top_radius=0.25,
         mesh.add_face(bottom_center, nxt, i)
         mesh.add_face(top_center, segments + i, segments + nxt)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh)
 
 
 def make_prism(radius=0.5, height=1.0, sides=6):
@@ -597,8 +661,7 @@ def make_pyramid(radius=0.5, height=1.0, sides=4):
         mesh.add_face(i, nxt, tip)
         mesh.add_face(center, nxt, i)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh)
 
 
 def make_torus(major_radius=0.5, minor_radius=0.15,
@@ -632,8 +695,7 @@ def make_torus(major_radius=0.5, minor_radius=0.15,
             mesh.add_face(a, c, b)
             mesh.add_face(b, c, d)
 
-    mesh.calculate_normals()
-    return mesh
+    return orient_mesh_outward(mesh, major_radius)
 
 
 # ============================================================
