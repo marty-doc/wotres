@@ -1406,8 +1406,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         tk.Toplevel.__init__(self, master)
 
         self.title("BigWorld 3D Model Editor")
-        self.geometry("1250x820")
-        self.minsize(900, 600)
+        self.geometry("1360x860")
+        self.minsize(1050, 650)
 
         self.mesh = None
         self.source_dds = None
@@ -1440,16 +1440,22 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             self.variables[name].set(str(value))
 
     def _build_ui(self):
+        # A fixed-width control column and a stretchable viewport column.
+        # Grid prevents the OpenGL widget from stealing space from controls.
         root = ttk.Frame(self)
         root.pack(fill=tk.BOTH, expand=True)
+        root.grid_rowconfigure(0, weight=1)
+        root.grid_columnconfigure(0, weight=0, minsize=330)
+        root.grid_columnconfigure(1, weight=1)
 
-        left = ttk.Frame(root, width=300)
-        left.pack(side=tk.LEFT, fill=tk.Y, padx=6, pady=6)
-        left.pack_propagate(False)
+        left = ttk.Frame(root, width=330)
+        left.grid(row=0, column=0, sticky="ns", padx=(6, 3), pady=6)
+        left.grid_propagate(False)
 
         right = ttk.Frame(root)
-        right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True,
-                   padx=6, pady=6)
+        right.grid(row=0, column=1, sticky="nsew", padx=(3, 6), pady=6)
+        right.grid_rowconfigure(1, weight=1)
+        right.grid_columnconfigure(0, weight=1)
 
         self._build_controls(left)
         self._build_viewport(right)
@@ -1458,7 +1464,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         canvas = tk.Canvas(
             parent,
             highlightthickness=0,
-            width=280
+            width=300,
+            borderwidth=0
         )
 
         scrollbar = ttk.Scrollbar(
@@ -1476,10 +1483,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             )
         )
 
-        canvas.create_window(
+        self.controls_canvas = canvas
+        self.controls_window = canvas.create_window(
             (0, 0),
             window=controls,
             anchor="nw"
+        )
+        canvas.bind(
+            "<Configure>",
+            lambda event: canvas.itemconfigure(
+                self.controls_window, width=max(1, event.width)
+            )
         )
 
         canvas.configure(yscrollcommand=scrollbar.set)
@@ -1499,20 +1513,20 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         frame = ttk.LabelFrame(
             parent,
             text=title,
-            padding=6
+            padding=4
         )
 
-        frame.pack(fill=tk.X, padx=4, pady=4)
+        frame.pack(fill=tk.X, padx=3, pady=2)
         return frame
 
     def _field(self, parent, label, name, value):
         row = ttk.Frame(parent)
-        row.pack(fill=tk.X, pady=2)
+        row.pack(fill=tk.X, pady=1)
 
         ttk.Label(
             row,
             text=label,
-            width=15
+            width=13
         ).pack(side=tk.LEFT)
 
         variable = self._make_var(name, value)
@@ -1839,8 +1853,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             try:
                 self.viewport = BigWorldViewport(
                     parent,
-                    width=800,
-                    height=650
+                    width=640,
+                    height=480
                 )
 
                 self.viewport.pack(
