@@ -702,6 +702,20 @@ def make_torus(major_radius=0.5, minor_radius=0.15,
 # Mesh transformations
 # ============================================================
 
+def clone_mesh(mesh):
+    result = Mesh(mesh.name)
+    for vertex in mesh.vertices:
+        result.add_vertex(*vertex)
+    for face in mesh.faces:
+        result.add_face(*face)
+    result.uvs = list(getattr(mesh, "uvs", []))
+    result.face_uvs = list(getattr(mesh, "face_uvs", []))
+    result.materials = dict(getattr(mesh, "materials", {}))
+    result.face_materials = list(getattr(mesh, "face_materials", []))
+    result.calculate_normals()
+    return result
+
+
 def transform_mesh(mesh, scale_x=1.0, scale_y=1.0,
                    scale_z=1.0, offset_x=0.0,
                    offset_y=0.0, offset_z=0.0):
@@ -1038,6 +1052,7 @@ class BigWorldViewport(OpenGLFrame):
 
             glEnable(GL_CULL_FACE)
             glCullFace(GL_BACK)
+            glFrontFace(GL_CCW)
 
             glShadeModel(GL_SMOOTH)
 
@@ -1251,49 +1266,49 @@ class BigWorldViewport(OpenGLFrame):
             self.object_alpha
         )
 
-        if self.wireframe:
-            glDisable(GL_LIGHTING)
-            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
-            glLineWidth(1.0)
-        else:
-            glEnable(GL_LIGHTING)
-            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
-
-        glPushMatrix()
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            if self.wireframe:
+                glDisable(GL_LIGHTING)
+                glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+                glLineWidth(1.0)
+            else:
+                glEnable(GL_LIGHTING)
+                glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
+            glPushMatrix()
         cx, cy, cz = self.pivot
         glTranslatef(cx, cy, cz)
         glRotatef(self.model_rotation_x, 1.0, 0.0, 0.0)
         glRotatef(self.model_rotation_y, 0.0, 1.0, 0.0)
         glTranslatef(-cx, -cy, -cz)
 
-        glBegin(GL_TRIANGLES)
-        # calculate_normals() stores one normal per face.
-        for face_index, face in enumerate(mesh.faces):
-            if face_index < len(mesh.normals):
-                normal = mesh.normals[face_index]
-                glNormal3f(normal[0], normal[1], normal[2])
-            for index in face:
-                vertex = mesh.vertices[index]
-                glVertex3f(vertex[0], vertex[1], vertex[2])
-        glEnd()
-        glPopMatrix()
-
-        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
-        glEnable(GL_LIGHTING)
+            glBegin(GL_TRIANGLES)
+            for face_index, face in enumerate(mesh.faces):
+                if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+                    continue
+                if face_index < len(mesh.normals):
+                    normal = mesh.normals[face_index]
+                    glNormal3f(normal[0], normal[1], normal[2])
+                for index in face:
+                    vertex = mesh.vertices[index]
+                    glVertex3f(vertex[0], vertex[1], vertex[2])
+            glEnd()
+            glPopMatrix()
+        finally:
+            glPopAttrib()
 
     # --------------------------------------------------------
     # Mesh and display settings
     # --------------------------------------------------------
 
     def set_mesh(self, mesh, auto_center=True):
-        # Do not clone and rewrite every vertex just to centre the preview.
-        # Keep source coordinates intact and rotate around a separate pivot.
+        # Keep geometry coordinates unchanged; camera fitting is opt-in.
         self.mesh = mesh
         self.pivot = mesh.center() if mesh is not None and mesh.vertices else (
             0.0, 0.0, 0.0
         )
         self._schedule_refresh()
-        if mesh is not None:
+        if auto_center and mesh is not None:
             self.fit_mesh()
 
     def rotate_model(self, axis, degrees):
@@ -1562,6 +1577,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.minsize(1050, 650)
 
         self.mesh = None
+        self.source_mesh = None
         self.source_dds = None
         self.source_path = None
 
@@ -2143,22 +2159,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             values = self._collect_geometry_values()
 
             mesh = create_geometry(kind, values)
-            mesh = apply_mesh_origin(mesh, self.origin_var.get())
-
-            position = (
-                self._get_value("pos_x"),
-                self._get_value("pos_y"),
-                self._get_value("pos_z")
-            )
-
-            mesh = transform_mesh(
-                mesh,
-                offset_x=position[0],
-                offset_y=position[1],
-                offset_z=position[2]
-            )
-
-            self.mesh = mesh
+            self.source_mesh = clone_mesh(mesh)
+            self._rebuild_mesh_from_source()
+            mesh = self.mesh
 
             if self.viewport is not None:
                 self.viewport.set_mesh(mesh)
@@ -2174,13 +2177,11 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             )
 
     def _apply_origin(self):
-        if self.mesh is None:
+        if self.source_mesh is None:
             return
 
         try:
-            self.mesh = apply_mesh_origin(
-                self.mesh, self.origin_var.get()
-            )
+            self._rebuild_mesh_from_source()
             if self.viewport is not None:
                 self.viewport.set_mesh(self.mesh, auto_center=False)
             self._update_model_info()
@@ -2191,48 +2192,34 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 parent=self
             )
 
-    def _apply_position(self):
-        if self.mesh is None:
+    def _rebuild_mesh_from_source(self):
+        if self.source_mesh is None:
+            self.mesh = None
             return
-
-        center = self.mesh.center()
-
-        x = self._get_value("pos_x")
-        y = self._get_value("pos_y")
-        z = self._get_value("pos_z")
-
+        base = apply_mesh_origin(clone_mesh(self.source_mesh), self.origin_var.get())
         self.mesh = transform_mesh(
-            self.mesh,
-            offset_x=x - center[0],
-            offset_y=y - center[1],
-            offset_z=z - center[2]
+            base,
+            offset_x=self._get_value("pos_x"),
+            offset_y=self._get_value("pos_y"),
+            offset_z=self._get_value("pos_z")
         )
-
         if self.viewport is not None:
             self.viewport.set_mesh(self.mesh, auto_center=False)
 
+    def _apply_position(self):
+        if self.source_mesh is None:
+            return
+        self._rebuild_mesh_from_source()
         self._update_model_info()
 
     def _center_model(self):
-        if self.mesh is None:
+        if self.source_mesh is None:
             return
-
-        center = self.mesh.center()
-
-        self.mesh = transform_mesh(
-            self.mesh,
-            offset_x=-center[0],
-            offset_y=-center[1],
-            offset_z=-center[2]
-        )
-
+        # Center means selected Origin at world (0, 0, 0), not geometric Y centre.
         self._set_value("pos_x", 0.0)
         self._set_value("pos_y", 0.0)
         self._set_value("pos_z", 0.0)
-
-        if self.viewport is not None:
-            self.viewport.set_mesh(self.mesh, auto_center=False)
-
+        self._rebuild_mesh_from_source()
         self._update_model_info()
 
     def _update_model_info(self):
@@ -2394,12 +2381,11 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             return
 
         try:
-            self.mesh = apply_mesh_origin(
-                import_obj(path), self.origin_var.get()
-            )
+            self.source_mesh = clone_mesh(import_obj(path))
+            self._rebuild_mesh_from_source()
 
             if self.viewport is not None:
-                self.viewport.set_mesh(self.mesh)
+                self.viewport.set_mesh(self.mesh, auto_center=False)
 
             self._update_model_info()
 
