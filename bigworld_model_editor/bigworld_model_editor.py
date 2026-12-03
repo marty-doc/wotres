@@ -906,7 +906,10 @@ def _read_mtl(path):
             elif current is not None and key in ("Ns", "d", "Tr") and len(parts) > 1:
                 materials[current][key] = float(parts[1])
             elif current is not None and key == "map_Kd" and len(parts) > 1:
-                materials[current][key] = " ".join(parts[1:])
+                texture_path = " ".join(parts[1:])
+                if not os.path.isabs(texture_path):
+                    texture_path = os.path.normpath(os.path.join(os.path.dirname(path), texture_path))
+                materials[current][key] = texture_path
     finally:
         handle.close()
     return materials
@@ -922,7 +925,8 @@ def export_obj(mesh, path):
     handle = io.open(path, "w", encoding="utf-8", newline="\n")
     try:
         handle.write(u"# BigWorld Model Editor\n# Units: metres\n")
-        handle.write(u"mtllib %s\n" % mtl_name)
+        if mesh.materials or any(mesh.face_materials):
+            handle.write(u"mtllib %s\n" % mtl_name)
         handle.write(u"o %s\n" % name)
         for v in mesh.vertices:
             handle.write(u"v %.9f %.9f %.9f\n" % v)
@@ -977,7 +981,11 @@ def export_obj(mesh, path):
                     if key in props:
                         mtl.write(u"%s %.6f\n" % (key, props[key]))
                 if "map_Kd" in props:
-                    mtl.write(u"map_Kd %s\n" % obj_unicode(props["map_Kd"]))
+                    texture_path = obj_unicode(props["map_Kd"])
+                    if os.path.isabs(texture_path):
+                        texture_path = os.path.relpath(texture_path, os.path.dirname(os.path.abspath(mtl_path)))
+                    texture_path = texture_path.replace("\\", "/")
+                    mtl.write(u"map_Kd %s\n" % texture_path)
                 mtl.write(u"\n")
         finally:
             mtl.close()
