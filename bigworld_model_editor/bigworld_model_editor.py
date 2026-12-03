@@ -549,7 +549,7 @@ def make_sphere(radius=0.5, segments=24, rings=16):
 def make_cylinder(radius=0.5, height=1.0, segments=32):
     mesh = Mesh("Cylinder")
 
-    segments = max(3, int(segments))
+    segments = int(clamp(int(segments), 3, 512))
     half = height / 2.0
 
     for y in (-half, half):
@@ -586,7 +586,7 @@ def make_cylinder(radius=0.5, height=1.0, segments=32):
 def make_cone(radius=0.5, height=1.0, segments=32):
     mesh = Mesh("Cone")
 
-    segments = max(3, int(segments))
+    segments = int(clamp(int(segments), 3, 512))
     half = height / 2.0
 
     for i in range(segments):
@@ -616,7 +616,7 @@ def make_frustum(bottom_radius=0.5, top_radius=0.25,
                  height=1.0, segments=32):
     mesh = Mesh("Frustum")
 
-    segments = max(3, int(segments))
+    segments = int(clamp(int(segments), 3, 512))
     half = height / 2.0
 
     for radius, y in (
@@ -659,7 +659,7 @@ def make_prism(radius=0.5, height=1.0, sides=6):
 def make_pyramid(radius=0.5, height=1.0, sides=4):
     mesh = Mesh("Pyramid")
 
-    sides = max(3, int(sides))
+    sides = int(clamp(int(sides), 3, 512))
     half = height / 2.0
 
     for i in range(sides):
@@ -690,8 +690,8 @@ def make_torus(major_radius=0.5, minor_radius=0.15,
                segments=32, sides=12):
     mesh = Mesh("Torus")
 
-    segments = max(3, int(segments))
-    sides = max(3, int(sides))
+    segments = int(clamp(int(segments), 3, 512))
+    sides = int(clamp(int(sides), 3, 512))
 
     for i in range(segments):
         u = 2.0 * math.pi * float(i) / float(segments)
@@ -960,10 +960,15 @@ def export_obj(mesh, path):
             handle.write(u"f %s\n" % u" ".join(tokens))
     finally:
         handle.close()
-    if mesh.materials:
+    if mesh.materials or any(mesh.face_materials):
         mtl = io.open(mtl_path, "w", encoding="utf-8", newline="\n")
         try:
-            for material_name, props in mesh.materials.items():
+            material_names = list(mesh.materials.keys())
+            for face_material in mesh.face_materials:
+                if face_material and face_material not in material_names:
+                    material_names.append(face_material)
+            for material_name in material_names:
+                props = mesh.materials.get(material_name, {})
                 mtl.write(u"newmtl %s\n" % obj_unicode(material_name).replace(" ", "_"))
                 for key in ("Ka","Kd","Ks"):
                     if key in props:
