@@ -1091,28 +1091,56 @@ class BigWorldViewport(OpenGLFrame):
         glEnable(GL_DEPTH_TEST)
         glEnable(GL_LIGHTING)
 
+    def _axis_length(self):
+        if self.mesh is None or not self.mesh.vertices:
+            return 2.0
+        return max(1.0, max(self.mesh.dimensions()) * 1.6)
+
+    def _draw_axis_label(self, letter, x, y, z, size):
+        # Lightweight line-font labels; no GLUT dependency.
+        w = size * 0.10
+        h = size * 0.14
+        if letter == "X":
+            segments = [((-w, -h, 0), (w, h, 0)),
+                        ((-w, h, 0), (w, -h, 0))]
+        elif letter == "Y":
+            segments = [((-w, h, 0), (0, 0, 0)),
+                        ((w, h, 0), (0, 0, 0)),
+                        ((0, 0, 0), (0, -h, 0))]
+        else:
+            segments = [((-w, h, 0), (w, h, 0)),
+                        ((w, h, 0), (-w, -h, 0)),
+                        ((-w, -h, 0), (w, -h, 0))]
+        glBegin(GL_LINES)
+        for a, b in segments:
+            glVertex3f(x + a[0], y + a[1], z + a[2])
+            glVertex3f(x + b[0], y + b[1], z + b[2])
+        glEnd()
+
     def _draw_axes(self):
         glDisable(GL_LIGHTING)
-        glLineWidth(2.0)
+        glLineWidth(2.5)
+        length = self._axis_length()
+        label_size = max(length * 0.10, 0.12)
 
         glBegin(GL_LINES)
-
-        # X axis
         glColor3f(1.0, 0.2, 0.2)
         glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(1.5, 0.0, 0.0)
-
-        # Y axis
+        glVertex3f(length, 0.0, 0.0)
         glColor3f(0.2, 1.0, 0.2)
         glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(0.0, 1.5, 0.0)
-
-        # Z axis
+        glVertex3f(0.0, length, 0.0)
         glColor3f(0.2, 0.5, 1.0)
         glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(0.0, 0.0, 1.5)
-
+        glVertex3f(0.0, 0.0, length)
         glEnd()
+
+        glColor3f(1.0, 0.2, 0.2)
+        self._draw_axis_label("X", length + label_size * 0.35, 0.0, 0.0, label_size)
+        glColor3f(0.2, 1.0, 0.2)
+        self._draw_axis_label("Y", 0.0, length + label_size * 0.35, 0.0, label_size)
+        glColor3f(0.2, 0.5, 1.0)
+        self._draw_axis_label("Z", 0.0, 0.0, length + label_size * 0.35, label_size)
 
         glLineWidth(1.0)
         glEnable(GL_LIGHTING)
@@ -1276,12 +1304,10 @@ class BigWorldViewport(OpenGLFrame):
     def reset_camera(self):
         self.rotation_x = 25.0
         self.rotation_y = -35.0
-        # Reset the camera only; preserve the model's independent orientation.
-        self.camera_distance = 8.0
-
+        # Reset camera only; preserve the model's independent orientation.
         self.pan_x = 0.0
         self.pan_y = 0.0
-
+        self.fit_mesh()
         self._schedule_refresh()
 
     def view_front(self):
@@ -1300,23 +1326,33 @@ class BigWorldViewport(OpenGLFrame):
         self._schedule_refresh()
 
     def fit_mesh(self):
-        if self.mesh is None:
+        if self.mesh is None or not self.mesh.vertices:
+            self.camera_distance = 8.0
+            self._schedule_refresh()
             return
 
-        dimensions = self.mesh.dimensions()
-        largest = max(dimensions)
+        minimum, maximum = self.mesh.bounds()
+        axis_length = self._axis_length()
+        corner_radius = 0.0
+        for x in (minimum[0], maximum[0]):
+            for y in (minimum[1], maximum[1]):
+                for z in (minimum[2], maximum[2]):
+                    corner_radius = max(
+                        corner_radius, math.sqrt(x*x + y*y + z*z)
+                    )
+        scene_radius = max(corner_radius, axis_length * 1.12, 0.5)
 
-        if largest <= 0.000001:
-            largest = 1.0
-
-        self.camera_distance = max(
-            0.5,
-            largest * 4.5
+        aspect = float(max(1, self.width)) / float(max(1, self.height))
+        vertical_half_fov = math.radians(22.5)
+        horizontal_half_fov = math.atan(
+            math.tan(vertical_half_fov) * max(0.01, aspect)
         )
-
+        limiting_half_fov = min(vertical_half_fov, horizontal_half_fov)
+        self.camera_distance = max(
+            1.0, (scene_radius / math.sin(limiting_half_fov)) * 1.22
+        )
         self.pan_x = 0.0
         self.pan_y = 0.0
-
         self._schedule_refresh()
         
 # ============================================================
