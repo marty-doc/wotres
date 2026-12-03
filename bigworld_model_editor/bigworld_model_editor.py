@@ -302,6 +302,8 @@ class Mesh(object):
         self.obj_normals = []
         self.materials = {}
         self.face_materials = []
+        self.face_groups = []
+        self.face_smoothing = []
         self._bounds_cache = None
 
     def add_vertex(self, x, y, z):
@@ -736,6 +738,8 @@ def clone_mesh(mesh):
     result.obj_normals = list(getattr(mesh, "obj_normals", []))
     result.materials = dict(getattr(mesh, "materials", {}))
     result.face_materials = list(getattr(mesh, "face_materials", []))
+    result.face_groups = list(getattr(mesh, "face_groups", []))
+    result.face_smoothing = list(getattr(mesh, "face_smoothing", []))
     result.calculate_normals()
     return result
 
@@ -760,6 +764,8 @@ def transform_mesh(mesh, scale_x=1.0, scale_y=1.0,
     result.obj_normals = list(getattr(mesh, "obj_normals", []))
     result.materials = dict(getattr(mesh, "materials", {}))
     result.face_materials = list(getattr(mesh, "face_materials", []))
+    result.face_groups = list(getattr(mesh, "face_groups", []))
+    result.face_smoothing = list(getattr(mesh, "face_smoothing", []))
 
     result.calculate_normals()
     return result
@@ -939,7 +945,17 @@ def export_obj(mesh, path):
         for n in source_normals:
             handle.write(u"vn %.9f %.9f %.9f\n" % (n[0], n[1], n[2]))
         current_material = None
+        current_group = None
+        current_smoothing = None
         for fi, face in enumerate(mesh.faces):
+            group = mesh.face_groups[fi] if fi < len(mesh.face_groups) else None
+            smoothing = mesh.face_smoothing[fi] if fi < len(mesh.face_smoothing) else None
+            if group != current_group and group:
+                handle.write(u"g %s\\n" % obj_unicode(group))
+                current_group = group
+            if smoothing != current_smoothing:
+                handle.write(u"s %s\\n" % (smoothing if smoothing else "off"))
+                current_smoothing = smoothing
             material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
             if material != current_material and material:
                 handle.write(u"usemtl %s\n" % obj_unicode(material).replace(" ", "_"))
@@ -995,6 +1011,8 @@ def import_obj(path):
     mesh = Mesh(os.path.splitext(os.path.basename(path))[0])
     source_normals = []
     current_material = None
+    current_group = None
+    current_smoothing = None
     mtl_files = []
     handle = io.open(path, "r", encoding="utf-8-sig", errors="replace")
     try:
@@ -1016,6 +1034,10 @@ def import_obj(path):
                 mtl_files.extend(parts[1:])
             elif key == "usemtl" and len(parts) > 1:
                 current_material = " ".join(parts[1:])
+            elif key == "g":
+                current_group = " ".join(parts[1:]) if len(parts) > 1 else None
+            elif key == "s" and len(parts) > 1:
+                current_smoothing = None if parts[1].lower() == "off" else parts[1]
             elif key == "f" and len(parts) >= 4:
                 corners = []
                 for token in parts[1:]:
@@ -1031,6 +1053,8 @@ def import_obj(path):
                     mesh.face_uvs.append(tuple(c[1] for c in selected))
                     mesh.face_normal_indices.append(tuple(c[2] for c in selected))
                     mesh.face_materials.append(current_material)
+                    mesh.face_groups.append(current_group)
+                    mesh.face_smoothing.append(current_smoothing)
     finally:
         handle.close()
     directory = os.path.dirname(os.path.abspath(path))
@@ -2667,6 +2691,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         result.face_normal_indices = list(getattr(self.mesh, "face_normal_indices", []))
         result.materials = dict(getattr(self.mesh, "materials", {}))
         result.face_materials = list(getattr(self.mesh, "face_materials", []))
+        result.face_groups = list(getattr(self.mesh, "face_groups", []))
+        result.face_smoothing = list(getattr(self.mesh, "face_smoothing", []))
         result.obj_normals = []
         for normal in getattr(self.mesh, "obj_normals", []):
             nx, ny, nz = normal
