@@ -926,9 +926,12 @@ class BigWorldViewport(OpenGLFrame):
         self.bind("<ButtonPress-3>", self._mouse_down)
         self.bind("<B3-Motion>", self._mouse_pan)
 
-        self.bind("<MouseWheel>", self._mouse_wheel)
-        self.bind("<Button-4>", self._mouse_wheel_linux)
-        self.bind("<Button-5>", self._mouse_wheel_linux)
+        # Bind at the toplevel so wheel events are received reliably by
+        # the OpenGL canvas even when it has not taken keyboard focus.
+        # The handlers zoom only while the pointer is inside this view.
+        self.bind_all("<MouseWheel>", self._mouse_wheel, add="+")
+        self.bind_all("<Button-4>", self._mouse_wheel_linux, add="+")
+        self.bind_all("<Button-5>", self._mouse_wheel_linux, add="+")
 
     # --------------------------------------------------------
     # OpenGL initialization
@@ -1314,17 +1317,41 @@ class BigWorldViewport(OpenGLFrame):
 
         self._schedule_refresh()
 
+    def _pointer_is_over_viewport(self, event):
+        try:
+            x = event.x_root - self.winfo_rootx()
+            y = event.y_root - self.winfo_rooty()
+            return (
+                0 <= x < self.winfo_width() and
+                0 <= y < self.winfo_height()
+            )
+        except Exception:
+            return False
+
     def _mouse_wheel(self, event):
-        if event.delta > 0:
+        # Windows / macOS: zoom only while the pointer is over the 3D view.
+        if not self._pointer_is_over_viewport(event):
+            return None
+
+        delta = getattr(event, "delta", 0)
+        if delta > 0:
             self._zoom(1)
-        else:
+        elif delta < 0:
             self._zoom(-1)
 
+        return "break"
+
     def _mouse_wheel_linux(self, event):
+        # Linux Tk reports wheel-up/down as buttons 4 and 5.
+        if not self._pointer_is_over_viewport(event):
+            return None
+
         if event.num == 4:
             self._zoom(1)
         elif event.num == 5:
             self._zoom(-1)
+
+        return "break"
 
     # --------------------------------------------------------
     # Camera presets
