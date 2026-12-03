@@ -926,12 +926,13 @@ class BigWorldViewport(OpenGLFrame):
         self.bind("<ButtonPress-3>", self._mouse_down)
         self.bind("<B3-Motion>", self._mouse_pan)
 
-        # Bind at the toplevel so wheel events are received reliably by
-        # the OpenGL canvas even when it has not taken keyboard focus.
-        # The handlers zoom only while the pointer is inside this view.
-        self.bind_all("<MouseWheel>", self._mouse_wheel, add="+")
-        self.bind_all("<Button-4>", self._mouse_wheel_linux, add="+")
-        self.bind_all("<Button-5>", self._mouse_wheel_linux, add="+")
+        # Bind to the containing window. Tk sends wheel events to the
+        # toplevel bindtag of the widget under the pointer, even without focus.
+        # The handlers ignore events unless the pointer is over this viewport.
+        self._wheel_toplevel = self.winfo_toplevel()
+        self._wheel_toplevel.bind("<MouseWheel>", self._mouse_wheel, add="+")
+        self._wheel_toplevel.bind("<Button-4>", self._mouse_wheel_linux, add="+")
+        self._wheel_toplevel.bind("<Button-5>", self._mouse_wheel_linux, add="+")
 
     # --------------------------------------------------------
     # OpenGL initialization
@@ -1234,11 +1235,10 @@ class BigWorldViewport(OpenGLFrame):
             self.fit_mesh()
 
     def rotate_model(self, axis, degrees):
+        # Model orientation controls are intentionally limited to X.
         if axis == "x":
             self.model_rotation_x = (self.model_rotation_x + degrees) % 360.0
-        elif axis == "y":
-            self.model_rotation_y = (self.model_rotation_y + degrees) % 360.0
-        self._schedule_refresh()
+            self._schedule_refresh()
 
     def set_wireframe(self, enabled):
         self.wireframe = bool(enabled)
@@ -1305,7 +1305,7 @@ class BigWorldViewport(OpenGLFrame):
         self._schedule_refresh()
 
     def _zoom(self, direction):
-        factor = 0.88 if direction > 0 else 1.14
+        factor = 0.85 if direction > 0 else 1.18
 
         self.camera_distance *= factor
 
@@ -1780,8 +1780,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         rotation_row = ttk.Frame(frame)
         rotation_row.pack(fill=tk.X)
         for label, axis, degrees in (
-            ("X -", "x", -90), ("X +", "x", 90),
-            ("Y -", "y", -90), ("Y +", "y", 90)
+            ("X -", "x", -90), ("X +", "x", 90)
         ):
             ttk.Button(
                 rotation_row, text=label,
