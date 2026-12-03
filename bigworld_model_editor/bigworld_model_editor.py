@@ -1138,6 +1138,7 @@ class BigWorldViewport(OpenGLFrame):
         self.pan_y = 0.0
 
         self.wireframe = False
+        self.cull_backfaces = True
         self.show_grid = True
         self.show_axes = True
 
@@ -1455,6 +1456,11 @@ class BigWorldViewport(OpenGLFrame):
         try:
             glColor4f(self.object_color[0], self.object_color[1],
                       self.object_color[2], self.object_alpha)
+            if self.cull_backfaces:
+                glEnable(GL_CULL_FACE)
+                glCullFace(GL_BACK)
+            else:
+                glDisable(GL_CULL_FACE)
             if self.wireframe:
                 glDisable(GL_LIGHTING)
                 glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
@@ -1507,6 +1513,10 @@ class BigWorldViewport(OpenGLFrame):
 
     def set_wireframe(self, enabled):
         self.wireframe = bool(enabled)
+        self._schedule_refresh()
+
+    def set_backface_culling(self, enabled):
+        self.cull_backfaces = bool(enabled)
         self._schedule_refresh()
 
     def set_grid(self, enabled):
@@ -2119,6 +2129,15 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             command=self._toggle_wireframe
         ).pack(anchor=tk.W)
 
+        self.culling_var = tk.BooleanVar()
+        self.culling_var.set(True)
+        ttk.Checkbutton(
+            frame,
+            text="Backface Culling",
+            variable=self.culling_var,
+            command=self._toggle_backface_culling
+        ).pack(anchor=tk.W)
+
         self.grid_var = tk.BooleanVar()
         self.grid_var.set(True)
 
@@ -2489,6 +2508,10 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             self.viewport.set_wireframe(
                 self.wireframe_var.get()
             )
+
+    def _toggle_backface_culling(self):
+        if self.viewport is not None:
+            self.viewport.set_backface_culling(self.culling_var.get())
 
     def _toggle_grid(self):
         if self.viewport is not None:
