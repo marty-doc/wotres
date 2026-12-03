@@ -1155,9 +1155,14 @@ class BigWorldViewport(OpenGLFrame):
         # toplevel bindtag of the widget under the pointer, even without focus.
         # The handlers ignore events unless the pointer is over this viewport.
         self._wheel_toplevel = self.winfo_toplevel()
-        self._wheel_toplevel.bind("<MouseWheel>", self._mouse_wheel, add="+")
-        self._wheel_toplevel.bind("<Button-4>", self._mouse_wheel_linux, add="+")
-        self._wheel_toplevel.bind("<Button-5>", self._mouse_wheel_linux, add="+")
+        self._wheel_bindings = []
+        for sequence, callback in (
+            ("<MouseWheel>", self._mouse_wheel),
+            ("<Button-4>", self._mouse_wheel_linux),
+            ("<Button-5>", self._mouse_wheel_linux)
+        ):
+            binding_id = self._wheel_toplevel.bind(sequence, callback, add="+")
+            self._wheel_bindings.append((sequence, binding_id))
 
     # --------------------------------------------------------
     # OpenGL initialization
@@ -1213,6 +1218,24 @@ class BigWorldViewport(OpenGLFrame):
         except Exception:
             self._gl_failed = True
             traceback.print_exc()
+
+    def cleanup(self):
+        self._gl_ready = False
+        self._refresh_pending = False
+        try:
+            for sequence, binding_id in getattr(self, "_wheel_bindings", []):
+                if binding_id:
+                    self._wheel_toplevel.unbind(sequence, binding_id)
+            self._wheel_bindings = []
+        except Exception:
+            pass
+        for sequence in ("<ButtonPress-1>", "<B1-Motion>",
+                         "<ButtonPress-2>", "<B2-Motion>",
+                         "<ButtonPress-3>", "<B3-Motion>"):
+            try:
+                self.unbind(sequence)
+            except Exception:
+                pass
 
     # --------------------------------------------------------
     # Safe refresh
@@ -1324,31 +1347,35 @@ class BigWorldViewport(OpenGLFrame):
             traceback.print_exc()
 
     def _draw_grid(self):
-        glDisable(GL_LIGHTING)
-        glDisable(GL_DEPTH_TEST)
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            glDisable(GL_LIGHTING)
+            glDisable(GL_DEPTH_TEST)
 
-        glLineWidth(1.0)
+            glLineWidth(1.0)
 
-        glColor4f(0.35, 0.38, 0.42, 0.55)
+            glColor4f(0.35, 0.38, 0.42, 0.55)
 
-        glBegin(GL_LINES)
+            glBegin(GL_LINES)
 
-        size = 10
-        step = 1.0
+            size = 10
+            step = 1.0
 
-        for i in range(-size, size + 1):
-            position = float(i) * step
+            for i in range(-size, size + 1):
+                position = float(i) * step
 
-            glVertex3f(position, 0.0, -size * step)
-            glVertex3f(position, 0.0, size * step)
+                glVertex3f(position, 0.0, -size * step)
+                glVertex3f(position, 0.0, size * step)
 
-            glVertex3f(-size * step, 0.0, position)
-            glVertex3f(size * step, 0.0, position)
+                glVertex3f(-size * step, 0.0, position)
+                glVertex3f(size * step, 0.0, position)
 
-        glEnd()
+            glEnd()
 
-        glEnable(GL_DEPTH_TEST)
-        glEnable(GL_LIGHTING)
+            glEnable(GL_DEPTH_TEST)
+            glEnable(GL_LIGHTING)
+        finally:
+            glPopAttrib()
 
     def _axis_length(self):
         if self.mesh is None or not self.mesh.vertices:
@@ -1377,32 +1404,36 @@ class BigWorldViewport(OpenGLFrame):
         glEnd()
 
     def _draw_axes(self):
-        glDisable(GL_LIGHTING)
-        glLineWidth(2.5)
-        length = self._axis_length()
-        label_size = max(length * 0.10, 0.12)
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            glDisable(GL_LIGHTING)
+            glLineWidth(2.5)
+            length = self._axis_length()
+            label_size = max(length * 0.10, 0.12)
 
-        glBegin(GL_LINES)
-        glColor3f(1.0, 0.2, 0.2)
-        glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(length, 0.0, 0.0)
-        glColor3f(0.2, 1.0, 0.2)
-        glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(0.0, length, 0.0)
-        glColor3f(0.2, 0.5, 1.0)
-        glVertex3f(0.0, 0.0, 0.0)
-        glVertex3f(0.0, 0.0, length)
-        glEnd()
+            glBegin(GL_LINES)
+            glColor3f(1.0, 0.2, 0.2)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(length, 0.0, 0.0)
+            glColor3f(0.2, 1.0, 0.2)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(0.0, length, 0.0)
+            glColor3f(0.2, 0.5, 1.0)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(0.0, 0.0, length)
+            glEnd()
 
-        glColor3f(1.0, 0.2, 0.2)
-        self._draw_axis_label("X", length + label_size * 0.35, 0.0, 0.0, label_size)
-        glColor3f(0.2, 1.0, 0.2)
-        self._draw_axis_label("Y", 0.0, length + label_size * 0.35, 0.0, label_size)
-        glColor3f(0.2, 0.5, 1.0)
-        self._draw_axis_label("Z", 0.0, 0.0, length + label_size * 0.35, label_size)
+            glColor3f(1.0, 0.2, 0.2)
+            self._draw_axis_label("X", length + label_size * 0.35, 0.0, 0.0, label_size)
+            glColor3f(0.2, 1.0, 0.2)
+            self._draw_axis_label("Y", 0.0, length + label_size * 0.35, 0.0, label_size)
+            glColor3f(0.2, 0.5, 1.0)
+            self._draw_axis_label("Z", 0.0, 0.0, length + label_size * 0.35, label_size)
 
-        glLineWidth(1.0)
-        glEnable(GL_LIGHTING)
+            glLineWidth(1.0)
+            glEnable(GL_LIGHTING)
+        finally:
+            glPopAttrib()
 
     def _draw_mesh(self, mesh):
         if not mesh.vertices or not mesh.faces:
@@ -1728,8 +1759,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.variables = {}
 
         self._build_ui()
+        self.protocol("WM_DELETE_WINDOW", self._on_editor_close)
 
         self._create_initial_mesh()
+
+    def _on_editor_close(self):
+        try:
+            if self.viewport is not None:
+                self.viewport.cleanup()
+        except Exception:
+            pass
+        self.destroy()
 
     # --------------------------------------------------------
     # UI helpers
@@ -2088,6 +2128,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         ttk.Button(
             frame,
+            text="Validate Geometry",
+            command=self._validate_geometry
+        ).pack(fill=tk.X, pady=3)
+
+        ttk.Button(
+            frame,
             text="Choose Object Colour",
             command=self._choose_colour
         ).pack(fill=tk.X, pady=3)
@@ -2408,6 +2454,22 @@ class BigWorldModelEditorWindow(tk.Toplevel):
     # --------------------------------------------------------
     # Display operations
     # --------------------------------------------------------
+
+    def _validate_geometry(self):
+        if self.mesh is None:
+            return
+        report = validate_mesh_geometry(self.mesh, repair_winding=False)
+        message = (
+            "Vertices: %(vertices)d\nTriangles: %(triangles)d\n"
+            "Invalid indices: %(invalid_indices)d\n"
+            "Degenerate faces: %(degenerate_faces)d\n"
+            "Non-finite vertices: %(non_finite_vertices)d\n\n"
+            "Valid: %(valid)s"
+        ) % report
+        if report["valid"]:
+            messagebox.showinfo("Geometry validation", message, parent=self)
+        else:
+            messagebox.showwarning("Geometry validation", message, parent=self)
 
     def _toggle_wireframe(self):
         if self.viewport is not None:
