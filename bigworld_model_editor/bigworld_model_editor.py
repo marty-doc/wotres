@@ -2631,6 +2631,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             result.add_vertex(x + cx, y + cy, z + cz)
         for face in self.mesh.faces:
             result.add_face(face[0], face[1], face[2])
+        result.uvs = list(getattr(self.mesh, "uvs", []))
+        result.face_uvs = list(getattr(self.mesh, "face_uvs", []))
+        result.face_normal_indices = list(getattr(self.mesh, "face_normal_indices", []))
+        result.materials = dict(getattr(self.mesh, "materials", {}))
+        result.face_materials = list(getattr(self.mesh, "face_materials", []))
+        result.obj_normals = []
+        for normal in getattr(self.mesh, "obj_normals", []):
+            nx, ny, nz = normal
+            ny, nz = ny * cxr - nz * sx, ny * sx + nz * cxr
+            nx, nz = nx * cyr + nz * sy, -nx * sy + nz * cyr
+            result.obj_normals.append((nx, ny, nz))
         result.calculate_normals()
         return result
 
