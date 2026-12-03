@@ -276,20 +276,15 @@ class Mesh(object):
         self.faces = []
         self.normals = []
         self.uvs = []
+        self._bounds_cache = None
 
     def add_vertex(self, x, y, z):
-        self.vertices.append((
-            float(x),
-            float(y),
-            float(z)
-        ))
+        self.vertices.append((float(x), float(y), float(z)))
+        self._bounds_cache = None
 
     def add_face(self, a, b, c):
-        self.faces.append((
-            int(a),
-            int(b),
-            int(c)
-        ))
+        self.faces.append((int(a), int(b), int(c)))
+        self.normals = []
 
     def calculate_normals(self):
         self.normals = []
@@ -341,14 +336,21 @@ class Mesh(object):
                 (0.0, 0.0, 0.0)
             )
 
-        xs = [v[0] for v in self.vertices]
-        ys = [v[1] for v in self.vertices]
-        zs = [v[2] for v in self.vertices]
-
-        return (
-            (min(xs), min(ys), min(zs)),
-            (max(xs), max(ys), max(zs))
-        )
+        if self._bounds_cache is None:
+            min_x = min_y = min_z = float("inf")
+            max_x = max_y = max_z = float("-inf")
+            for x, y, z in self.vertices:
+                if x < min_x: min_x = x
+                if y < min_y: min_y = y
+                if z < min_z: min_z = z
+                if x > max_x: max_x = x
+                if y > max_y: max_y = y
+                if z > max_z: max_z = z
+            self._bounds_cache = (
+                (min_x, min_y, min_z),
+                (max_x, max_y, max_z)
+            )
+        return self._bounds_cache
 
     def dimensions(self):
         minimum, maximum = self.bounds()
@@ -859,6 +861,9 @@ class BigWorldViewport(OpenGLFrame):
 
         self.rotation_x = 25.0
         self.rotation_y = -35.0
+        self.model_rotation_x = 0.0
+        self.model_rotation_y = 0.0
+        self.pivot = (0.0, 0.0, 0.0)
 
         self.camera_distance = 4.0
 
@@ -1131,27 +1136,24 @@ class BigWorldViewport(OpenGLFrame):
             glEnable(GL_LIGHTING)
             glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
 
-        glBegin(GL_TRIANGLES)
+        glPushMatrix()
+        cx, cy, cz = self.pivot
+        glTranslatef(cx, cy, cz)
+        glRotatef(self.model_rotation_x, 1.0, 0.0, 0.0)
+        glRotatef(self.model_rotation_y, 0.0, 1.0, 0.0)
+        glTranslatef(-cx, -cy, -cz)
 
-        for face in mesh.faces:
+        glBegin(GL_TRIANGLES)
+        # calculate_normals() stores one normal per face.
+        for face_index, face in enumerate(mesh.faces):
+            if face_index < len(mesh.normals):
+                normal = mesh.normals[face_index]
+                glNormal3f(normal[0], normal[1], normal[2])
             for index in face:
                 vertex = mesh.vertices[index]
-
-                if index < len(mesh.normals):
-                    normal = mesh.normals[index]
-                    glNormal3f(
-                        normal[0],
-                        normal[1],
-                        normal[2]
-                    )
-
-                glVertex3f(
-                    vertex[0],
-                    vertex[1],
-                    vertex[2]
-                )
-
+                glVertex3f(vertex[0], vertex[1], vertex[2])
         glEnd()
+        glPopMatrix()
 
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
         glEnable(GL_LIGHTING)
@@ -1161,18 +1163,21 @@ class BigWorldViewport(OpenGLFrame):
     # --------------------------------------------------------
 
     def set_mesh(self, mesh, auto_center=True):
+        # Do not clone and rewrite every vertex just to centre the preview.
+        # Keep source coordinates intact and rotate around a separate pivot.
         self.mesh = mesh
+        self.pivot = mesh.center() if mesh is not None and mesh.vertices else (
+            0.0, 0.0, 0.0
+        )
+        self._schedule_refresh()
+        if mesh is not None:
+            self.fit_mesh()
 
-        if auto_center and mesh is not None:
-            center = mesh.center()
-
-            self.mesh = transform_mesh(
-                mesh,
-                offset_x=-center[0],
-                offset_y=-center[1],
-                offset_z=-center[2]
-            )
-
+    def rotate_model(self, axis, degrees):
+        if axis == "x":
+            self.model_rotation_x = (self.model_rotation_x + degrees) % 360.0
+        elif axis == "y":
+            self.model_rotation_y = (self.model_rotation_y + degrees) % 360.0
         self._schedule_refresh()
 
     def set_wireframe(self, enabled):
@@ -1271,6 +1276,8 @@ class BigWorldViewport(OpenGLFrame):
     def reset_camera(self):
         self.rotation_x = 25.0
         self.rotation_y = -35.0
+        self.model_rotation_x = 0.0
+        self.model_rotation_y = 0.0
 
         self.camera_distance = 4.0
 
@@ -1305,7 +1312,7 @@ class BigWorldViewport(OpenGLFrame):
             largest = 1.0
 
         self.camera_distance = max(
-            1.0,
+            0.5,
             largest * 2.8
         )
 
@@ -1636,6 +1643,20 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             command=self._center_model
         ).pack(fill=tk.X)
 
+        ttk.Label(frame, text="Rotate model (90 degrees)").pack(
+            anchor=tk.W, pady=(7, 2)
+        )
+        rotation_row = ttk.Frame(frame)
+        rotation_row.pack(fill=tk.X)
+        for label, axis, degrees in (
+            ("X -", "x", -90), ("X +", "x", 90),
+            ("Y -", "y", -90), ("Y +", "y", 90)
+        ):
+            ttk.Button(
+                rotation_row, text=label,
+                command=lambda a=axis, d=degrees: self._rotate_model(a, d)
+            ).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
+
     def _build_display_controls(self, parent):
         frame = self._section(parent, "Display")
 
@@ -1674,6 +1695,29 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             text="Choose Object Colour",
             command=self._choose_colour
         ).pack(fill=tk.X, pady=3)
+
+        colour_frame = ttk.Frame(frame)
+        colour_frame.pack(fill=tk.X, pady=3)
+        ttk.Label(colour_frame, text="RGB").grid(row=0, column=0, sticky=tk.W)
+        self.rgb_var = tk.StringVar()
+        self.rgb_var.set("166, 191, 242")
+        self.rgb_entry = ttk.Entry(colour_frame, textvariable=self.rgb_var)
+        self.rgb_entry.grid(row=0, column=1, sticky=tk.EW, padx=3)
+        ttk.Label(colour_frame, text="HEX").grid(row=1, column=0, sticky=tk.W)
+        self.hex_var = tk.StringVar()
+        self.hex_var.set("#A6BFF2")
+        self.hex_entry = ttk.Entry(colour_frame, textvariable=self.hex_var)
+        self.hex_entry.grid(row=1, column=1, sticky=tk.EW, padx=3)
+        colour_frame.columnconfigure(1, weight=1)
+        self.colour_swatch = tk.Label(
+            colour_frame, text="      ", background="#A6BFF2",
+            relief=tk.SUNKEN, borderwidth=1
+        )
+        self.colour_swatch.grid(row=0, column=2, rowspan=2, padx=4, sticky="ns")
+        self.rgb_entry.bind("<Return>", self._rgb_entry_changed)
+        self.rgb_entry.bind("<FocusOut>", self._rgb_entry_changed)
+        self.hex_entry.bind("<Return>", self._hex_entry_changed)
+        self.hex_entry.bind("<FocusOut>", self._hex_entry_changed)
 
         self._field(frame, "Alpha (0-1)", "alpha", 1.0)
 
@@ -2011,17 +2055,51 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         rgb = result[0]
 
-        self.viewport.set_color((
-            rgb[0] / 255.0,
-            rgb[1] / 255.0,
-            rgb[2] / 255.0
-        ))
+        self._apply_rgb_colour(
+            int(round(rgb[0])), int(round(rgb[1])), int(round(rgb[2]))
+        )
 
     def _apply_alpha(self):
         if self.viewport is not None:
-            self.viewport.set_alpha(
-                self._get_value("alpha", 1.0)
+            self.viewport.set_alpha(self._get_value("alpha", 1.0))
+
+    def _apply_rgb_colour(self, red, green, blue):
+        colour = "#%02X%02X%02X" % (red, green, blue)
+        self.rgb_var.set("%d, %d, %d" % (red, green, blue))
+        self.hex_var.set(colour)
+        self.colour_swatch.configure(background=colour)
+        if self.viewport is not None:
+            self.viewport.set_color((
+                red / 255.0, green / 255.0, blue / 255.0
+            ))
+
+    def _rgb_entry_changed(self, event=None):
+        try:
+            raw = self.rgb_var.get().strip().lower()
+            if raw.startswith("rgb(") and raw.endswith(")"):
+                raw = raw[4:-1]
+            values = [int(part.strip()) for part in raw.split(",")]
+            if len(values) != 3 or any(v < 0 or v > 255 for v in values):
+                raise ValueError("RGB values must be between 0 and 255.")
+            self._apply_rgb_colour(values[0], values[1], values[2])
+        except Exception:
+            self.bell()
+
+    def _hex_entry_changed(self, event=None):
+        try:
+            raw = self.hex_var.get().strip().lstrip("#")
+            if len(raw) != 6:
+                raise ValueError("HEX must contain six digits.")
+            int(raw, 16)
+            self._apply_rgb_colour(
+                int(raw[0:2], 16), int(raw[2:4], 16), int(raw[4:6], 16)
             )
+        except Exception:
+            self.bell()
+
+    def _rotate_model(self, axis, degrees):
+        if self.viewport is not None:
+            self.viewport.rotate_model(axis, degrees)
 
     def _reset_camera(self):
         if self.viewport is not None:
@@ -2081,6 +2159,27 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 parent=self
             )
 
+    def _mesh_with_model_rotation(self):
+        if self.mesh is None or self.viewport is None:
+            return self.mesh
+        rx = self.viewport.model_rotation_x % 360.0
+        ry = self.viewport.model_rotation_y % 360.0
+        if abs(rx) < 0.000001 and abs(ry) < 0.000001:
+            return self.mesh
+        cx, cy, cz = self.mesh.center()
+        sx, cxr = math.sin(math.radians(rx)), math.cos(math.radians(rx))
+        sy, cyr = math.sin(math.radians(ry)), math.cos(math.radians(ry))
+        result = Mesh(self.mesh.name)
+        for vertex in self.mesh.vertices:
+            x, y, z = vertex[0] - cx, vertex[1] - cy, vertex[2] - cz
+            y, z = y * cxr - z * sx, y * sx + z * cxr
+            x, z = x * cyr + z * sy, -x * sy + z * cyr
+            result.add_vertex(x + cx, y + cy, z + cz)
+        for face in self.mesh.faces:
+            result.add_face(face[0], face[1], face[2])
+        result.calculate_normals()
+        return result
+
     def _export_obj(self):
         if self.mesh is None:
             messagebox.showwarning(
@@ -2103,7 +2202,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             return
 
         try:
-            export_obj(self.mesh, path)
+            export_obj(self._mesh_with_model_rotation(), path)
 
             messagebox.showinfo(
                 "Export OBJ",
