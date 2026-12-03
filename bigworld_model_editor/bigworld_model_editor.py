@@ -1574,6 +1574,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         )
 
         self.controls_canvas = canvas
+        self.controls_parent = parent
         self.controls_window = canvas.create_window(
             (0, 0),
             window=controls,
@@ -1591,6 +1592,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
+        # Scroll the left control column with the mouse wheel.
+        # The viewport's own toplevel handler runs first and ignores this area.
+        self.bind_all("<MouseWheel>", self._scroll_controls_wheel, add="+")
+        self.bind_all("<Button-4>", self._scroll_controls_wheel_linux, add="+")
+        self.bind_all("<Button-5>", self._scroll_controls_wheel_linux, add="+")
+
         self.controls_frame = controls
 
         self._build_geometry_controls(controls)
@@ -1599,6 +1606,43 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._build_display_controls(controls)
         self._build_export_controls(controls)
         self._build_dds_controls(controls)
+
+    def _pointer_is_over_controls(self, event):
+        try:
+            parent = self.controls_parent
+            x = event.x_root - parent.winfo_rootx()
+            y = event.y_root - parent.winfo_rooty()
+            return (
+                0 <= x < parent.winfo_width() and
+                0 <= y < parent.winfo_height()
+            )
+        except Exception:
+            return False
+
+    def _scroll_controls_wheel(self, event):
+        if not self._pointer_is_over_controls(event):
+            return None
+
+        delta = getattr(event, "delta", 0)
+        if delta:
+            # Windows typically reports +/-120; macOS may report smaller steps.
+            steps = int(abs(delta) / 120.0)
+            if steps < 1:
+                steps = 1
+            self.controls_canvas.yview_scroll(
+                -steps if delta > 0 else steps, "units"
+            )
+        return "break"
+
+    def _scroll_controls_wheel_linux(self, event):
+        if not self._pointer_is_over_controls(event):
+            return None
+
+        if event.num == 4:
+            self.controls_canvas.yview_scroll(-3, "units")
+        elif event.num == 5:
+            self.controls_canvas.yview_scroll(3, "units")
+        return "break"
 
     def _section(self, parent, title):
         frame = ttk.LabelFrame(
@@ -1734,7 +1778,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         ttk.Label(frame, text="Coordinate origin").pack(anchor=tk.W)
         self.origin_var = tk.StringVar()
-        self.origin_var.set("Bottom Center")
+        self.origin_var.set("Middle Center")
         self.origin_combo = ttk.Combobox(
             frame,
             textvariable=self.origin_var,
