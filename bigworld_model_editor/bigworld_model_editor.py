@@ -865,7 +865,7 @@ class BigWorldViewport(OpenGLFrame):
         self.model_rotation_y = 0.0
         self.pivot = (0.0, 0.0, 0.0)
 
-        self.camera_distance = 4.0
+        self.camera_distance = 8.0
 
         self.pan_x = 0.0
         self.pan_y = 0.0
@@ -1276,10 +1276,8 @@ class BigWorldViewport(OpenGLFrame):
     def reset_camera(self):
         self.rotation_x = 25.0
         self.rotation_y = -35.0
-        self.model_rotation_x = 0.0
-        self.model_rotation_y = 0.0
-
-        self.camera_distance = 4.0
+        # Reset the camera only; preserve the model's independent orientation.
+        self.camera_distance = 8.0
 
         self.pan_x = 0.0
         self.pan_y = 0.0
@@ -1313,7 +1311,7 @@ class BigWorldViewport(OpenGLFrame):
 
         self.camera_distance = max(
             0.5,
-            largest * 2.8
+            largest * 4.5
         )
 
         self.pan_x = 0.0
