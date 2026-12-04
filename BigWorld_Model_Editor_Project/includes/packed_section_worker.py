@@ -290,6 +290,35 @@ def encode_file(source_path, destination_path):
         )
 
     if normalized(original_root) != normalized(decoded_root):
+        def find_difference(source, result, node_path):
+            if source.tag != result.tag:
+                return (node_path, "tag", source.tag, result.tag)
+            source_text = (source.text or "").strip()
+            result_text = (result.text or "").strip()
+            if source_text != result_text:
+                return (node_path, "text", source_text, result_text)
+            source_children = list(source)
+            result_children = list(result)
+            if len(source_children) != len(result_children):
+                return (node_path, "child_count",
+                        str(len(source_children)), str(len(result_children)))
+            tag_counts = {}
+            for index, source_child in enumerate(source_children):
+                tag_counts[source_child.tag] = tag_counts.get(source_child.tag, 0) + 1
+                child_path = "%s/%s[%d]" % (
+                    node_path, source_child.tag, tag_counts[source_child.tag])
+                difference = find_difference(
+                    source_child, result_children[index], child_path)
+                if difference:
+                    return difference
+            return None
+
+        difference = find_difference(original_root, decoded_root, "/" + original_root.tag)
+        if difference:
+            node_path, field_name, source_value, result_value = difference
+            raise ResourceDecodeError(
+                "Encode self-check failed at %s (%s): source=%r, decoded=%r" %
+                (node_path, field_name, source_value, result_value))
         raise ResourceDecodeError("Encode self-check failed: decoded XML differs from source")
     _atomic_write(destination_path, packed)
     return {
