@@ -1802,145 +1802,23 @@ class DDSFile(object):
 
 GUI_FONT_FAMILY = "Lucida Console"
 GUI_FONT_SIZE = 12
-GUI_BUTTON_HEIGHT = 32
-GUI_BUTTON_BACKGROUND = None
 
 
 def configure_gui_fonts(root):
-    # Единый размер шрифта и спокойный светло-серый фон панелей.
+    # Задаём только общий размер шрифта, не меняя стандартную тему Tk/ttk.
     root.option_add("*Font", "{Lucida Console} 12")
     try:
         style = ttk.Style(root)
-        # На Windows темы vista/xpnative могут игнорировать background у ttk.
-        # Тема clam позволяет применить единый светло-серый фон панелей.
-        try:
-            style.theme_use("clam")
-        except Exception:
-            pass
-        panel_background = "#eeeeee"
-        style.configure(
-            ".", font=(GUI_FONT_FAMILY, GUI_FONT_SIZE),
-            background=panel_background
-        )
         for style_name in (
-            "TFrame", "TLabelframe", "TLabelframe.Label"
-        ):
-            style.configure(style_name, background=panel_background)
-        for style_name in (
-            "TLabel", "TEntry", "TCombobox", "TCheckbutton",
+            ".", "TLabel", "TEntry", "TCombobox", "TCheckbutton",
             "TRadiobutton", "TSpinbox", "Treeview", "TNotebook.Tab"
         ):
-            style.configure(style_name, font=(GUI_FONT_FAMILY, GUI_FONT_SIZE))
+            style.configure(
+                style_name, font=(GUI_FONT_FAMILY, GUI_FONT_SIZE)
+            )
     except Exception:
         pass
 
-
-class RoundedButton(tk.Canvas):
-    """Компактная кнопка без заливки; подсветка появляется при наведении."""
-
-    def __init__(self, master, text, command=None):
-        self.button_text = text
-        self.command = command
-        self.font = tkFont.Font(
-            root=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
-        )
-        self.button_width = self.font.measure(text) + 24
-        # Canvas не поддерживает прозрачность. Для ttk-панелей берём
-        # цвет из стиля родительского виджета, чтобы не было чёрных прямоугольников.
-        button_background = None
-        try:
-            button_background = ttk.Style(master).lookup(
-                master.winfo_class(), "background"
-            )
-        except Exception:
-            pass
-        if not button_background:
-            try:
-                button_background = master.cget("background")
-            except Exception:
-                button_background = "#eeeeee"
-        if not button_background:
-            button_background = "#eeeeee"
-
-        tk.Canvas.__init__(
-            self, master, width=self.button_width,
-            height=GUI_BUTTON_HEIGHT, highlightthickness=0,
-            borderwidth=0, background=button_background,
-            cursor="hand2", takefocus=1
-        )
-        self._hover = False
-        self._pressed = False
-        self._draw_button()
-        self.bind("<Enter>", self._on_enter)
-        self.bind("<Leave>", self._on_leave)
-        self.bind("<ButtonPress-1>", self._on_press)
-        self.bind("<ButtonRelease-1>", self._on_release)
-        self.bind("<Return>", self._on_keyboard_activate)
-        self.bind("<space>", self._on_keyboard_activate)
-
-    def _draw_button(self):
-        # Кнопка всегда немного отличается от серой панели: светлая заливка,
-        # тонкая рамка и тёмный текст. Наведение и нажатие усиливают подсветку.
-        self.delete("all")
-        width = self.button_width
-        height = GUI_BUTTON_HEIGHT
-        radius = 4
-        fill = "#e2e2e2"
-        outline = "#b8b8b8"
-        text_color = "#202020"
-        if self._hover:
-            fill = "#d9e3ed"
-            outline = "#718ba5"
-        if self._pressed:
-            fill = "#cbd8e5"
-            outline = "#526f8b"
-        points = [
-            radius, 1, width - radius, 1,
-            width - 1, radius, width - 1, height - radius,
-            width - radius, height - 1, radius, height - 1,
-            1, height - radius, 1, radius
-        ]
-        self.create_polygon(
-            points, smooth=True, splinesteps=4,
-            fill=fill, outline=outline, width=1
-        )
-        self.create_text(
-            width / 2.0, height / 2.0,
-            text=self.button_text, fill=text_color, font=self.font
-        )
-
-    def _on_enter(self, event=None):
-        self._hover = True
-        self._draw_button()
-
-    def _on_leave(self, event=None):
-        self._hover = False
-        self._pressed = False
-        self._draw_button()
-
-    def _on_press(self, event=None):
-        self._pressed = True
-        self.focus_set()
-        self._draw_button()
-
-    def _on_release(self, event=None):
-        was_pressed = self._pressed
-        self._pressed = False
-        self._draw_button()
-        if was_pressed and event is not None:
-            if 0 <= event.x <= self.button_width and 0 <= event.y <= GUI_BUTTON_HEIGHT:
-                if self.command is not None:
-                    self.command()
-
-    def _on_keyboard_activate(self, event=None):
-        if self.command is not None:
-            self.command()
-        return "break"
-
-
-# ============================================================
-# Model editor window
-# ============================================================
 
 class BigWorldModelEditorWindow(tk.Toplevel):
 
@@ -2002,7 +1880,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         main_toolbar = ttk.Frame(self)
         main_toolbar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 2))
 
-        RoundedButton(
+        ttk.Button(
             main_toolbar, text="Open", command=self._import_obj
         ).pack(side=tk.LEFT, padx=(0, 4))
         RoundedButton(
@@ -2038,14 +1916,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._build_viewport(right)
 
     def _build_controls(self, parent):
-        # Явно задаём фон прокручиваемой области: обычный tk.Canvas
-        # не наследует фон ttk.Frame и иначе может выделяться отдельным цветом.
+        # Прокручиваемая область использует стандартный фон Tkinter.
         canvas = tk.Canvas(
             parent,
             highlightthickness=0,
             width=300,
-            borderwidth=0,
-            background="#eeeeee"
+            borderwidth=0
         )
 
         scrollbar = ttk.Scrollbar(
