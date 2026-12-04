@@ -3031,7 +3031,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             return {"status": "unsupported"}
 
         try:
-            import packed_section_worker
+            from includes import packed_section_worker
         except Exception as error:
             raise RuntimeError("PackedSection worker could not be loaded: %s" % error)
 
