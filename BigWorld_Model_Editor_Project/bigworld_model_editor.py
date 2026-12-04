@@ -2021,6 +2021,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.orchestrator = None
         self._pending_model_open = None
         self._pending_encode = None
+        self._pending_test_decode = None
         self._orchestrator_poll_id = None
         self._orchestrator_dead_reported = False
 
@@ -2101,6 +2102,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         ).pack(side=tk.LEFT, padx=4)
         ttk.Button(
             main_toolbar, text="Test Encode", command=self._test_encode_xml
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Button(
+            main_toolbar, text="Test Decode", command=self._test_decode_model
         ).pack(side=tk.LEFT, padx=4)
         ttk.Button(
             main_toolbar, text="Convert", command=self._export_bw_pack
@@ -3188,6 +3192,36 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                                 ),
                                 parent=self
                             )
+                    decode_test_pending = self._pending_test_decode
+                    if decode_test_pending and decode_test_pending.get("task_id") == event.get("task_id"):
+                        self._pending_test_decode = None
+                        if result.get("status") == "SUCCESS":
+                            self.viewport_status.configure(text="Test decode complete")
+                            messagebox.showinfo(
+                                "Test Decode",
+                                "Binary resource decoded and XML validated.\n\n"
+                                "Source:\n%s\n\nDecoded XML:\n%s\n\n"
+                                "You can compare this XML with the XML used for Test Encode."
+                                % (
+                                    decode_test_pending["source_path"],
+                                    decode_test_pending["destination_path"]
+                                ),
+                                parent=self
+                            )
+                        else:
+                            self.viewport_status.configure(text="Test decode failed")
+                            messagebox.showerror(
+                                "Test Decode Error",
+                                "The selected binary file could not be decoded.\n\n"
+                                "Status: %s\nCode: %s\nError: %s\n\n"
+                                "See TEMP/editor.log for details."
+                                % (
+                                    result.get("status"),
+                                    result.get("error_code"),
+                                    result.get("message")
+                                ),
+                                parent=self
+                            )
                     pending = self._pending_model_open
                     if pending and pending.get("task_id") == event.get("task_id"):
                         try:
@@ -3265,7 +3299,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
     def _test_encode_xml(self):
         """Select a decoded XML resource and create a neighbouring .model test file."""
-        if self._pending_encode is not None or self._pending_model_open is not None:
+        if (self._pending_encode is not None or
+                self._pending_test_decode is not None or
+                self._pending_model_open is not None):
             messagebox.showwarning(
                 "Background Processing",
                 "Wait for the current background task to finish before starting Test Encode.",
@@ -3337,6 +3373,72 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             LOGGER.exception("Could not queue PackedSection test encode")
             messagebox.showerror(
                 "Test Encode",
+                str(error),
+                parent=self
+            )
+
+    def _test_decode_model(self):
+        """Select a binary .model file and create its decoded .model.xml beside it."""
+        if (self._pending_encode is not None or
+                self._pending_test_decode is not None or
+                self._pending_model_open is not None):
+            messagebox.showwarning(
+                "Background Processing",
+                "Wait for the current background task to finish before starting Test Decode.",
+                parent=self
+            )
+            return
+        if self.orchestrator is None or not self.orchestrator.is_alive():
+            messagebox.showerror(
+                "Test Decode",
+                "The background task manager is not available.",
+                parent=self
+            )
+            return
+
+        source_path = filedialog.askopenfilename(
+            parent=self,
+            title="Select binary .model file for decoding",
+            filetypes=[
+                ("BigWorld model files", "*.model"),
+                ("All files", "*.*")
+            ]
+        )
+        if not source_path:
+            return
+
+        source_path = os.path.abspath(source_path)
+        destination_path = source_path + ".xml"
+        if os.path.exists(destination_path):
+            overwrite = messagebox.askyesno(
+                "Overwrite decoded XML?",
+                "The decoded XML file already exists:\n\n%s\n\nReplace it?"
+                % destination_path,
+                parent=self
+            )
+            if not overwrite:
+                return
+
+        try:
+            task_id = self.orchestrator.submit({
+                "operation": "DECODE",
+                "source_path": source_path,
+                "destination_path": destination_path
+            })
+            self._pending_test_decode = {
+                "task_id": task_id,
+                "source_path": source_path,
+                "destination_path": destination_path
+            }
+            self.viewport_status.configure(text="Decoding test .model file...")
+            LOGGER.info(
+                "Test decode queued: %s | output: %s | task: %s",
+                source_path, destination_path, task_id
+            )
+        except Exception as error:
+            LOGGER.exception("Could not queue Test Decode")
+            messagebox.showerror(
+                "Test Decode",
                 str(error),
                 parent=self
             )
