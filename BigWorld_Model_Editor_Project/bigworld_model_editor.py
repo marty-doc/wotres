@@ -1917,10 +1917,10 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         root = ttk.Frame(self)
         root.pack(fill=tk.BOTH, expand=True)
         root.grid_rowconfigure(0, weight=1)
-        root.grid_columnconfigure(0, weight=0, minsize=330)
+        root.grid_columnconfigure(0, weight=0, minsize=360)
         root.grid_columnconfigure(1, weight=1)
 
-        left = ttk.Frame(root, width=330)
+        left = ttk.Frame(root, width=360)
         left.grid(row=0, column=0, sticky="ns", padx=(6, 3), pady=6)
         left.grid_propagate(False)
 
@@ -1937,7 +1937,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         canvas = tk.Canvas(
             parent,
             highlightthickness=0,
-            width=300,
+            width=330,
             borderwidth=0
         )
 
