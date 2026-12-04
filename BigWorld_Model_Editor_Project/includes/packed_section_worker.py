@@ -5,6 +5,10 @@
 Совместимость: Python 2.7 / Python 3.
 """
 import os
+try:
+    import Queue
+except ImportError:
+    import queue as Queue
 import struct
 import tempfile
 import traceback
