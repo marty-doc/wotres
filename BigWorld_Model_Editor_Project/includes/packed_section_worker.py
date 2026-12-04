@@ -80,7 +80,7 @@ def decode_bytes(data, root_name="root"):
     while True:
         if pos >= len(data):
             raise ResourceDecodeError("PackedSection string table has no terminator")
-        end = data.find(b"\\x00", pos)
+        end = data.find(b"\x00", pos)
         if end < 0:
             raise ResourceDecodeError("Truncated PackedSection string table")
         if end == pos:
