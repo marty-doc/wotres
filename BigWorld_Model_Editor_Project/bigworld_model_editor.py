@@ -2020,6 +2020,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.variables = {}
         self.orchestrator = None
         self._pending_model_open = None
+        self._pending_encode = None
         self._orchestrator_poll_id = None
         self._orchestrator_dead_reported = False
 
@@ -2097,6 +2098,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         ).pack(side=tk.LEFT, padx=(0, 4))
         ttk.Button(
             main_toolbar, text="Save", command=self._export_obj
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Button(
+            main_toolbar, text="Test Encode", command=self._test_encode_xml
         ).pack(side=tk.LEFT, padx=4)
         ttk.Button(
             main_toolbar, text="Convert", command=self._export_bw_pack
@@ -3156,6 +3160,34 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 elif event_type == "TASK_RESULT":
                     result = event.get("result") or {}
                     self._log_worker_result(result)
+                    encode_pending = self._pending_encode
+                    if encode_pending and encode_pending.get("task_id") == event.get("task_id"):
+                        self._pending_encode = None
+                        if result.get("status") == "SUCCESS":
+                            self.viewport_status.configure(text="PackedSection test encode complete")
+                            messagebox.showinfo(
+                                "Test Encode",
+                                "PackedSection file created and XML round-trip check passed.\n\n"
+                                "Output:\n%s\n\n"
+                                "Note: this experimental encoder has only passed its own "
+                                "round-trip check; it has not yet been verified in the game client."
+                                % encode_pending["destination_path"],
+                                parent=self
+                            )
+                        else:
+                            self.viewport_status.configure(text="PackedSection test encode failed")
+                            messagebox.showerror(
+                                "Test Encode Error",
+                                "The XML file could not be encoded.\n\n"
+                                "Status: %s\nCode: %s\nError: %s\n\n"
+                                "See TEMP/editor.log for details."
+                                % (
+                                    result.get("status"),
+                                    result.get("error_code"),
+                                    result.get("message")
+                                ),
+                                parent=self
+                            )
                     pending = self._pending_model_open
                     if pending and pending.get("task_id") == event.get("task_id"):
                         try:
@@ -3230,6 +3262,84 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 )
         except Exception:
             LOGGER.exception("Could not reschedule orchestrator event polling")
+
+    def _test_encode_xml(self):
+        """Select a decoded XML resource and create a neighbouring .model test file."""
+        if self._pending_encode is not None or self._pending_model_open is not None:
+            messagebox.showwarning(
+                "Background Processing",
+                "Wait for the current background task to finish before starting Test Encode.",
+                parent=self
+            )
+            return
+        if self.orchestrator is None or not self.orchestrator.is_alive():
+            messagebox.showerror(
+                "Test Encode",
+                "The background task manager is not available.",
+                parent=self
+            )
+            return
+
+        source_path = filedialog.askopenfilename(
+            parent=self,
+            title="Select decoded XML for test encoding",
+            filetypes=[
+                ("Decoded XML files", "*.xml"),
+                ("All files", "*.*")
+            ]
+        )
+        if not source_path:
+            return
+
+        source_name = os.path.basename(source_path)
+        if source_name.lower().endswith(".model.xml"):
+            output_name = source_name[:-4]
+        else:
+            output_name = os.path.splitext(source_name)[0] + ".model"
+        destination_path = os.path.join(
+            os.path.dirname(os.path.abspath(source_path)), output_name
+        )
+
+        if os.path.abspath(source_path) == os.path.abspath(destination_path):
+            messagebox.showerror(
+                "Test Encode",
+                "The output path would overwrite the selected XML source.",
+                parent=self
+            )
+            return
+        if os.path.exists(destination_path):
+            overwrite = messagebox.askyesno(
+                "Overwrite test file?",
+                "The output file already exists:\n\n%s\n\nReplace it?"
+                % destination_path,
+                parent=self
+            )
+            if not overwrite:
+                return
+
+        try:
+            task_id = self.orchestrator.submit({
+                "operation": "ENCODE",
+                "source_path": os.path.abspath(source_path),
+                "destination_path": destination_path
+            })
+            self._pending_encode = {
+                "task_id": task_id,
+                "source_path": os.path.abspath(source_path),
+                "destination_path": destination_path
+            }
+            self.viewport_status.configure(text="Encoding PackedSection test file...")
+            LOGGER.info(
+                "Test encode queued: %s | output: %s | task: %s",
+                source_path, destination_path, task_id
+            )
+        except Exception as error:
+            LOGGER.exception("Could not queue PackedSection test encode")
+            messagebox.showerror(
+                "Test Encode",
+                str(error),
+                parent=self
+            )
 
     def _open_model_file(self):
         """Open a BigWorld .model asset or import an auxiliary OBJ file."""
