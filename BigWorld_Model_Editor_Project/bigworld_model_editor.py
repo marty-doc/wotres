@@ -1803,7 +1803,7 @@ class DDSFile(object):
 GUI_FONT_FAMILY = "Lucida Console"
 GUI_FONT_SIZE = 12
 GUI_BUTTON_HEIGHT = 32
-GUI_BUTTON_BACKGROUND = "#000000"
+GUI_BUTTON_BACKGROUND = None
 
 
 def configure_gui_fonts(root):
@@ -1831,10 +1831,19 @@ class RoundedButton(tk.Canvas):
             root=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
         )
         self.button_width = self.font.measure(text) + 24
+        # Canvas не поддерживает прозрачность: берём цвет родительской панели,
+        # чтобы область кнопки визуально сливалась с интерфейсом.
+        try:
+            button_background = master.cget("background")
+        except Exception:
+            button_background = master.cget("bg")
+        if not button_background:
+            button_background = "#252b33"
+
         tk.Canvas.__init__(
             self, master, width=self.button_width,
             height=GUI_BUTTON_HEIGHT, highlightthickness=0,
-            borderwidth=0, background=GUI_BUTTON_BACKGROUND,
+            borderwidth=0, background=button_background,
             cursor="hand2", takefocus=1
         )
         self._hover = False
