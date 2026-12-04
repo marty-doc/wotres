@@ -1826,7 +1826,7 @@ class RoundedButton(tk.Canvas):
         self.button_text = text
         self.command = command
         self.font = tkFont.Font(
-            master=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
+            root=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
         )
         self.button_width = self.font.measure(text) + 30
         tk.Canvas.__init__(
