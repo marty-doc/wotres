@@ -146,6 +146,159 @@ def decode_bytes(data, root_name="root"):
     return ET.tostring(root, encoding="utf-8")
 
 
+
+def _encode_value(value_type, text):
+    """Encode one XML text value using the supported PackedSection scalar types."""
+    value = (text or "").strip()
+    if value_type == TYPE_STRING:
+        return value.encode("utf-8")
+    if value_type == TYPE_BOOL:
+        lowered = value.lower()
+        if lowered not in ("true", "false", "1", "0"):
+            raise ResourceDecodeError("Invalid XML boolean value: %s" % value)
+        return b"\x01" if lowered in ("true", "1") else b"\x00"
+    if value_type == TYPE_INT:
+        number = int(value, 10)
+        if -2147483648 <= number <= 2147483647:
+            return struct.pack("<i", number)
+        raise ResourceDecodeError("Integer is outside the supported 32-bit range")
+    if value_type == TYPE_FLOAT:
+        parts = value.split()
+        if not parts:
+            raise ResourceDecodeError("Empty XML float value")
+        return struct.pack("<" + ("f" * len(parts)), *[float(part) for part in parts])
+    if value_type == TYPE_BLOB:
+        import base64
+        return base64.b64decode(value.encode("ascii"))
+    raise ResourceDecodeError("Unsupported XML value type for encoding: %d" % value_type)
+
+
+def _infer_xml_value(text):
+    """Infer a scalar type from XML text; XML currently carries no explicit type metadata."""
+    import re
+    value = (text or "").strip()
+    if value.lower() in ("true", "false"):
+        return TYPE_BOOL, _encode_value(TYPE_BOOL, value)
+    if re.match(r"^[+-]?\d+$", value):
+        try:
+            return TYPE_INT, _encode_value(TYPE_INT, value)
+        except Exception:
+            pass
+    if value and re.match(
+            r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+            r"(?:\s+[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)*$",
+            value):
+        try:
+            return TYPE_FLOAT, _encode_value(TYPE_FLOAT, value)
+        except Exception:
+            pass
+    return TYPE_STRING, _encode_value(TYPE_STRING, value)
+
+
+def encode_xml_bytes(xml_data):
+    """Build a PackedSection v0 stream matching the currently supported node layout."""
+    try:
+        if isinstance(xml_data, type(u"")):
+            root = ET.fromstring(xml_data)
+        else:
+            root = ET.fromstring(xml_data.decode("utf-8-sig"))
+    except Exception as error:
+        raise ResourceDecodeError("Invalid XML input: %s" % error)
+
+    names = []
+    name_indices = {}
+
+    def collect_names(element):
+        for child in list(element):
+            if child.tag not in name_indices:
+                encoded_name = child.tag.encode("utf-8")
+                if b"\x00" in encoded_name:
+                    raise ResourceDecodeError("XML tag name contains a null byte")
+                name_indices[child.tag] = len(names)
+                names.append(child.tag)
+            collect_names(child)
+
+    collect_names(root)
+    if len(names) > 65535:
+        raise ResourceDecodeError("PackedSection has more than 65535 unique tag names")
+
+    def build_node(element):
+        children = list(element)
+        if element.attrib:
+            raise ResourceDecodeError("XML attributes are not supported by the test encoder")
+        own_text = (element.text or "").strip()
+        if children and own_text:
+            raise ResourceDecodeError("Mixed XML content is not supported by the test encoder")
+        for child in children:
+            if (child.tail or "").strip():
+                raise ResourceDecodeError("Mixed XML content is not supported by the test encoder")
+
+        if children:
+            own_type = TYPE_DATA_SECTION
+            own_data = b""
+        else:
+            own_type, own_data = _infer_xml_value(own_text)
+
+        if len(children) > 65535:
+            raise ResourceDecodeError("PackedSection node has more than 65535 children")
+
+        child_records = []
+        child_payloads = []
+        payload_offset = len(own_data)
+        for child in children:
+            child_elements = list(child)
+            if child_elements:
+                child_type = TYPE_DATA_SECTION
+                child_payload = build_node(child)
+            else:
+                child_type, child_payload = _infer_xml_value(child.text or "")
+            payload_offset += len(child_payload)
+            if payload_offset > 0x0FFFFFFF:
+                raise ResourceDecodeError("PackedSection node payload exceeds descriptor limit")
+            descriptor = payload_offset | (child_type << 28)
+            child_records.append(struct.pack(
+                "<HI", name_indices[child.tag], descriptor
+            ))
+            child_payloads.append(child_payload)
+
+        if len(own_data) > 0x0FFFFFFF:
+            raise ResourceDecodeError("PackedSection node value exceeds descriptor limit")
+        own_descriptor = len(own_data) | (own_type << 28)
+        header = struct.pack("<HI", len(children), own_descriptor)
+        return header + b"".join(child_records) + own_data + b"".join(child_payloads)
+
+    string_table = b"".join(
+        name.encode("utf-8") + b"\x00" for name in names
+    ) + b"\x00"
+    return struct.pack("<I", PACKED_MAGIC) + b"\x00" + string_table + build_node(root)
+
+
+def encode_file(source_path, destination_path):
+    """Encode XML, then decode it again and compare its XML tree before writing."""
+    with open(source_path, "rb") as handle:
+        xml_data = handle.read()
+    packed = encode_xml_bytes(xml_data)
+    decoded = decode_bytes(packed)
+    original_root = ET.fromstring(xml_data.decode("utf-8-sig"))
+    decoded_root = ET.fromstring(decoded)
+
+    def normalized(element):
+        return (
+            element.tag,
+            (element.text or "").strip(),
+            tuple(normalized(child) for child in list(element))
+        )
+
+    if normalized(original_root) != normalized(decoded_root):
+        raise ResourceDecodeError("Encode self-check failed: decoded XML differs from source")
+    _atomic_write(destination_path, packed)
+    return {
+        "format": "packed_section",
+        "source_size": len(xml_data),
+        "encoded_size": len(packed),
+        "roundtrip_validated": True
+    }
+
 def _atomic_write(destination_path, data):
     destination_dir = os.path.dirname(os.path.abspath(destination_path))
     if not os.path.isdir(destination_dir):
@@ -233,10 +386,16 @@ def run_task(task):
                 "error_code": None
             })
         elif operation == "ENCODE":
+            if not source_path or not os.path.isfile(source_path):
+                raise IOError("Source XML file does not exist: %s" % source_path)
+            if not destination_path:
+                raise ValueError("Destination path is required for ENCODE")
+            details = encode_file(source_path, destination_path)
             result.update({
-                "status": "UNSUPPORTED",
-                "error_code": "ENCODE_NOT_IMPLEMENTED",
-                "message": "PackedSection encoding is not implemented yet"
+                "status": "SUCCESS",
+                "message": "PackedSection encoded and XML round-trip validated (experimental)",
+                "details": details,
+                "error_code": None
             })
         else:
             result.update({
