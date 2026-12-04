@@ -1278,6 +1278,13 @@ class BigWorldViewport(OpenGLFrame):
 
         self._refresh_pending = False
 
+        # Автоматическое вращение камеры вокруг центра сцены.
+        # Таймер хранится отдельно, чтобы его можно было корректно остановить.
+        self._orbiting = False
+        self._orbit_after_id = None
+        self._orbit_step_degrees = 0.6
+        self._orbit_interval_ms = 30
+
         OpenGLFrame.__init__(self, master, **kwargs)
 
         self.configure(background=DEFAULT_BG)
@@ -1362,6 +1369,8 @@ class BigWorldViewport(OpenGLFrame):
             LOGGER.exception("OpenGL operation failed")
 
     def cleanup(self):
+        # Не оставляем запланированный таймер после уничтожения OpenGL-виджета.
+        self.stop_orbit()
         self._gl_ready = False
         self._refresh_pending = False
         try:
@@ -1487,6 +1496,41 @@ class BigWorldViewport(OpenGLFrame):
 
         except Exception:
             LOGGER.exception("OpenGL operation failed")
+
+    def start_orbit(self):
+        """Запускает плавное вращение камеры вокруг модели."""
+        if self._orbiting:
+            return
+        self._orbiting = True
+        self._schedule_orbit_step()
+
+    def stop_orbit(self):
+        """Останавливает вращение и отменяет ожидающий таймер."""
+        self._orbiting = False
+        if self._orbit_after_id is not None:
+            try:
+                self.after_cancel(self._orbit_after_id)
+            except Exception:
+                pass
+            self._orbit_after_id = None
+
+    def _schedule_orbit_step(self):
+        if self._orbiting:
+            self._orbit_after_id = self.after(
+                self._orbit_interval_ms,
+                self._orbit_step
+            )
+
+    def _orbit_step(self):
+        self._orbit_after_id = None
+        if not self._orbiting:
+            return
+
+        # Меняем угол камеры, а не геометрию модели: вращение похоже
+        # на поворотную платформу и не влияет на экспорт OBJ.
+        self.rotation_y = (self.rotation_y + self._orbit_step_degrees) % 360.0
+        self._schedule_refresh()
+        self._schedule_orbit_step()
 
     def _draw_grid(self):
         glPushAttrib(GL_ALL_ATTRIB_BITS)
@@ -2503,6 +2547,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             text="3D Preview"
         ).pack(side=tk.LEFT, padx=5)
 
+        self.orbit_button = ttk.Button(
+            toolbar,
+            text="Start Orbit",
+            command=self._toggle_orbit
+        )
+        self.orbit_button.pack(side=tk.RIGHT, padx=5)
+
         self.viewport_status = ttk.Label(
             toolbar,
             text="Waiting for model"
@@ -2790,6 +2841,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
     def _rotate_model(self, axis, degrees):
         if self.viewport is not None:
             self.viewport.rotate_model(axis, degrees)
+
+    def _toggle_orbit(self):
+        if self.viewport is None:
+            return
+
+        if self.viewport._orbiting:
+            self.viewport.stop_orbit()
+            self.orbit_button.configure(text="Start Orbit")
+        else:
+            self.viewport.start_orbit()
+            self.orbit_button.configure(text="Stop Orbit")
 
     def _reset_camera(self):
         if self.viewport is not None:
