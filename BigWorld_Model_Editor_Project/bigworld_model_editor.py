@@ -90,11 +90,22 @@ def setup_logging(temp_dir):
     LOGGER.setLevel(logging.DEBUG)
     LOGGER.propagate = False
 
-    # Не добавляем повторный обработчик, если настройка вызвана повторно.
-    for handler in LOGGER.handlers:
-        if getattr(handler, "baseFilename", None) == os.path.abspath(log_path):
-            break
+    # Keep exactly one UTF-8 handler for this log file.
+    # Replace an older standard FileHandler, which can fail on Python 2.7
+    # when a log message contains non-ASCII characters.
+    for existing_handler in list(LOGGER.handlers):
+        if getattr(existing_handler, "baseFilename", None) == os.path.abspath(log_path):
+            if isinstance(existing_handler, UTF8FileHandler):
+                break
+            LOGGER.removeHandler(existing_handler)
+            try:
+                existing_handler.close()
+            except Exception:
+                pass
     else:
+        existing_handler = None
+
+    if not isinstance(existing_handler, UTF8FileHandler):
         handler = UTF8FileHandler(log_path)
         handler.setLevel(logging.DEBUG)
         formatter = logging.Formatter(
@@ -113,26 +124,26 @@ def setup_logging(temp_dir):
         if hasattr(threading, "excepthook"):
             threading.excepthook = log_thread_exception
     except Exception:
-        LOGGER.exception("Не удалось подключить обработчик ошибок потоков")
+        LOGGER.exception("Failed to install the thread exception handler")
 
     LOGGER.info("=" * 72)
-    LOGGER.info("Запуск %s", APP_TITLE)
+    LOGGER.info("Starting %s", APP_TITLE)
     LOGGER.info("Python: %s", sys.version.replace("\n", " "))
-    LOGGER.info("Файл журнала: %s", log_path)
+    LOGGER.info("Log file: %s", log_path)
     return log_path
 
 
 def log_uncaught_exception(exc_type, exc_value, exc_traceback):
     # Сохраняем полный traceback любой необработанной ошибки.
     LOGGER.critical(
-        "Необработанная ошибка Python",
+        "Unhandled Python exception",
         exc_info=(exc_type, exc_value, exc_traceback)
     )
 
 
 def log_thread_exception(args):
     LOGGER.critical(
-        "Необработанная ошибка в потоке %s",
+        "Unhandled exception in thread %s",
         getattr(args.thread, "name", "unknown"),
         exc_info=(args.exc_type, args.exc_value, args.exc_traceback)
     )
@@ -141,7 +152,7 @@ def log_thread_exception(args):
 def log_tk_callback_exception(exc_type, exc_value, exc_traceback):
     # Tkinter передаёт сюда исключения из команд кнопок и событий интерфейса.
     LOGGER.error(
-        "Ошибка обработчика события Tkinter",
+        "Tkinter event handler error",
         exc_info=(exc_type, exc_value, exc_traceback)
     )
 
@@ -1348,7 +1359,7 @@ class BigWorldViewport(OpenGLFrame):
 
         except Exception:
             self._gl_failed = True
-            LOGGER.exception("Ошибка выполнения OpenGL")
+            LOGGER.exception("OpenGL operation failed")
 
     def cleanup(self):
         self._gl_ready = False
@@ -1475,7 +1486,7 @@ class BigWorldViewport(OpenGLFrame):
                 self._draw_mesh(self.mesh)
 
         except Exception:
-            LOGGER.exception("Ошибка выполнения OpenGL")
+            LOGGER.exception("OpenGL operation failed")
 
     def _draw_grid(self):
         glPushAttrib(GL_ALL_ATTRIB_BITS)
@@ -2515,7 +2526,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
             except Exception as error:
 
-                LOGGER.exception("Ошибка при выполнении операции редактора")
+                LOGGER.exception("Editor operation failed")
                 self.viewport = None
 
                 ttk.Label(
@@ -2585,7 +2596,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Geometry error",
                 str(error),
@@ -2602,7 +2613,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 self.viewport.set_mesh(self.mesh, auto_center=False)
             self._update_model_info()
         except Exception as error:
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Origin error",
                 str(error),
@@ -2834,7 +2845,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "OBJ Import Error",
                 str(error),
@@ -2907,7 +2918,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Export OBJ Error",
                 str(error),
@@ -2951,7 +2962,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Primitive Import Error",
                 str(error),
@@ -2999,7 +3010,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "DDS Load Error",
                 str(error),
@@ -3038,7 +3049,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "DDS Export Error",
                 str(error),
@@ -3252,7 +3263,7 @@ class BigWorldTextEditor(tk.Tk):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Open Error",
                 str(error),
@@ -3282,7 +3293,7 @@ class BigWorldTextEditor(tk.Tk):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Save Error",
                 str(error),
@@ -3349,7 +3360,7 @@ class BigWorldTextEditor(tk.Tk):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "PackedSection Error",
                 str(error),
@@ -3394,7 +3405,7 @@ class BigWorldTextEditor(tk.Tk):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "Primitive Error",
                 str(error),
@@ -3411,7 +3422,7 @@ class BigWorldTextEditor(tk.Tk):
 
         except Exception as error:
 
-            LOGGER.exception("Ошибка при выполнении операции редактора")
+            LOGGER.exception("Editor operation failed")
             messagebox.showerror(
                 "3D Editor Error",
                 str(error),
@@ -3462,9 +3473,9 @@ def main():
     root.report_callback_exception = log_tk_callback_exception
     root.withdraw()
     app = BigWorldModelEditorWindow(root)
-    LOGGER.info("Главное окно редактора создано")
+    LOGGER.info("Main editor window created")
     app.mainloop()
-    LOGGER.info("Работа редактора завершена")
+    LOGGER.info("Editor shutdown complete")
 
 
 if __name__ == "__main__":
