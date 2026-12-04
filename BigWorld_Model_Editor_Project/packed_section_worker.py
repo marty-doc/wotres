@@ -1,0 +1,160 @@
+# -*- coding: utf-8 -*-
+"""
+Безопасное чтение BigWorld PackedSection XML.
+Модуль намеренно работает только с PackedSection и обычным XML.
+Он не декодирует .primitives_processed, DDS, HAVOK или неизвестные контейнеры.
+Совместимость: Python 2.7 / Python 3.
+"""
+
+import struct
+import xml.etree.ElementTree as ET
+
+PACKED_MAGIC = 0x62A14E45
+TYPE_DATA_SECTION = 0
+TYPE_STRING = 1
+TYPE_INT = 2
+TYPE_FLOAT = 3
+TYPE_BOOL = 4
+TYPE_BLOB = 5
+TYPE_ENCRYPTED = 6
+
+
+class ResourceDecodeError(Exception):
+    pass
+
+
+def is_packed(data):
+    return len(data) >= 5 and struct.unpack("<I", data[:4])[0] == PACKED_MAGIC
+
+
+def _decode_value(value_type, raw):
+    if value_type == TYPE_STRING:
+        return raw.decode("utf-8", "strict")
+    if value_type == TYPE_INT:
+        sizes = {0: None, 1: "<b", 2: "<h", 4: "<i", 8: "<q"}
+        if len(raw) not in sizes:
+            raise ResourceDecodeError("Invalid PackedSection integer size: %d" % len(raw))
+        if not raw:
+            return "0"
+        return str(struct.unpack(sizes[len(raw)], raw)[0])
+    if value_type == TYPE_FLOAT:
+        if not raw or len(raw) % 4:
+            raise ResourceDecodeError("Invalid PackedSection float data length")
+        values = struct.unpack("<" + ("f" * (len(raw) // 4)), raw)
+        return " ".join("%.9g" % value for value in values)
+    if value_type == TYPE_BOOL:
+        if len(raw) not in (0, 1):
+            raise ResourceDecodeError("Invalid PackedSection boolean size")
+        return "true" if raw and raw[0] != "\x00" else "false"
+    if value_type == TYPE_BLOB:
+        import base64
+        return base64.b64encode(raw).decode("ascii")
+    if value_type == TYPE_ENCRYPTED:
+        raise ResourceDecodeError("PackedSection contains encrypted data (TYPE_ENCRYPTED)")
+    if value_type == TYPE_DATA_SECTION:
+        raise ResourceDecodeError("Unexpected nested section value")
+    raise ResourceDecodeError("Unknown PackedSection value type: %d" % value_type)
+
+
+def decode_bytes(data, root_name="root"):
+    """Decode PackedSection bytes or validate and return an ordinary XML document."""
+    if not is_packed(data):
+        try:
+            text = data.decode("utf-8-sig") if not isinstance(data, type(u"")) else data
+            root = ET.fromstring(text)
+            return ET.tostring(root, encoding="utf-8")
+        except Exception as error:
+            raise ResourceDecodeError("Input is neither PackedSection nor valid UTF-8 XML: %s" % error)
+
+    version = data[4] if isinstance(data[4], int) else ord(data[4])
+    if version != 0:
+        raise ResourceDecodeError("Unsupported PackedSection version: %d" % version)
+
+    pos = 5
+    strings = []
+    while True:
+        if pos >= len(data):
+            raise ResourceDecodeError("PackedSection string table has no terminator")
+        end = data.find("\x00", pos)
+        if end < 0:
+            raise ResourceDecodeError("Truncated PackedSection string table")
+        if end == pos:
+            pos += 1
+            break
+        try:
+            strings.append(data[pos:end].decode("utf-8", "strict"))
+        except UnicodeDecodeError as error:
+            raise ResourceDecodeError("Invalid UTF-8 in PackedSection string table: %s" % error)
+        pos = end + 1
+
+    def parse_node(offset, limit, tag_name, depth):
+        if depth > 256:
+            raise ResourceDecodeError("PackedSection nesting limit exceeded")
+        if offset < 0 or offset + 6 > limit or limit > len(data):
+            raise ResourceDecodeError("PackedSection node header is out of bounds")
+
+        child_count = struct.unpack("<H", data[offset:offset + 2])[0]
+        descriptor = struct.unpack("<I", data[offset + 2:offset + 6])[0]
+        own_length = descriptor & 0x0FFFFFFF
+        own_type = (descriptor >> 28) & 0xF
+        records_start = offset + 6
+        records_end = records_start + child_count * 6
+        if records_end > limit:
+            raise ResourceDecodeError("PackedSection child table exceeds node boundary")
+        if own_length > limit - records_end:
+            raise ResourceDecodeError("PackedSection node value exceeds file boundary")
+
+        element = ET.Element(tag_name)
+        if own_length:
+            element.text = _decode_value(own_type, data[records_end:records_end + own_length])
+        elif own_type not in (TYPE_DATA_SECTION, TYPE_STRING, TYPE_INT,
+                              TYPE_FLOAT, TYPE_BOOL, TYPE_BLOB):
+            raise ResourceDecodeError("Invalid PackedSection node value type")
+
+        cursor = records_end + own_length
+        payload_base = records_end
+        for index in range(child_count):
+            record_offset = records_start + index * 6
+            child_descriptor, name_index = struct.unpack(
+                "<IH", data[record_offset:record_offset + 6]
+            )
+            child_end = child_descriptor & 0x0FFFFFFF
+            child_type = (child_descriptor >> 28) & 0xF
+            if name_index >= len(strings):
+                raise ResourceDecodeError("PackedSection tag-name index is out of range")
+            absolute_end = payload_base + child_end
+            if absolute_end < cursor or absolute_end > limit:
+                raise ResourceDecodeError("PackedSection child offset is invalid")
+            child_name = strings[name_index]
+
+            if child_type == TYPE_DATA_SECTION:
+                child_element, consumed = parse_node(
+                    cursor, absolute_end, child_name, depth + 1
+                )
+                if consumed != absolute_end:
+                    raise ResourceDecodeError("PackedSection nested section length mismatch")
+                element.append(child_element)
+            else:
+                raw = data[cursor:absolute_end]
+                child_element = ET.Element(child_name)
+                child_element.text = _decode_value(child_type, raw)
+                element.append(child_element)
+            cursor = absolute_end
+
+        return element, cursor
+
+    root, consumed = parse_node(pos, len(data), root_name, 0)
+    if consumed != len(data):
+        raise ResourceDecodeError("Unexpected trailing bytes after PackedSection root")
+    return ET.tostring(root, encoding="utf-8")
+
+
+def decode_file(source_path, destination_path):
+    """Decode one XML/PackedSection resource without modifying its source."""
+    with open(source_path, "rb") as handle:
+        raw = handle.read()
+    decoded = decode_bytes(raw)
+    with open(destination_path, "wb") as handle:
+        handle.write(decoded)
+    return {"format": "packed_section" if is_packed(raw) else "xml",
+            "source_size": len(raw), "decoded_size": len(decoded)}
