@@ -9,6 +9,8 @@ import math
 import struct
 import shutil
 import traceback
+import json
+import time
 import xml.dom.minidom
 
 try:
@@ -2011,6 +2013,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.source_mesh = None
         self.source_dds = None
         self.source_path = None
+        # Each opened asset gets an isolated working project under TEMP/Projects.
+        self.current_project = None
+        self.current_source_file = None
 
         self.variables = {}
 
@@ -2058,7 +2063,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         main_toolbar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 2))
 
         ttk.Button(
-            main_toolbar, text="Open", command=self._import_obj
+            main_toolbar, text="Open", command=self._open_model_file
         ).pack(side=tk.LEFT, padx=(0, 4))
         ttk.Button(
             main_toolbar, text="Save", command=self._export_obj
@@ -2923,24 +2928,189 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             self.viewport.view_top()
 
     # --------------------------------------------------------
-    # OBJ operations
+    # Temporary working projects and resource opening
     # --------------------------------------------------------
 
-    def _import_obj(self):
+    def _project_root(self):
+        """Return the editor TEMP/Projects directory, creating it when needed."""
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        projects_dir = os.path.join(base_dir, "TEMP", "Projects")
+        if not os.path.isdir(projects_dir):
+            os.makedirs(projects_dir)
+        return projects_dir
+
+    def _create_working_project(self, source_path, asset_type):
+        """
+        Create an isolated working copy. BigWorld projects initially preserve
+        the complete source directory tree so unknown dependent resources are
+        not silently omitted. OBJ projects copy the selected OBJ only for now.
+        """
+        source_path = os.path.abspath(source_path)
+        source_dir = os.path.dirname(source_path)
+        source_name = os.path.basename(source_path)
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        project_name = os.path.splitext(source_name)[0]
+        project_name = project_name.replace(" ", "_")
+        root = self._project_root()
+        project_dir = os.path.join(
+            root, "%s_%s" % (project_name, stamp)
+        )
+        suffix = 1
+        while os.path.exists(project_dir):
+            project_dir = os.path.join(
+                root, "%s_%s_%d" % (project_name, stamp, suffix)
+            )
+            suffix += 1
+
+        original_dir = os.path.join(project_dir, "Original")
+        decoded_dir = os.path.join(project_dir, "Decoded")
+        resources_dir = os.path.join(project_dir, "Resources")
+        modified_dir = os.path.join(project_dir, "Modified")
+        cache_dir = os.path.join(project_dir, "Cache")
+
+        os.makedirs(project_dir)
+        for folder in (decoded_dir, resources_dir, modified_dir, cache_dir):
+            os.makedirs(folder)
+
+        if asset_type == "bigworld":
+            # Preserve the entire source directory, including unknown sidecar
+            # files and subdirectories which may be referenced by the model.
+            source_folder_name = os.path.basename(source_dir.rstrip(os.sep))
+            if not source_folder_name:
+                source_folder_name = "Source"
+            staged_folder = os.path.join(original_dir, source_folder_name)
+            shutil.copytree(
+                source_dir,
+                staged_folder,
+                ignore=shutil.ignore_patterns("TEMP", "__pycache__", ".git")
+            )
+            staged_entry = os.path.join(
+                staged_folder, os.path.relpath(source_path, source_dir)
+            )
+        else:
+            os.makedirs(original_dir)
+            staged_entry = os.path.join(original_dir, source_name)
+            shutil.copy2(source_path, staged_entry)
+
+        manifest = {
+            "project_name": project_name,
+            "asset_type": asset_type,
+            "source_file": source_path,
+            "created": stamp,
+            "working_entry": staged_entry,
+            "folders": {
+                "original": original_dir,
+                "decoded": decoded_dir,
+                "resources": resources_dir,
+                "modified": modified_dir,
+                "cache": cache_dir
+            },
+            "decode_status": "pending",
+            "notes": [
+                "Original game files are never edited by the working project.",
+                "Decoded and modified resources are stored separately.",
+                "Resource dependency indexing and decoding are future steps."
+            ]
+        }
+        manifest_path = os.path.join(project_dir, "project_manifest.json")
+        handle = open(manifest_path, "wb")
+        try:
+            handle.write(json.dumps(
+                manifest, indent=4, sort_keys=True
+            ).encode("utf-8"))
+        finally:
+            handle.close()
+
+        LOGGER.info(
+            "Working project created: %s (source: %s)",
+            project_dir, source_path
+        )
+        return project_dir, staged_entry
+
+    def _open_model_file(self):
+        """Open a BigWorld .model asset or import an auxiliary OBJ file."""
         path = filedialog.askopenfilename(
             parent=self,
-            title="Import OBJ",
+            title="Open Model",
             filetypes=[
+                ("Supported model files", "*.model *.obj"),
+                ("BigWorld Model", "*.model"),
                 ("Wavefront OBJ", "*.obj"),
                 ("All files", "*.*")
             ]
         )
+        if not path:
+            return
+
+        extension = os.path.splitext(path)[1].lower()
+        if extension == ".obj":
+            self._import_obj(path)
+            return
+        if extension != ".model":
+            messagebox.showwarning(
+                "Open Model",
+                "Select a .model or .obj file.",
+                parent=self
+            )
+            return
+
+        try:
+            project_dir, staged_entry = self._create_working_project(
+                path, "bigworld"
+            )
+            self.current_project = project_dir
+            self.current_source_file = path
+            self.source_path = staged_entry
+            self.mesh = None
+            self.source_mesh = None
+            if self.viewport is not None:
+                self.viewport.set_mesh(None)
+            self._update_model_info()
+            self.viewport_status.configure(text="BigWorld project staged")
+            messagebox.showinfo(
+                "BigWorld Model",
+                "A temporary working project was created.\n\n"
+                "Source files were copied without modifying the originals.\n"
+                "Project:\n%s\n\n"
+                "The .model dependency parser and full BigWorld geometry "
+                "loader are not implemented yet." % project_dir,
+                parent=self
+            )
+        except Exception as error:
+            LOGGER.exception("Failed to create BigWorld working project")
+            messagebox.showerror(
+                "Open Model Error", str(error), parent=self
+            )
+
+    # --------------------------------------------------------
+    # OBJ operations
+    # --------------------------------------------------------
+
+    def _import_obj(self, selected_path=None):
+        path = selected_path
+        if not path:
+            path = filedialog.askopenfilename(
+                parent=self,
+                title="Import OBJ",
+                filetypes=[
+                    ("Wavefront OBJ", "*.obj"),
+                    ("All files", "*.*")
+                ]
+            )
 
         if not path:
             return
 
         try:
-            self.source_mesh = clone_mesh(import_obj(path))
+            # Parse first; only a valid OBJ becomes the active working project.
+            loaded_mesh = clone_mesh(import_obj(path))
+            project_dir, staged_entry = self._create_working_project(
+                path, "obj"
+            )
+            self.current_project = project_dir
+            self.current_source_file = path
+            self.source_path = staged_entry
+            self.source_mesh = loaded_mesh
             self._rebuild_mesh_from_source()
 
             if self.viewport is not None:
