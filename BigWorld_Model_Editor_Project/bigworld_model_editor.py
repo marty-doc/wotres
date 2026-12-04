@@ -2941,9 +2941,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
     def _create_working_project(self, source_path, asset_type):
         """
-        Create an isolated working copy. BigWorld projects initially preserve
-        the complete source directory tree so unknown dependent resources are
-        not silently omitted. OBJ projects copy the selected OBJ only for now.
+        Create an isolated project and copy only the selected source file.
+        Dependencies are staged later after their references are discovered.
         """
         source_path = os.path.abspath(source_path)
         source_dir = os.path.dirname(source_path)
@@ -3026,6 +3025,44 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         )
         return project_dir, staged_entry
 
+    def _decode_project_entry(self, project_dir, staged_entry):
+        """Decode the selected .model into Decoded without changing Original."""
+        if os.path.splitext(staged_entry)[1].lower() != ".model":
+            return {"status": "unsupported"}
+
+        try:
+            import packed_section_worker
+        except Exception as error:
+            raise RuntimeError("PackedSection worker could not be loaded: %s" % error)
+
+        decoded_path = os.path.join(
+            project_dir, "Decoded",
+            os.path.basename(staged_entry) + ".xml"
+        )
+        result = packed_section_worker.decode_file(staged_entry, decoded_path)
+        manifest_path = os.path.join(project_dir, "project_manifest.json")
+        handle = open(manifest_path, "rb")
+        try:
+            manifest = json.loads(handle.read().decode("utf-8"))
+        finally:
+            handle.close()
+
+        for resource in manifest.get("staged_resources", []):
+            if resource.get("working_copy") == staged_entry:
+                resource["decode_status"] = "success"
+                resource["decoded_file"] = decoded_path
+                resource["decoded_format"] = result.get("format")
+                resource["decoded_size"] = result.get("decoded_size")
+                break
+        manifest["decode_status"] = "success"
+        manifest["dependency_scan_status"] = "not_started"
+        handle = open(manifest_path, "wb")
+        try:
+            handle.write(json.dumps(manifest, indent=4, sort_keys=True).encode("utf-8"))
+        finally:
+            handle.close()
+        return {"status": "success", "path": decoded_path, "details": result}
+
     def _open_model_file(self):
         """Open a BigWorld .model asset or import an auxiliary OBJ file."""
         path = filedialog.askopenfilename(
@@ -3057,6 +3094,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             project_dir, staged_entry = self._create_working_project(
                 path, "bigworld"
             )
+            decode_result = self._decode_project_entry(project_dir, staged_entry)
             self.current_project = project_dir
             self.current_source_file = path
             self.source_path = staged_entry
@@ -3071,8 +3109,11 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 "A temporary working project was created.\n\n"
                 "Source files were copied without modifying the originals.\n"
                 "Project:\n%s\n\n"
-                "The .model dependency parser and full BigWorld geometry "
-                "loader are not implemented yet." % project_dir,
+                "Decoded .model: %s\\n\\n"
+                "Dependency discovery and full BigWorld geometry loading "
+                "are the next implementation steps." % (
+                    decode_result.get("status"), project_dir
+                ),
                 parent=self
             )
         except Exception as error:
