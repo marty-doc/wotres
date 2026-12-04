@@ -1800,29 +1800,38 @@ class DDSFile(object):
 # GUI appearance
 # ============================================================
 
+# Единый именованный шрифт GUI. Все элементы интерфейса должны ссылаться
+# на GUI_FONT, чтобы изменение оформления выполнялось в одном месте.
 GUI_FONT_FAMILY = "Lucida Console"
 GUI_FONT_SIZE = 12
+GUI_FONT = "TkDefaultFont"
 
 
 def configure_gui_fonts(root):
-    # Единый обычный шрифт и чёрный цвет текста для всех стандартных Tk-виджетов.
-    root.option_add(
-        "*Font", "{%s} %d" % (GUI_FONT_FAMILY, GUI_FONT_SIZE)
-    )
+    # Настраиваем системный именованный шрифт Tk вместо создания отдельных
+    # шрифтов для кнопок, подписей, полей и текстовых областей.
+    try:
+        default_font = tkFont.nametofont(GUI_FONT, root=root)
+        default_font.configure(
+            family=GUI_FONT_FAMILY,
+            size=GUI_FONT_SIZE,
+            weight="normal",
+            slant="roman"
+        )
+    except Exception:
+        pass
+
+    # Все обычные Tk-виджеты используют один именованный GUI-шрифт.
+    root.option_add("*Font", GUI_FONT)
     root.option_add("*Foreground", "black")
 
     try:
         style = ttk.Style(root)
-        # Общий стиль ttk не меняет системную тему, фон или оформление элементов.
-        style.configure(
-            ".",
-            font=(GUI_FONT_FAMILY, GUI_FONT_SIZE, "normal"),
-            foreground="black"
-        )
-        # У LabelFrame заголовок в некоторых системных темах по умолчанию жирный.
+        # ttk также ссылается на тот же именованный шрифт, без смены темы и цветов фона.
+        style.configure(".", font=GUI_FONT, foreground="black")
         style.configure(
             "TLabelframe.Label",
-            font=(GUI_FONT_FAMILY, GUI_FONT_SIZE, "normal"),
+            font=GUI_FONT,
             foreground="black"
         )
     except Exception:
@@ -3025,7 +3034,7 @@ class BigWorldTextEditor(tk.Tk):
             self,
             wrap=tk.NONE,
             undo=True,
-            font=("Lucida Console", 12)
+            font=GUI_FONT
         )
 
         y_scroll = ttk.Scrollbar(
