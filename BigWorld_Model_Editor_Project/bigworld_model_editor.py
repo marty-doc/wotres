@@ -1805,11 +1805,25 @@ GUI_FONT_SIZE = 12
 
 
 def configure_gui_fonts(root):
-    # Единый шрифт для обычных Tk-виджетов и ttk без изменения темы и цветов.
-    root.option_add("*Font", "{Lucida Console} 12")
+    # Единый обычный шрифт и чёрный цвет текста для всех стандартных Tk-виджетов.
+    root.option_add(
+        "*Font", "{%s} %d" % (GUI_FONT_FAMILY, GUI_FONT_SIZE)
+    )
+    root.option_add("*Foreground", "black")
+
     try:
-        ttk.Style(root).configure(
-            ".", font=("Lucida Console", 12)
+        style = ttk.Style(root)
+        # Общий стиль ttk не меняет системную тему, фон или оформление элементов.
+        style.configure(
+            ".",
+            font=(GUI_FONT_FAMILY, GUI_FONT_SIZE, "normal"),
+            foreground="black"
+        )
+        # У LabelFrame заголовок в некоторых системных темах по умолчанию жирный.
+        style.configure(
+            "TLabelframe.Label",
+            font=(GUI_FONT_FAMILY, GUI_FONT_SIZE, "normal"),
+            foreground="black"
         )
     except Exception:
         pass
