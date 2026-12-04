@@ -117,7 +117,7 @@ def decode_bytes(data, root_name="root"):
         payload_base = records_end
         for index in range(child_count):
             record_offset = records_start + index * 6
-            child_descriptor, name_index = struct.unpack("<IH", data[record_offset:record_offset + 6])
+            # Запись ребёнка: uint16 name_index, затем uint32 descriptor (формат BigWorld).\n            name_index, child_descriptor = struct.unpack("<HI", data[record_offset:record_offset + 6])
             child_end = child_descriptor & 0x0FFFFFFF
             child_type = (child_descriptor >> 28) & 0xF
             if name_index >= len(strings):
