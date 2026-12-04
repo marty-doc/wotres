@@ -3109,7 +3109,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 "A temporary working project was created.\n\n"
                 "Source files were copied without modifying the originals.\n"
                 "Project:\n%s\n\n"
-                "Decoded .model: %s\\n\\n"
+                "Decoded .model: %s\n\n"
                 "Dependency discovery and full BigWorld geometry loading "
                 "are the next implementation steps." % (
                     decode_result.get("status"), project_dir
