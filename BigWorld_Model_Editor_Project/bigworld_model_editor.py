@@ -1801,12 +1801,14 @@ class DDSFile(object):
 # ============================================================
 
 GUI_FONT_FAMILY = "Lucida Console"
-GUI_FONT_SIZE = 14
-GUI_BUTTON_HEIGHT = 40
+GUI_FONT_SIZE = 12
+GUI_BUTTON_HEIGHT = 32
+GUI_BUTTON_BACKGROUND = "#000000"
 
 
 def configure_gui_fonts(root):
-    root.option_add("*Font", "{Lucida Console} 14")
+    # Единый размер шрифта для стандартных элементов Tkinter и ttk.
+    root.option_add("*Font", "{Lucida Console} 12")
     try:
         style = ttk.Style(root)
         style.configure(".", font=(GUI_FONT_FAMILY, GUI_FONT_SIZE))
@@ -1820,7 +1822,7 @@ def configure_gui_fonts(root):
 
 
 class RoundedButton(tk.Canvas):
-    """Fixed-height canvas button with rounded corners."""
+    """Компактная кнопка без заливки; подсветка появляется при наведении."""
 
     def __init__(self, master, text, command=None):
         self.button_text = text
@@ -1828,11 +1830,11 @@ class RoundedButton(tk.Canvas):
         self.font = tkFont.Font(
             root=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
         )
-        self.button_width = self.font.measure(text) + 30
+        self.button_width = self.font.measure(text) + 24
         tk.Canvas.__init__(
             self, master, width=self.button_width,
             height=GUI_BUTTON_HEIGHT, highlightthickness=0,
-            borderwidth=0, background="#252b33",
+            borderwidth=0, background=GUI_BUTTON_BACKGROUND,
             cursor="hand2", takefocus=1
         )
         self._hover = False
@@ -1846,29 +1848,30 @@ class RoundedButton(tk.Canvas):
         self.bind("<space>", self._on_keyboard_activate)
 
     def _draw_button(self):
+        # В обычном состоянии фон прозрачный (цвет Canvas — чёрный).
+        # При наведении/нажатии рисуется только тонкая рамка с небольшим радиусом.
         self.delete("all")
         width = self.button_width
         height = GUI_BUTTON_HEIGHT
-        radius = 9
-        if self._pressed:
-            fill = "#202832"
-        elif self._hover:
-            fill = "#526477"
-        else:
-            fill = "#3b4857"
-        points = [
-            radius, 1, width - radius, 1,
-            width - 1, radius, width - 1, height - radius,
-            width - radius, height - 1, radius, height - 1,
-            1, height - radius, 1, radius
-        ]
-        self.create_polygon(
-            points, smooth=True, splinesteps=12,
-            fill=fill, outline="#657487", width=1
-        )
+        text_color = "#f1f4f7"
+        if self._hover or self._pressed:
+            radius = 4
+            outline = "#829bb5" if self._pressed else "#657f99"
+            self.create_polygon(
+                [
+                    radius, 1, width - radius, 1,
+                    width - 1, radius, width - 1, height - radius,
+                    width - radius, height - 1, radius, height - 1,
+                    1, height - radius, 1, radius
+                ],
+                smooth=True, splinesteps=4,
+                fill="", outline=outline, width=1
+            )
+            if self._pressed:
+                text_color = "#ffffff"
         self.create_text(
             width / 2.0, height / 2.0,
-            text=self.button_text, fill="#f1f4f7", font=self.font
+            text=self.button_text, fill=text_color, font=self.font
         )
 
     def _on_enter(self, event=None):
