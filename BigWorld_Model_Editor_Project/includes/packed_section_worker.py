@@ -289,60 +289,58 @@ def encode_file(source_path, destination_path):
             tuple(normalized(child) for child in list(element))
         )
 
-    if normalized(original_root) != normalized(decoded_root):
-        def same_xml_text(source_text, result_text):
-            if source_text == result_text:
-                return True
-            source_parts = source_text.split()
-            result_parts = result_text.split()
-            if len(source_parts) != len(result_parts) or not source_parts:
-                return False
-            # PackedSection FLOAT values are stored as IEEE-754 float32.
-            # Their decoded decimal representation may differ from the XML
-            # input while representing exactly the same float32 values.
-            has_float_notation = any(
-                "." in part or "e" in part.lower()
-                for part in source_parts + result_parts)
-            if not has_float_notation:
-                return False
-            try:
-                return all(
-                    struct.pack("<f", float(left)) ==
-                    struct.pack("<f", float(right))
-                    for left, right in zip(source_parts, result_parts))
-            except (ValueError, OverflowError, struct.error):
-                return False
+    def same_xml_text(source_text, result_text):
+        if source_text == result_text:
+            return True
+        source_parts = source_text.split()
+        result_parts = result_text.split()
+        if len(source_parts) != len(result_parts) or not source_parts:
+            return False
+        # PackedSection FLOAT values are stored as IEEE-754 float32.
+        # Their decoded decimal representation may differ from the XML
+        # input while representing exactly the same float32 values.
+        has_float_notation = any(
+            "." in part or "e" in part.lower()
+            for part in source_parts + result_parts)
+        if not has_float_notation:
+            return False
+        try:
+            return all(
+                struct.pack("<f", float(left)) ==
+                struct.pack("<f", float(right))
+                for left, right in zip(source_parts, result_parts))
+        except (ValueError, OverflowError, struct.error):
+            return False
 
-        def find_difference(source, result, node_path):
-            if source.tag != result.tag:
-                return (node_path, "tag", source.tag, result.tag)
-            source_text = (source.text or "").strip()
-            result_text = (result.text or "").strip()
-            if not same_xml_text(source_text, result_text):
-                return (node_path, "text", source_text, result_text)
-            source_children = list(source)
-            result_children = list(result)
-            if len(source_children) != len(result_children):
-                return (node_path, "child_count",
-                        str(len(source_children)), str(len(result_children)))
-            tag_counts = {}
-            for index, source_child in enumerate(source_children):
-                tag_counts[source_child.tag] = tag_counts.get(source_child.tag, 0) + 1
-                child_path = "%s/%s[%d]" % (
-                    node_path, source_child.tag, tag_counts[source_child.tag])
-                difference = find_difference(
-                    source_child, result_children[index], child_path)
-                if difference:
-                    return difference
-            return None
+    def find_difference(source, result, node_path):
+        if source.tag != result.tag:
+            return (node_path, "tag", source.tag, result.tag)
+        source_text = (source.text or "").strip()
+        result_text = (result.text or "").strip()
+        if not same_xml_text(source_text, result_text):
+            return (node_path, "text", source_text, result_text)
+        source_children = list(source)
+        result_children = list(result)
+        if len(source_children) != len(result_children):
+            return (node_path, "child_count",
+                    str(len(source_children)), str(len(result_children)))
+        tag_counts = {}
+        for index, source_child in enumerate(source_children):
+            tag_counts[source_child.tag] = tag_counts.get(source_child.tag, 0) + 1
+            child_path = "%s/%s[%d]" % (
+                node_path, source_child.tag, tag_counts[source_child.tag])
+            difference = find_difference(
+                source_child, result_children[index], child_path)
+            if difference:
+                return difference
+        return None
 
-        difference = find_difference(original_root, decoded_root, "/" + original_root.tag)
-        if difference:
-            node_path, field_name, source_value, result_value = difference
-            raise ResourceDecodeError(
-                "Encode self-check failed at %s (%s): source=%r, decoded=%r" %
-                (node_path, field_name, source_value, result_value))
-        raise ResourceDecodeError("Encode self-check failed: decoded XML differs from source")
+    difference = find_difference(original_root, decoded_root, "/" + original_root.tag)
+    if difference:
+        node_path, field_name, source_value, result_value = difference
+        raise ResourceDecodeError(
+            "Encode self-check failed at %s (%s): source=%r, decoded=%r" %
+            (node_path, field_name, source_value, result_value))
     _atomic_write(destination_path, packed)
     return {
         "format": "packed_section",
