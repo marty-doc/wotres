@@ -1805,20 +1805,8 @@ GUI_FONT_SIZE = 12
 
 
 def configure_gui_fonts(root):
-    # Задаём только общий размер шрифта, не меняя стандартную тему Tk/ttk.
+    # Задаём общий размер шрифта, сохраняя стандартную тему Tk/ttk.
     root.option_add("*Font", "{Lucida Console} 12")
-    try:
-        style = ttk.Style(root)
-        for style_name in (
-            ".", "TLabel", "TEntry", "TCombobox", "TCheckbutton",
-            "TRadiobutton", "TSpinbox", "Treeview", "TNotebook.Tab"
-        ):
-            style.configure(
-                style_name, font=(GUI_FONT_FAMILY, GUI_FONT_SIZE)
-            )
-    except Exception:
-        pass
-
 
 class BigWorldModelEditorWindow(tk.Toplevel):
 
@@ -1883,13 +1871,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         ttk.Button(
             main_toolbar, text="Open", command=self._import_obj
         ).pack(side=tk.LEFT, padx=(0, 4))
-        RoundedButton(
+        ttk.Button(
             main_toolbar, text="Save", command=self._export_obj
         ).pack(side=tk.LEFT, padx=4)
-        RoundedButton(
+        ttk.Button(
             main_toolbar, text="Convert", command=self._export_bw_pack
         ).pack(side=tk.LEFT, padx=4)
-        RoundedButton(
+        ttk.Button(
             main_toolbar, text="DDS", command=self._load_dds
         ).pack(side=tk.LEFT, padx=4)
 
@@ -2101,13 +2089,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._field(frame, "Rings", "rings", 16)
         self._field(frame, "Polygon sides", "sides", 6)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Update Geometry",
             command=self._update_geometry
         ).pack(fill=tk.X, pady=5)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Calculate Dimensions",
             command=self._update_dimension_labels
@@ -2153,7 +2141,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         )
         self.origin_combo.pack(fill=tk.X, pady=3)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Apply Origin",
             command=self._apply_origin
@@ -2172,13 +2160,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._field(frame, "Position Y", "pos_y", 0.0)
         self._field(frame, "Position Z", "pos_z", 0.0)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Apply Position",
             command=self._apply_position
         ).pack(fill=tk.X, pady=4)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Center Model",
             command=self._center_model
@@ -2192,7 +2180,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         for label, axis, degrees in (
             ("X -", "x", -90), ("X +", "x", 90)
         ):
-            RoundedButton(
+            ttk.Button(
                 rotation_row, text=label,
                 command=lambda a=axis, d=degrees: self._rotate_model(a, d)
             ).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
@@ -2239,13 +2227,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             command=self._toggle_axes
         ).pack(anchor=tk.W)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Validate Geometry",
             command=self._validate_geometry
         ).pack(fill=tk.X, pady=3)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Choose Object Colour",
             command=self._choose_colour
@@ -2276,37 +2264,37 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         self._field(frame, "Alpha (0-1)", "alpha", 1.0)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Apply Alpha",
             command=self._apply_alpha
         ).pack(fill=tk.X)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Reset Camera",
             command=self._reset_camera
         ).pack(fill=tk.X, pady=3)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Fit Model",
             command=self._fit_model
         ).pack(fill=tk.X)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Front View",
             command=self._view_front
         ).pack(fill=tk.X, pady=2)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Side View",
             command=self._view_side
         ).pack(fill=tk.X)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Top View",
             command=self._view_top
@@ -2315,19 +2303,19 @@ class BigWorldModelEditorWindow(tk.Toplevel):
     def _build_export_controls(self, parent):
         frame = self._section(parent, "Import / Export")
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Import OBJ",
             command=self._import_obj
         ).pack(fill=tk.X, pady=2)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Export OBJ",
             command=self._export_obj
         ).pack(fill=tk.X, pady=2)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Import primitives_processed",
             command=self._import_primitives
@@ -2335,13 +2323,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         ttk.Separator(frame).pack(fill=tk.X, pady=5)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Export BW Pack",
             command=self._export_bw_pack
         ).pack(fill=tk.X, pady=2)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Export BW/Core Pack",
             command=self._export_bw_core_pack
@@ -2350,13 +2338,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
     def _build_dds_controls(self, parent):
         frame = self._section(parent, "Texture DDS")
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Load DDS",
             command=self._load_dds
         ).pack(fill=tk.X, pady=2)
 
-        RoundedButton(
+        ttk.Button(
             frame,
             text="Export DDS",
             command=self._export_dds
@@ -2992,7 +2980,7 @@ class BigWorldTextEditor(tk.Tk):
         ]
 
         for label, callback in buttons:
-            RoundedButton(
+            ttk.Button(
                 toolbar,
                 text=label,
                 command=callback
