@@ -2972,25 +2972,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         for folder in (decoded_dir, resources_dir, modified_dir, cache_dir):
             os.makedirs(folder)
 
-        if asset_type == "bigworld":
-            # Preserve the entire source directory, including unknown sidecar
-            # files and subdirectories which may be referenced by the model.
-            source_folder_name = os.path.basename(source_dir.rstrip(os.sep))
-            if not source_folder_name:
-                source_folder_name = "Source"
-            staged_folder = os.path.join(original_dir, source_folder_name)
-            shutil.copytree(
-                source_dir,
-                staged_folder,
-                ignore=shutil.ignore_patterns("TEMP", "__pycache__", ".git")
-            )
-            staged_entry = os.path.join(
-                staged_folder, os.path.relpath(source_path, source_dir)
-            )
-        else:
-            os.makedirs(original_dir)
-            staged_entry = os.path.join(original_dir, source_name)
-            shutil.copy2(source_path, staged_entry)
+        # Copy only the file explicitly selected by the user. Other resources
+        # are staged later, one at a time, when dependency analysis discovers
+        # an actual reference to them. Never mirror the whole source directory.
+        os.makedirs(original_dir)
+        staged_entry = os.path.join(original_dir, source_name)
+        shutil.copy2(source_path, staged_entry)
 
         manifest = {
             "project_name": project_name,
@@ -2998,6 +2985,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             "source_file": source_path,
             "created": stamp,
             "working_entry": staged_entry,
+            "staged_resources": [
+                {
+                    "source": source_path,
+                    "working_copy": staged_entry,
+                    "resource_type": os.path.splitext(source_name)[1].lower(),
+                    "status": "copied",
+                    "decode_status": "not_started",
+                    "discovery": "user_selected"
+                }
+            ],
+            "dependency_scan_status": "pending",
             "folders": {
                 "original": original_dir,
                 "decoded": decoded_dir,
@@ -3008,8 +3006,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             "decode_status": "pending",
             "notes": [
                 "Original game files are never edited by the working project.",
+                "Only the selected file is copied initially; dependencies are staged on demand.",
                 "Decoded and modified resources are stored separately.",
-                "Resource dependency indexing and decoding are future steps."
+                "Dependency discovery and decoding are performed incrementally."
             ]
         }
         manifest_path = os.path.join(project_dir, "project_manifest.json")
