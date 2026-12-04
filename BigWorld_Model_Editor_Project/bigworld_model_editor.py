@@ -63,6 +63,27 @@ APP_TITLE = "BigWorld Model Editor"
 LOGGER = logging.getLogger("BigWorldModelEditor")
 
 
+class UTF8FileHandler(logging.FileHandler):
+    # В Python 2 стандартный FileHandler может пытаться записывать UTF-8
+    # как ASCII. Открываем файл в бинарном режиме и кодируем строку сами.
+    def __init__(self, filename):
+        logging.FileHandler.__init__(self, filename, mode="ab")
+
+    def emit(self, record):
+        try:
+            message = self.format(record)
+            if not isinstance(message, text_type):
+                try:
+                    message = message.decode("utf-8")
+                except Exception:
+                    message = message.decode("cp1251", "replace")
+            data = message.encode("utf-8") + b"\\n"
+            self.stream.write(data)
+            self.flush()
+        except Exception:
+            self.handleError(record)
+
+
 def setup_logging(temp_dir):
     # Журнал дополняется при каждом запуске; существующая папка TEMP не очищается.
     log_path = os.path.join(temp_dir, "editor.log")
@@ -74,7 +95,7 @@ def setup_logging(temp_dir):
         if getattr(handler, "baseFilename", None) == os.path.abspath(log_path):
             break
     else:
-        handler = logging.FileHandler(log_path, mode="a", encoding="utf-8")
+        handler = UTF8FileHandler(log_path)
         handler.setLevel(logging.DEBUG)
         formatter = logging.Formatter(
             "%(asctime)s [%(levelname)s] %(message)s",
