@@ -2021,6 +2021,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.orchestrator = None
         self._pending_model_open = None
         self._orchestrator_poll_id = None
+        self._orchestrator_dead_reported = False
 
         self._build_ui()
         self.protocol("WM_DELETE_WINDOW", self._on_editor_close)
@@ -3210,12 +3211,16 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                         parent=self
                     )
             if not self.orchestrator.is_alive():
-                LOGGER.critical(
-                    "Task orchestrator thread stopped unexpectedly"
-                )
-                self.viewport_status.configure(text="Background manager stopped")
-                self.orchestrator = None
-                return
+                if not self._orchestrator_dead_reported:
+                    LOGGER.critical(
+                        "Task orchestrator thread stopped unexpectedly"
+                    )
+                    self._orchestrator_dead_reported = True
+                    self.viewport_status.configure(text="Background manager stopped")
+                # Keep draining worker results even if the manager thread died.
+                if self.orchestrator.is_idle():
+                    self.orchestrator = None
+                    return
         except Exception:
             LOGGER.exception("Error while receiving orchestrator events")
         try:
