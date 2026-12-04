@@ -1,0 +1,3270 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+
+import os
+import io
+import sys
+import math
+import struct
+import shutil
+import traceback
+import xml.dom.minidom
+
+try:
+    import Tkinter as tk
+    import tkFileDialog as filedialog
+    import tkMessageBox as messagebox
+    import tkColorChooser as colorchooser
+    import ttk
+except ImportError:
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, colorchooser, ttk
+
+try:
+    from OpenGL.GL import *
+    from OpenGL.GLU import *
+    from pyopengltk import OpenGLFrame
+    OPENGL_AVAILABLE = True
+except Exception:
+    OPENGL_AVAILABLE = False
+    OpenGLFrame = object
+
+
+try:
+    text_type = unicode
+except NameError:
+    text_type = str
+
+
+def obj_unicode(value):
+    if isinstance(value, text_type):
+        return value
+    if sys.version_info[0] < 3 and isinstance(value, str):
+        try:
+            return value.decode("utf-8")
+        except Exception:
+            try:
+                return value.decode("cp1251")
+            except Exception:
+                return value.decode("latin-1")
+    return text_type(value)
+
+
+APP_TITLE = "BigWorld Model Editor"
+
+BW_MAGIC = 0x62A14E45
+PRIMITIVES_MAGIC = 0x42A14E65
+
+DEFAULT_BG = "#20242a"
+
+
+# ============================================================
+# Compatibility helpers
+# ============================================================
+
+def to_bytes(value):
+    if value is None:
+        return b""
+
+    if isinstance(value, bytes):
+        return value
+
+    if isinstance(value, bytearray):
+        return bytes(value)
+
+    if isinstance(value, str):
+        try:
+            return value.encode("latin-1")
+        except Exception:
+            return value.encode("utf-8")
+
+    return bytes(value)
+
+
+def to_text(value):
+    if value is None:
+        return ""
+
+    if isinstance(value, str):
+        return value
+
+    try:
+        return value.decode("utf-8")
+    except Exception:
+        try:
+            return value.decode("latin-1")
+        except Exception:
+            return str(value)
+
+
+def read_u32(data, offset):
+    if offset + 4 > len(data):
+        raise ValueError("Unexpected end of file at offset %d" % offset)
+
+    return struct.unpack_from("<I", data, offset)[0]
+
+
+def read_i32(data, offset):
+    if offset + 4 > len(data):
+        raise ValueError("Unexpected end of file at offset %d" % offset)
+
+    return struct.unpack_from("<i", data, offset)[0]
+
+
+def read_f32(data, offset):
+    if offset + 4 > len(data):
+        raise ValueError("Unexpected end of file at offset %d" % offset)
+
+    return struct.unpack_from("<f", data, offset)[0]
+
+
+def safe_float(value, default=0.0):
+    try:
+        return float(value)
+    except Exception:
+        return default
+
+
+def clamp(value, minimum, maximum):
+    return max(minimum, min(maximum, value))
+
+
+# ============================================================
+# BigWorld PackedSection decoder
+# ============================================================
+
+class PackedSectionDecoder(object):
+
+    def __init__(self, data):
+        self.data = to_bytes(data)
+        self.offset = 0
+
+    def require(self, size):
+        if self.offset + size > len(self.data):
+            raise ValueError(
+                "PackedSection: unexpected end of data at %d" %
+                self.offset
+            )
+
+    def read(self, size):
+        self.require(size)
+        result = self.data[self.offset:self.offset + size]
+        self.offset += size
+        return result
+
+    def read_byte(self):
+        return struct.unpack("<B", self.read(1))[0]
+
+    def read_uint16(self):
+        return struct.unpack("<H", self.read(2))[0]
+
+    def read_uint32(self):
+        return struct.unpack("<I", self.read(4))[0]
+
+    def read_int32(self):
+        return struct.unpack("<i", self.read(4))[0]
+
+    def read_string(self):
+        length = self.read_uint32()
+
+        if length > 1024 * 1024 * 32:
+            raise ValueError("PackedSection string is too large")
+
+        return to_text(self.read(length))
+
+    def decode(self):
+        if len(self.data) < 8:
+            raise ValueError("File is too small for PackedSection")
+
+        magic = self.read_uint32()
+
+        if magic != BW_MAGIC:
+            raise ValueError(
+                "Invalid PackedSection magic: 0x%08X" % magic
+            )
+
+        version = self.read_uint32()
+
+        result = {
+            "magic": magic,
+            "version": version,
+            "size": len(self.data),
+            "hex": self.data[:32].encode("hex")
+            if sys.version_info[0] == 2
+            else self.data[:32].hex()
+        }
+
+        result["payload"] = self.data[self.offset:]
+        return result
+
+
+def decode_packed_section(path):
+    handle = open(path, "rb")
+
+    try:
+        data = handle.read()
+    finally:
+        handle.close()
+
+    decoder = PackedSectionDecoder(data)
+    return decoder.decode()
+
+
+def packed_section_to_xml(info):
+    root = xml.dom.minidom.Document()
+
+    section = root.createElement("PackedSection")
+    section.setAttribute("magic", "0x%08X" % info["magic"])
+    section.setAttribute("version", str(info["version"]))
+    section.setAttribute("size", str(info["size"]))
+    root.appendChild(section)
+
+    payload = root.createElement("Payload")
+    payload.setAttribute("encoding", "hex")
+
+    raw = info.get("payload", b"")
+
+    if sys.version_info[0] == 2:
+        hex_data = raw.encode("hex")
+    else:
+        hex_data = raw.hex()
+
+    payload.appendChild(root.createTextNode(hex_data))
+    section.appendChild(payload)
+
+    return root.toprettyxml(indent="    ")
+
+
+# ============================================================
+# BigWorld primitives_processed decoder
+# ============================================================
+
+class PrimitiveSectionDecoder(object):
+
+    """
+    Базовый безопасный разбор заголовка .primitives_processed.
+
+    Формат BigWorld содержит дополнительные таблицы и структуры.
+    Поэтому этот класс не пытается угадать неизвестные поля.
+    Он проверяет заголовок и сохраняет исходные данные.
+    """
+
+    def __init__(self, data):
+        self.data = to_bytes(data)
+
+    def decode_header(self):
+        if len(self.data) < 8:
+            raise ValueError("Primitive file is too small")
+
+        magic = read_u32(self.data, 0)
+
+        if magic != PRIMITIVES_MAGIC:
+            raise ValueError(
+                "Invalid primitives magic: 0x%08X" % magic
+            )
+
+        version = read_u32(self.data, 4)
+
+        return {
+            "magic": magic,
+            "version": version,
+            "size": len(self.data),
+            "data": self.data
+        }
+
+
+def load_primitive_file(path):
+    handle = open(path, "rb")
+
+    try:
+        data = handle.read()
+    finally:
+        handle.close()
+
+    decoder = PrimitiveSectionDecoder(data)
+    return decoder.decode_header()
+
+
+# ============================================================
+# OBJ geometry data
+# ============================================================
+
+class Mesh(object):
+
+    def __init__(self, name="Mesh"):
+        self.name = name
+        self.vertices = []
+        self.faces = []
+        self.normals = []
+        self.uvs = []
+        self.face_uvs = []
+        self.face_normal_indices = []
+        self.obj_normals = []
+        self.materials = {}
+        self.face_materials = []
+        self.face_groups = []
+        self.face_smoothing = []
+        self._bounds_cache = None
+
+    def add_vertex(self, x, y, z):
+        values = (float(x), float(y), float(z))
+        if any(math.isnan(v) or math.isinf(v) for v in values):
+            raise ValueError("Geometry contains NaN or Infinity")
+        if any(abs(v) > 1000000.0 for v in values):
+            raise ValueError("Geometry coordinate exceeds the 1,000,000 metre safety limit")
+        if len(self.vertices) >= 250000:
+            raise ValueError("Geometry exceeds the 250,000 vertex safety limit")
+        self.vertices.append(values)
+        self._bounds_cache = None
+
+    def add_face(self, a, b, c):
+        face = (int(a), int(b), int(c))
+        if any(index < 0 or index >= len(self.vertices) for index in face):
+            raise ValueError("Face index is outside the vertex array")
+        if len(self.faces) >= 500000:
+            raise ValueError("Geometry exceeds the 500,000 triangle safety limit")
+        self.faces.append(face)
+        self.normals = []
+
+    def calculate_normals(self):
+        self.normals = []
+
+        for face in self.faces:
+            a = self.vertices[face[0]]
+            b = self.vertices[face[1]]
+            c = self.vertices[face[2]]
+
+            ab = (
+                b[0] - a[0],
+                b[1] - a[1],
+                b[2] - a[2]
+            )
+
+            ac = (
+                c[0] - a[0],
+                c[1] - a[1],
+                c[2] - a[2]
+            )
+
+            normal = (
+                ab[1] * ac[2] - ab[2] * ac[1],
+                ab[2] * ac[0] - ab[0] * ac[2],
+                ab[0] * ac[1] - ab[1] * ac[0]
+            )
+
+            length = math.sqrt(
+                normal[0] * normal[0] +
+                normal[1] * normal[1] +
+                normal[2] * normal[2]
+            )
+
+            if length > 0.000001:
+                normal = (
+                    normal[0] / length,
+                    normal[1] / length,
+                    normal[2] / length
+                )
+            else:
+                normal = (0.0, 1.0, 0.0)
+
+            self.normals.append(normal)
+
+    def bounds(self):
+        if not self.vertices:
+            return (
+                (0.0, 0.0, 0.0),
+                (0.0, 0.0, 0.0)
+            )
+
+        if self._bounds_cache is None:
+            min_x = min_y = min_z = float("inf")
+            max_x = max_y = max_z = float("-inf")
+            for x, y, z in self.vertices:
+                if x < min_x: min_x = x
+                if y < min_y: min_y = y
+                if z < min_z: min_z = z
+                if x > max_x: max_x = x
+                if y > max_y: max_y = y
+                if z > max_z: max_z = z
+            self._bounds_cache = (
+                (min_x, min_y, min_z),
+                (max_x, max_y, max_z)
+            )
+        return self._bounds_cache
+
+    def dimensions(self):
+        minimum, maximum = self.bounds()
+
+        return (
+            maximum[0] - minimum[0],
+            maximum[1] - minimum[1],
+            maximum[2] - minimum[2]
+        )
+
+    def center(self):
+        minimum, maximum = self.bounds()
+
+        return (
+            (minimum[0] + maximum[0]) / 2.0,
+            (minimum[1] + maximum[1]) / 2.0,
+            (minimum[2] + maximum[2]) / 2.0
+        )
+
+    def vertex_count(self):
+        return len(self.vertices)
+
+    def triangle_count(self):
+        return len(self.faces)
+        
+# ============================================================
+# Geometry generators
+# ============================================================
+
+def orient_mesh_outward(mesh, torus_major_radius=None):
+    """Orient triangles toward the outside of a closed generated primitive."""
+    if mesh is None or not mesh.vertices:
+        return mesh
+    center = mesh.center()
+    fixed = []
+    for face in mesh.faces:
+        if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+            continue
+        a, b, c = [mesh.vertices[i] for i in face]
+        ab = (b[0]-a[0], b[1]-a[1], b[2]-a[2])
+        ac = (c[0]-a[0], c[1]-a[1], c[2]-a[2])
+        n = (ab[1]*ac[2]-ab[2]*ac[1], ab[2]*ac[0]-ab[0]*ac[2], ab[0]*ac[1]-ab[1]*ac[0])
+        p = ((a[0]+b[0]+c[0])/3.0, (a[1]+b[1]+c[1])/3.0, (a[2]+b[2]+c[2])/3.0)
+        if torus_major_radius is None:
+            out = (p[0]-center[0], p[1]-center[1], p[2]-center[2])
+        else:
+            radial = math.sqrt(p[0]*p[0] + p[2]*p[2])
+            out = (p[0]-torus_major_radius*p[0]/radial, p[1], p[2]-torus_major_radius*p[2]/radial) if radial > 1e-9 else (0.0, p[1], 0.0)
+        if n[0]*out[0] + n[1]*out[1] + n[2]*out[2] < 0.0:
+            face = (face[0], face[2], face[1])
+        fixed.append(face)
+    mesh.faces = fixed
+    mesh.calculate_normals()
+    return mesh
+
+
+def validate_mesh_geometry(mesh, repair_winding=False):
+    report = {"vertices": len(mesh.vertices), "triangles": len(mesh.faces),
+              "invalid_indices": 0, "degenerate_faces": 0, "non_finite_vertices": 0}
+    for vertex in mesh.vertices:
+        if any(math.isnan(v) or math.isinf(v) for v in vertex):
+            report["non_finite_vertices"] += 1
+    for face in mesh.faces:
+        if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+            report["invalid_indices"] += 1
+            continue
+        if len(set(face)) != 3:
+            report["degenerate_faces"] += 1
+            continue
+        a, b, c = [mesh.vertices[i] for i in face]
+        ab = (b[0]-a[0], b[1]-a[1], b[2]-a[2])
+        ac = (c[0]-a[0], c[1]-a[1], c[2]-a[2])
+        n = (ab[1]*ac[2]-ab[2]*ac[1], ab[2]*ac[0]-ab[0]*ac[2], ab[0]*ac[1]-ab[1]*ac[0])
+        if sum(v*v for v in n) <= 1e-20:
+            report["degenerate_faces"] += 1
+    if repair_winding and not report["invalid_indices"] and not report["degenerate_faces"]:
+        orient_mesh_outward(mesh)
+    report["valid"] = not (report["invalid_indices"] or report["degenerate_faces"] or report["non_finite_vertices"])
+    return report
+
+
+def make_cube(width=1.0, height=1.0, depth=1.0):
+    mesh = Mesh("Cube")
+
+    x = width / 2.0
+    y = height / 2.0
+    z = depth / 2.0
+
+    vertices = [
+        (-x, -y, -z),
+        ( x, -y, -z),
+        ( x,  y, -z),
+        (-x,  y, -z),
+        (-x, -y,  z),
+        ( x, -y,  z),
+        ( x,  y,  z),
+        (-x,  y,  z)
+    ]
+
+    for vertex in vertices:
+        mesh.add_vertex(*vertex)
+
+    faces = [
+        (0, 2, 1), (0, 3, 2),
+        (4, 5, 6), (4, 6, 7),
+        (0, 1, 5), (0, 5, 4),
+        (3, 7, 6), (3, 6, 2),
+        (0, 4, 7), (0, 7, 3),
+        (1, 2, 6), (1, 6, 5)
+    ]
+
+    for face in faces:
+        mesh.add_face(*face)
+
+    return orient_mesh_outward(mesh)
+
+
+def make_box(width=1.0, height=1.0, depth=1.0):
+    mesh = make_cube(width, height, depth)
+    mesh.name = "Box"
+    return mesh
+
+
+def make_sphere(radius=0.5, segments=24, rings=16):
+    mesh = Mesh("Sphere")
+    radius = abs(safe_float(radius, 0.5))
+    segments = int(clamp(int(segments), 3, 512))
+    rings = int(clamp(int(rings), 2, 512))
+    top = len(mesh.vertices)
+    mesh.add_vertex(0.0, radius, 0.0)
+    rows = []
+    for ring in range(1, rings):
+        phi = math.pi * float(ring) / float(rings)
+        row = []
+        for segment in range(segments):
+            theta = 2.0 * math.pi * float(segment) / float(segments)
+            row.append(len(mesh.vertices))
+            mesh.add_vertex(radius*math.sin(phi)*math.cos(theta), radius*math.cos(phi), radius*math.sin(phi)*math.sin(theta))
+        rows.append(row)
+    bottom = len(mesh.vertices)
+    mesh.add_vertex(0.0, -radius, 0.0)
+    for segment in range(segments):
+        nxt = (segment + 1) % segments
+        mesh.add_face(top, rows[0][segment], rows[0][nxt])
+    for ring in range(len(rows)-1):
+        upper, lower = rows[ring], rows[ring+1]
+        for segment in range(segments):
+            nxt = (segment + 1) % segments
+            mesh.add_face(upper[segment], lower[segment], upper[nxt])
+            mesh.add_face(upper[nxt], lower[segment], lower[nxt])
+    for segment in range(segments):
+        nxt = (segment + 1) % segments
+        mesh.add_face(rows[-1][segment], bottom, rows[-1][nxt])
+    return orient_mesh_outward(mesh)
+
+
+
+def make_cylinder(radius=0.5, height=1.0, segments=32):
+    mesh = Mesh("Cylinder")
+
+    segments = int(clamp(int(segments), 3, 512))
+    half = height / 2.0
+
+    for y in (-half, half):
+        for i in range(segments):
+            angle = 2.0 * math.pi * float(i) / float(segments)
+
+            x = radius * math.cos(angle)
+            z = radius * math.sin(angle)
+
+            mesh.add_vertex(x, y, z)
+
+    bottom_center = len(mesh.vertices)
+    mesh.add_vertex(0.0, -half, 0.0)
+
+    top_center = len(mesh.vertices)
+    mesh.add_vertex(0.0, half, 0.0)
+
+    for i in range(segments):
+        nxt = (i + 1) % segments
+
+        # Side
+        mesh.add_face(i, nxt, segments + nxt)
+        mesh.add_face(i, segments + nxt, segments + i)
+
+        # Bottom
+        mesh.add_face(bottom_center, nxt, i)
+
+        # Top
+        mesh.add_face(top_center, segments + i, segments + nxt)
+
+    return orient_mesh_outward(mesh)
+
+
+def make_cone(radius=0.5, height=1.0, segments=32):
+    mesh = Mesh("Cone")
+
+    segments = int(clamp(int(segments), 3, 512))
+    half = height / 2.0
+
+    for i in range(segments):
+        angle = 2.0 * math.pi * float(i) / float(segments)
+
+        x = radius * math.cos(angle)
+        z = radius * math.sin(angle)
+
+        mesh.add_vertex(x, -half, z)
+
+    tip = len(mesh.vertices)
+    mesh.add_vertex(0.0, half, 0.0)
+
+    center = len(mesh.vertices)
+    mesh.add_vertex(0.0, -half, 0.0)
+
+    for i in range(segments):
+        nxt = (i + 1) % segments
+
+        mesh.add_face(i, nxt, tip)
+        mesh.add_face(center, nxt, i)
+
+    return orient_mesh_outward(mesh)
+
+
+def make_frustum(bottom_radius=0.5, top_radius=0.25,
+                 height=1.0, segments=32):
+    mesh = Mesh("Frustum")
+
+    segments = int(clamp(int(segments), 3, 512))
+    half = height / 2.0
+
+    for radius, y in (
+        (bottom_radius, -half),
+        (top_radius, half)
+    ):
+        for i in range(segments):
+            angle = 2.0 * math.pi * float(i) / float(segments)
+
+            mesh.add_vertex(
+                radius * math.cos(angle),
+                y,
+                radius * math.sin(angle)
+            )
+
+    bottom_center = len(mesh.vertices)
+    mesh.add_vertex(0.0, -half, 0.0)
+
+    top_center = len(mesh.vertices)
+    mesh.add_vertex(0.0, half, 0.0)
+
+    for i in range(segments):
+        nxt = (i + 1) % segments
+
+        mesh.add_face(i, nxt, segments + nxt)
+        mesh.add_face(i, segments + nxt, segments + i)
+
+        mesh.add_face(bottom_center, nxt, i)
+        mesh.add_face(top_center, segments + i, segments + nxt)
+
+    return orient_mesh_outward(mesh)
+
+
+def make_prism(radius=0.5, height=1.0, sides=6):
+    mesh = make_cylinder(radius, height, sides)
+    mesh.name = "Prism"
+    return mesh
+
+
+def make_pyramid(radius=0.5, height=1.0, sides=4):
+    mesh = Mesh("Pyramid")
+
+    sides = int(clamp(int(sides), 3, 512))
+    half = height / 2.0
+
+    for i in range(sides):
+        angle = 2.0 * math.pi * float(i) / float(sides)
+
+        mesh.add_vertex(
+            radius * math.cos(angle),
+            -half,
+            radius * math.sin(angle)
+        )
+
+    tip = len(mesh.vertices)
+    mesh.add_vertex(0.0, half, 0.0)
+
+    center = len(mesh.vertices)
+    mesh.add_vertex(0.0, -half, 0.0)
+
+    for i in range(sides):
+        nxt = (i + 1) % sides
+
+        mesh.add_face(i, nxt, tip)
+        mesh.add_face(center, nxt, i)
+
+    return orient_mesh_outward(mesh)
+
+
+def make_torus(major_radius=0.5, minor_radius=0.15,
+               segments=32, sides=12):
+    mesh = Mesh("Torus")
+
+    segments = int(clamp(int(segments), 3, 512))
+    sides = int(clamp(int(sides), 3, 512))
+
+    for i in range(segments):
+        u = 2.0 * math.pi * float(i) / float(segments)
+
+        for j in range(sides):
+            v = 2.0 * math.pi * float(j) / float(sides)
+
+            ring = major_radius + minor_radius * math.cos(v)
+
+            x = ring * math.cos(u)
+            y = minor_radius * math.sin(v)
+            z = ring * math.sin(u)
+
+            mesh.add_vertex(x, y, z)
+
+    for i in range(segments):
+        for j in range(sides):
+            a = i * sides + j
+            b = i * sides + (j + 1) % sides
+            c = ((i + 1) % segments) * sides + j
+            d = ((i + 1) % segments) * sides + (j + 1) % sides
+
+            mesh.add_face(a, c, b)
+            mesh.add_face(b, c, d)
+
+    return orient_mesh_outward(mesh, major_radius)
+
+
+# ============================================================
+# Mesh transformations
+# ============================================================
+
+def clone_mesh(mesh):
+    result = Mesh(mesh.name)
+    for vertex in mesh.vertices:
+        result.add_vertex(*vertex)
+    for face in mesh.faces:
+        result.add_face(*face)
+    result.uvs = list(getattr(mesh, "uvs", []))
+    result.face_uvs = list(getattr(mesh, "face_uvs", []))
+    result.face_normal_indices = list(getattr(mesh, "face_normal_indices", []))
+    result.obj_normals = list(getattr(mesh, "obj_normals", []))
+    result.materials = dict(getattr(mesh, "materials", {}))
+    result.face_materials = list(getattr(mesh, "face_materials", []))
+    result.face_groups = list(getattr(mesh, "face_groups", []))
+    result.face_smoothing = list(getattr(mesh, "face_smoothing", []))
+    result.calculate_normals()
+    return result
+
+
+def transform_mesh(mesh, scale_x=1.0, scale_y=1.0,
+                   scale_z=1.0, offset_x=0.0,
+                   offset_y=0.0, offset_z=0.0):
+    result = Mesh(mesh.name)
+
+    for vertex in mesh.vertices:
+        result.add_vertex(
+            vertex[0] * scale_x + offset_x,
+            vertex[1] * scale_y + offset_y,
+            vertex[2] * scale_z + offset_z
+        )
+
+    for face in mesh.faces:
+        result.add_face(*face)
+    result.uvs = list(getattr(mesh, "uvs", []))
+    result.face_uvs = list(getattr(mesh, "face_uvs", []))
+    result.face_normal_indices = list(getattr(mesh, "face_normal_indices", []))
+    result.obj_normals = list(getattr(mesh, "obj_normals", []))
+    result.materials = dict(getattr(mesh, "materials", {}))
+    result.face_materials = list(getattr(mesh, "face_materials", []))
+    result.face_groups = list(getattr(mesh, "face_groups", []))
+    result.face_smoothing = list(getattr(mesh, "face_smoothing", []))
+
+    result.calculate_normals()
+    return result
+
+
+def apply_mesh_origin(mesh, mode):
+    """Return a translated mesh whose selected origin is at (0, 0, 0).
+
+    The mesh shape and dimensions are preserved. Reapplying the same mode
+    produces no additional translation.
+    """
+    if mesh is None or not mesh.vertices:
+        return mesh
+
+    minimum, maximum = mesh.bounds()
+    center_x = (minimum[0] + maximum[0]) / 2.0
+    center_z = (minimum[2] + maximum[2]) / 2.0
+
+    mode = str(mode).strip().lower()
+    if mode == "middle center":
+        origin_y = (minimum[1] + maximum[1]) / 2.0
+    elif mode == "top center":
+        origin_y = maximum[1]
+    else:
+        origin_y = minimum[1]
+
+    return transform_mesh(
+        mesh,
+        offset_x=-center_x,
+        offset_y=-origin_y,
+        offset_z=-center_z
+    )
+
+
+def normalize_mesh(mesh):
+    if not mesh.vertices:
+        return mesh
+
+    minimum, maximum = mesh.bounds()
+
+    size_x = maximum[0] - minimum[0]
+    size_y = maximum[1] - minimum[1]
+    size_z = maximum[2] - minimum[2]
+
+    max_size = max(size_x, size_y, size_z)
+
+    if max_size <= 0.000001:
+        return mesh
+
+    center = mesh.center()
+
+    return transform_mesh(
+        mesh,
+        scale_x=1.0 / max_size,
+        scale_y=1.0 / max_size,
+        scale_z=1.0 / max_size,
+        offset_x=-center[0] / max_size,
+        offset_y=-center[1] / max_size,
+        offset_z=-center[2] / max_size
+    )
+
+
+# ============================================================
+# OBJ import/export
+# ============================================================
+
+def _obj_index(value, count, label):
+    index = int(value)
+    if index < 0:
+        index = count + index
+    else:
+        index -= 1
+    if index < 0 or index >= count:
+        raise ValueError("OBJ %s index out of range: %s" % (label, value))
+    return index
+
+
+def _triangulate_obj_polygon(points):
+    """Ear-clipping triangulation for simple concave polygons."""
+    if len(points) == 3:
+        return [(0, 1, 2)]
+    normal = [0.0, 0.0, 0.0]
+    for i in range(len(points)):
+        p, q = points[i], points[(i+1) % len(points)]
+        normal[0] += (p[1]-q[1])*(p[2]+q[2])
+        normal[1] += (p[2]-q[2])*(p[0]+q[0])
+        normal[2] += (p[0]-q[0])*(p[1]+q[1])
+    axis = max(range(3), key=lambda k: abs(normal[k]))
+    projected = [tuple(p[k] for k in range(3) if k != axis) for p in points]
+    area = 0.0
+    for i in range(len(projected)):
+        x1,y1 = projected[i]
+        x2,y2 = projected[(i+1) % len(projected)]
+        area += x1*y2-x2*y1
+    if abs(area) < 1e-12:
+        raise ValueError("OBJ polygon is degenerate and cannot be triangulated")
+    orient = 1.0 if area > 0 else -1.0
+    remaining = list(range(len(points)))
+    result = []
+    def cross2(a,b,c):
+        return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    def inside(p,a,b,c):
+        e1=orient*cross2(a,b,p); e2=orient*cross2(b,c,p); e3=orient*cross2(c,a,p)
+        return e1 >= -1e-10 and e2 >= -1e-10 and e3 >= -1e-10
+    guard = 0
+    while len(remaining) > 3 and guard < len(points)*len(points):
+        guard += 1
+        ear_found = False
+        for j in range(len(remaining)):
+            ia, ib, ic = remaining[j-1], remaining[j], remaining[(j+1) % len(remaining)]
+            a,b,c = projected[ia],projected[ib],projected[ic]
+            if orient*cross2(a,b,c) <= 1e-12:
+                continue
+            if any(inside(projected[k],a,b,c) for k in remaining if k not in (ia,ib,ic)):
+                continue
+            result.append((ia,ib,ic))
+            del remaining[j]
+            ear_found = True
+            break
+        if not ear_found:
+            raise ValueError("OBJ polygon is self-intersecting or too degenerate")
+    if len(remaining) == 3:
+        result.append(tuple(remaining))
+    return result
+
+
+def _read_mtl(path):
+    materials = {}
+    current = None
+    if not os.path.isfile(path):
+        return materials
+    handle = io.open(path, "r", encoding="utf-8", errors="replace")
+    try:
+        for raw in handle:
+            parts = raw.strip().split()
+            if not parts:
+                continue
+            key = parts[0]
+            if key == "newmtl" and len(parts) > 1:
+                current = parts[1]
+                materials[current] = {}
+            elif current is not None and key in ("Ka", "Kd", "Ks") and len(parts) >= 4:
+                materials[current][key] = tuple(float(v) for v in parts[1:4])
+            elif current is not None and key in ("Ns", "d", "Tr") and len(parts) > 1:
+                materials[current][key] = float(parts[1])
+            elif current is not None and key == "map_Kd" and len(parts) > 1:
+                texture_path = " ".join(parts[1:])
+                if not os.path.isabs(texture_path):
+                    texture_path = os.path.normpath(os.path.join(os.path.dirname(path), texture_path))
+                materials[current][key] = texture_path
+    finally:
+        handle.close()
+    return materials
+
+
+def export_obj(mesh, path):
+    if mesh is None:
+        raise ValueError("No mesh to export")
+    base = os.path.splitext(path)[0]
+    mtl_path = base + ".mtl"
+    mtl_name = os.path.basename(mtl_path)
+    name = obj_unicode(mesh.name).replace(" ", "_")
+    handle = io.open(path, "w", encoding="utf-8", newline="\n")
+    try:
+        handle.write(u"# BigWorld Model Editor\n# Units: metres\n")
+        if mesh.materials or any(mesh.face_materials):
+            handle.write(u"mtllib %s\n" % mtl_name)
+        handle.write(u"o %s\n" % name)
+        for v in mesh.vertices:
+            handle.write(u"v %.9f %.9f %.9f\n" % v)
+        for uv in mesh.uvs:
+            handle.write(u"vt %.9f %.9f\n" % (uv[0], uv[1]))
+        source_normals = list(getattr(mesh, "obj_normals", []))
+        if not source_normals:
+            mesh.calculate_normals()
+            source_normals = list(mesh.normals)
+        for n in source_normals:
+            handle.write(u"vn %.9f %.9f %.9f\n" % (n[0], n[1], n[2]))
+        current_material = None
+        current_group = None
+        current_smoothing = None
+        for fi, face in enumerate(mesh.faces):
+            group = mesh.face_groups[fi] if fi < len(mesh.face_groups) else None
+            smoothing = mesh.face_smoothing[fi] if fi < len(mesh.face_smoothing) else None
+            if group != current_group and group:
+                handle.write(u"g %s\\n" % obj_unicode(group))
+                current_group = group
+            if smoothing != current_smoothing:
+                handle.write(u"s %s\\n" % (smoothing if smoothing else "off"))
+                current_smoothing = smoothing
+            material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
+            if material != current_material and material:
+                handle.write(u"usemtl %s\n" % obj_unicode(material).replace(" ", "_"))
+                current_material = material
+            uv_indices = mesh.face_uvs[fi] if fi < len(mesh.face_uvs) else (None,None,None)
+            normal_indices = mesh.face_normal_indices[fi] if fi < len(mesh.face_normal_indices) else None
+            if (not normal_indices or all(v is None for v in normal_indices)) and len(source_normals) == len(mesh.faces):
+                normal_indices = (fi,fi,fi)
+            tokens = []
+            for corner in range(3):
+                vi = face[corner] + 1
+                ti = uv_indices[corner] + 1 if uv_indices and uv_indices[corner] is not None else None
+                ni = normal_indices[corner] + 1 if normal_indices and normal_indices[corner] is not None else None
+                if ti is not None and ni is not None:
+                    tokens.append(u"%d/%d/%d" % (vi,ti,ni))
+                elif ti is not None:
+                    tokens.append(u"%d/%d" % (vi,ti))
+                elif ni is not None:
+                    tokens.append(u"%d//%d" % (vi,ni))
+                else:
+                    tokens.append(u"%d" % vi)
+            handle.write(u"f %s\n" % u" ".join(tokens))
+    finally:
+        handle.close()
+    if mesh.materials or any(mesh.face_materials):
+        mtl = io.open(mtl_path, "w", encoding="utf-8", newline="\n")
+        try:
+            material_names = list(mesh.materials.keys())
+            for face_material in mesh.face_materials:
+                if face_material and face_material not in material_names:
+                    material_names.append(face_material)
+            for material_name in material_names:
+                props = mesh.materials.get(material_name, {})
+                mtl.write(u"newmtl %s\n" % obj_unicode(material_name).replace(" ", "_"))
+                for key in ("Ka","Kd","Ks"):
+                    if key in props:
+                        mtl.write(u"%s %.6f %.6f %.6f\n" % ((key,) + tuple(props[key])))
+                for key in ("Ns","d","Tr"):
+                    if key in props:
+                        mtl.write(u"%s %.6f\n" % (key, props[key]))
+                if "map_Kd" in props:
+                    texture_path = obj_unicode(props["map_Kd"])
+                    if os.path.isabs(texture_path):
+                        texture_path = os.path.relpath(texture_path, os.path.dirname(os.path.abspath(mtl_path)))
+                    texture_path = texture_path.replace("\\", "/")
+                    mtl.write(u"map_Kd %s\n" % texture_path)
+                mtl.write(u"\n")
+        finally:
+            mtl.close()
+
+
+def import_obj(path):
+    mesh = Mesh(os.path.splitext(os.path.basename(path))[0])
+    source_normals = []
+    current_material = None
+    current_group = None
+    current_smoothing = None
+    mtl_files = []
+    handle = io.open(path, "r", encoding="utf-8-sig", errors="replace")
+    try:
+        for raw in handle:
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            key = parts[0]
+            if key == "o" and len(parts) > 1:
+                mesh.name = " ".join(parts[1:])
+            elif key == "v" and len(parts) >= 4:
+                mesh.add_vertex(float(parts[1]),float(parts[2]),float(parts[3]))
+            elif key == "vt" and len(parts) >= 3:
+                mesh.uvs.append((float(parts[1]),float(parts[2])))
+            elif key == "vn" and len(parts) >= 4:
+                source_normals.append((float(parts[1]),float(parts[2]),float(parts[3])))
+            elif key == "mtllib" and len(parts) > 1:
+                mtl_files.extend(parts[1:])
+            elif key == "usemtl" and len(parts) > 1:
+                current_material = " ".join(parts[1:])
+            elif key == "g":
+                current_group = " ".join(parts[1:]) if len(parts) > 1 else None
+            elif key == "s" and len(parts) > 1:
+                current_smoothing = None if parts[1].lower() == "off" else parts[1]
+            elif key == "f" and len(parts) >= 4:
+                corners = []
+                for token in parts[1:]:
+                    fields = token.split("/")
+                    vi = _obj_index(fields[0],len(mesh.vertices),"vertex")
+                    ti = _obj_index(fields[1],len(mesh.uvs),"texture") if len(fields)>1 and fields[1] else None
+                    ni = _obj_index(fields[2],len(source_normals),"normal") if len(fields)>2 and fields[2] else None
+                    corners.append((vi,ti,ni))
+                points = [mesh.vertices[c[0]] for c in corners]
+                for tri in _triangulate_obj_polygon(points):
+                    selected = [corners[i] for i in tri]
+                    mesh.add_face(selected[0][0],selected[1][0],selected[2][0])
+                    mesh.face_uvs.append(tuple(c[1] for c in selected))
+                    mesh.face_normal_indices.append(tuple(c[2] for c in selected))
+                    mesh.face_materials.append(current_material)
+                    mesh.face_groups.append(current_group)
+                    mesh.face_smoothing.append(current_smoothing)
+    finally:
+        handle.close()
+    directory = os.path.dirname(os.path.abspath(path))
+    for mtl_file in mtl_files:
+        mesh.materials.update(_read_mtl(os.path.join(directory, mtl_file)))
+    mesh.obj_normals = source_normals
+    mesh.calculate_normals()
+    if not mesh.vertices:
+        raise ValueError("OBJ file contains no vertices")
+    return mesh
+
+
+
+# ============================================================
+# Geometry factory
+# ============================================================
+
+def create_geometry(kind, values):
+    kind = str(kind).lower()
+
+    width = max(0.0001, safe_float(values.get("width"), 1.0))
+    height = max(0.0001, safe_float(values.get("height"), 1.0))
+    depth = max(0.0001, safe_float(values.get("depth"), 1.0))
+
+    radius = max(0.0001, safe_float(values.get("radius"), 0.5))
+    top_radius = max(0.0, safe_float(values.get("top_radius"), 0.25))
+
+    segments = int(clamp(
+        safe_float(values.get("segments"), 32),
+        3,
+        256
+    ))
+
+    rings = int(clamp(
+        safe_float(values.get("rings"), 16),
+        2,
+        128
+    ))
+
+    sides = int(clamp(
+        safe_float(values.get("sides"), 6),
+        3,
+        128
+    ))
+
+    if kind == "cube":
+        return make_cube(width, height, depth)
+
+    if kind == "box":
+        return make_box(width, height, depth)
+
+    if kind == "sphere":
+        return make_sphere(radius, segments, rings)
+
+    if kind == "cylinder":
+        return make_cylinder(radius, height, segments)
+
+    if kind == "cone":
+        return make_cone(radius, height, segments)
+
+    if kind == "frustum":
+        return make_frustum(radius, top_radius, height, segments)
+
+    if kind == "prism":
+        return make_prism(radius, height, sides)
+
+    if kind == "pyramid":
+        return make_pyramid(radius, height, sides)
+
+    if kind == "torus":
+        return make_torus(radius, top_radius, segments, sides)
+
+    raise ValueError("Unknown geometry type: %s" % kind)
+    
+    
+# ============================================================
+# OpenGL viewport
+# ============================================================
+
+class BigWorldViewport(OpenGLFrame):
+
+    def __init__(self, master, **kwargs):
+        if not OPENGL_AVAILABLE:
+            raise RuntimeError(
+                "OpenGL is unavailable. Install PyOpenGL and pyopengltk."
+            )
+
+        self.mesh = None
+
+        self.width = 1
+        self.height = 1
+
+        self._gl_ready = False
+        self._gl_failed = False
+
+        self.rotation_x = 25.0
+        self.rotation_y = -35.0
+        self.model_rotation_x = 0.0
+        self.model_rotation_y = 0.0
+        self.pivot = (0.0, 0.0, 0.0)
+
+        self.camera_distance = 8.0
+
+        self.pan_x = 0.0
+        self.pan_y = 0.0
+
+        self.wireframe = False
+        self.cull_backfaces = True
+        self.show_grid = True
+        self.show_axes = True
+
+        self.object_color = (0.65, 0.75, 0.95)
+        self.object_alpha = 1.0
+
+        self.last_mouse_x = 0
+        self.last_mouse_y = 0
+
+        self._refresh_pending = False
+
+        OpenGLFrame.__init__(self, master, **kwargs)
+
+        self.configure(background=DEFAULT_BG)
+
+        self.bind("<Configure>", self._on_configure)
+
+        self.bind("<ButtonPress-1>", self._mouse_down)
+        self.bind("<B1-Motion>", self._mouse_rotate)
+
+        self.bind("<ButtonPress-2>", self._mouse_down)
+        self.bind("<B2-Motion>", self._mouse_pan)
+
+        self.bind("<ButtonPress-3>", self._mouse_down)
+        self.bind("<B3-Motion>", self._mouse_pan)
+
+        # Bind to the containing window. Tk sends wheel events to the
+        # toplevel bindtag of the widget under the pointer, even without focus.
+        # The handlers ignore events unless the pointer is over this viewport.
+        self._wheel_toplevel = self.winfo_toplevel()
+        self._wheel_bindings = []
+        for sequence, callback in (
+            ("<MouseWheel>", self._mouse_wheel),
+            ("<Button-4>", self._mouse_wheel_linux),
+            ("<Button-5>", self._mouse_wheel_linux)
+        ):
+            binding_id = self._wheel_toplevel.bind(sequence, callback, add="+")
+            self._wheel_bindings.append((sequence, binding_id))
+
+    # --------------------------------------------------------
+    # OpenGL initialization
+    # --------------------------------------------------------
+
+    def initgl(self):
+        try:
+            glClearColor(0.105, 0.12, 0.15, 1.0)
+
+            glEnable(GL_DEPTH_TEST)
+            glDepthFunc(GL_LEQUAL)
+
+            glEnable(GL_BLEND)
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
+
+            glEnable(GL_COLOR_MATERIAL)
+            glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE)
+
+            glEnable(GL_NORMALIZE)
+
+            glEnable(GL_LIGHTING)
+            glEnable(GL_LIGHT0)
+
+            glLightfv(
+                GL_LIGHT0,
+                GL_POSITION,
+                (4.0, 6.0, 5.0, 1.0)
+            )
+
+            glLightfv(
+                GL_LIGHT0,
+                GL_DIFFUSE,
+                (1.0, 1.0, 1.0, 1.0)
+            )
+
+            glLightfv(
+                GL_LIGHT0,
+                GL_AMBIENT,
+                (0.30, 0.30, 0.30, 1.0)
+            )
+
+            glEnable(GL_CULL_FACE)
+            glCullFace(GL_BACK)
+            glFrontFace(GL_CCW)
+
+            glShadeModel(GL_SMOOTH)
+
+            self._gl_ready = True
+            self._gl_failed = False
+
+            self._schedule_refresh()
+
+        except Exception:
+            self._gl_failed = True
+            traceback.print_exc()
+
+    def cleanup(self):
+        self._gl_ready = False
+        self._refresh_pending = False
+        try:
+            for sequence, binding_id in getattr(self, "_wheel_bindings", []):
+                if binding_id:
+                    self._wheel_toplevel.unbind(sequence, binding_id)
+            self._wheel_bindings = []
+        except Exception:
+            pass
+        for sequence in ("<ButtonPress-1>", "<B1-Motion>",
+                         "<ButtonPress-2>", "<B2-Motion>",
+                         "<ButtonPress-3>", "<B3-Motion>"):
+            try:
+                self.unbind(sequence)
+            except Exception:
+                pass
+
+    # --------------------------------------------------------
+    # Safe refresh
+    # --------------------------------------------------------
+
+    def _schedule_refresh(self):
+        if not self._gl_ready:
+            return
+
+        if self._refresh_pending:
+            return
+
+        self._refresh_pending = True
+
+        try:
+            self.after_idle(self._refresh_now)
+        except Exception:
+            self._refresh_pending = False
+
+    def _refresh_now(self):
+        self._refresh_pending = False
+
+        if not self._gl_ready:
+            return
+
+        try:
+            self.tkExpose(None)
+        except Exception:
+            # OpenGLFrame may not have created its context yet.
+            pass
+
+    def _on_configure(self, event):
+        self.width = max(1, int(event.width))
+        self.height = max(1, int(event.height))
+
+        self._schedule_refresh()
+
+    # --------------------------------------------------------
+    # Projection and camera
+    # --------------------------------------------------------
+
+    def _setup_projection(self):
+        self.width = max(1, int(self.winfo_width()))
+        self.height = max(1, int(self.winfo_height()))
+
+        glViewport(0, 0, self.width, self.height)
+
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+
+        aspect = float(self.width) / float(self.height)
+
+        gluPerspective(
+            45.0,
+            aspect,
+            0.01,
+            10000.0
+        )
+
+        glMatrixMode(GL_MODELVIEW)
+
+    def _setup_camera(self):
+        glLoadIdentity()
+
+        gluLookAt(
+            0.0,
+            0.0,
+            self.camera_distance,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+        )
+
+        glTranslatef(self.pan_x, self.pan_y, 0.0)
+
+        glRotatef(self.rotation_x, 1.0, 0.0, 0.0)
+        glRotatef(self.rotation_y, 0.0, 1.0, 0.0)
+
+    # --------------------------------------------------------
+    # Drawing
+    # --------------------------------------------------------
+
+    def redraw(self):
+        if not self._gl_ready:
+            return
+
+        try:
+            glClear(
+                GL_COLOR_BUFFER_BIT |
+                GL_DEPTH_BUFFER_BIT
+            )
+
+            self._setup_projection()
+            self._setup_camera()
+
+            if self.show_grid:
+                self._draw_grid()
+
+            if self.show_axes:
+                self._draw_axes()
+
+            if self.mesh is not None:
+                self._draw_mesh(self.mesh)
+
+        except Exception:
+            traceback.print_exc()
+
+    def _draw_grid(self):
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            glDisable(GL_LIGHTING)
+            glDisable(GL_DEPTH_TEST)
+
+            glLineWidth(1.0)
+
+            glColor4f(0.35, 0.38, 0.42, 0.55)
+
+            glBegin(GL_LINES)
+
+            size = 10
+            step = 1.0
+
+            for i in range(-size, size + 1):
+                position = float(i) * step
+
+                glVertex3f(position, 0.0, -size * step)
+                glVertex3f(position, 0.0, size * step)
+
+                glVertex3f(-size * step, 0.0, position)
+                glVertex3f(size * step, 0.0, position)
+
+            glEnd()
+
+            glEnable(GL_DEPTH_TEST)
+            glEnable(GL_LIGHTING)
+        finally:
+            glPopAttrib()
+
+    def _axis_length(self):
+        if self.mesh is None or not self.mesh.vertices:
+            return 2.0
+        return max(1.0, max(self.mesh.dimensions()) * 1.6)
+
+    def _draw_axis_label(self, letter, x, y, z, size):
+        # Lightweight line-font labels; no GLUT dependency.
+        w = size * 0.10
+        h = size * 0.14
+        if letter == "X":
+            segments = [((-w, -h, 0), (w, h, 0)),
+                        ((-w, h, 0), (w, -h, 0))]
+        elif letter == "Y":
+            segments = [((-w, h, 0), (0, 0, 0)),
+                        ((w, h, 0), (0, 0, 0)),
+                        ((0, 0, 0), (0, -h, 0))]
+        else:
+            segments = [((-w, h, 0), (w, h, 0)),
+                        ((w, h, 0), (-w, -h, 0)),
+                        ((-w, -h, 0), (w, -h, 0))]
+        glBegin(GL_LINES)
+        for a, b in segments:
+            glVertex3f(x + a[0], y + a[1], z + a[2])
+            glVertex3f(x + b[0], y + b[1], z + b[2])
+        glEnd()
+
+    def _draw_axes(self):
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            glDisable(GL_LIGHTING)
+            glLineWidth(2.5)
+            length = self._axis_length()
+            label_size = max(length * 0.10, 0.12)
+
+            glBegin(GL_LINES)
+            glColor3f(1.0, 0.2, 0.2)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(length, 0.0, 0.0)
+            glColor3f(0.2, 1.0, 0.2)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(0.0, length, 0.0)
+            glColor3f(0.2, 0.5, 1.0)
+            glVertex3f(0.0, 0.0, 0.0)
+            glVertex3f(0.0, 0.0, length)
+            glEnd()
+
+            glColor3f(1.0, 0.2, 0.2)
+            self._draw_axis_label("X", length + label_size * 0.35, 0.0, 0.0, label_size)
+            glColor3f(0.2, 1.0, 0.2)
+            self._draw_axis_label("Y", 0.0, length + label_size * 0.35, 0.0, label_size)
+            glColor3f(0.2, 0.5, 1.0)
+            self._draw_axis_label("Z", 0.0, 0.0, length + label_size * 0.35, label_size)
+
+            glLineWidth(1.0)
+            glEnable(GL_LIGHTING)
+        finally:
+            glPopAttrib()
+
+    def _draw_mesh(self, mesh):
+        if not mesh.vertices or not mesh.faces:
+            return
+        glPushAttrib(GL_ALL_ATTRIB_BITS)
+        try:
+            glColor4f(self.object_color[0], self.object_color[1],
+                      self.object_color[2], self.object_alpha)
+            if self.cull_backfaces:
+                glEnable(GL_CULL_FACE)
+                glCullFace(GL_BACK)
+            else:
+                glDisable(GL_CULL_FACE)
+            if self.wireframe:
+                glDisable(GL_LIGHTING)
+                glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+                glLineWidth(1.0)
+            else:
+                glEnable(GL_LIGHTING)
+                glPolygonMode(GL_FRONT_AND_BACK, GL_FILL)
+            glPushMatrix()
+            try:
+                cx, cy, cz = self.pivot
+                glTranslatef(cx, cy, cz)
+                glRotatef(self.model_rotation_x, 1.0, 0.0, 0.0)
+                glRotatef(self.model_rotation_y, 0.0, 1.0, 0.0)
+                glTranslatef(-cx, -cy, -cz)
+                glBegin(GL_TRIANGLES)
+                for face_index, face in enumerate(mesh.faces):
+                    if len(face) != 3 or any(i < 0 or i >= len(mesh.vertices) for i in face):
+                        continue
+                    if face_index < len(mesh.normals):
+                        normal = mesh.normals[face_index]
+                        glNormal3f(normal[0], normal[1], normal[2])
+                    for index in face:
+                        vertex = mesh.vertices[index]
+                        glVertex3f(vertex[0], vertex[1], vertex[2])
+                glEnd()
+            finally:
+                glPopMatrix()
+        finally:
+            glPopAttrib()
+
+    # --------------------------------------------------------
+    # Mesh and display settings
+    # --------------------------------------------------------
+
+    def set_mesh(self, mesh, auto_center=True):
+        # Keep geometry coordinates unchanged; camera fitting is opt-in.
+        self.mesh = mesh
+        self.pivot = mesh.center() if mesh is not None and mesh.vertices else (
+            0.0, 0.0, 0.0
+        )
+        self._schedule_refresh()
+        if auto_center and mesh is not None:
+            self.fit_mesh()
+
+    def rotate_model(self, axis, degrees):
+        # Model orientation controls are intentionally limited to X.
+        if axis == "x":
+            self.model_rotation_x = (self.model_rotation_x + degrees) % 360.0
+            self._schedule_refresh()
+
+    def set_wireframe(self, enabled):
+        self.wireframe = bool(enabled)
+        self._schedule_refresh()
+
+    def set_backface_culling(self, enabled):
+        self.cull_backfaces = bool(enabled)
+        self._schedule_refresh()
+
+    def set_grid(self, enabled):
+        self.show_grid = bool(enabled)
+        self._schedule_refresh()
+
+    def set_axes(self, enabled):
+        self.show_axes = bool(enabled)
+        self._schedule_refresh()
+
+    def set_color(self, color):
+        self.object_color = (
+            float(color[0]),
+            float(color[1]),
+            float(color[2])
+        )
+
+        self._schedule_refresh()
+
+    def set_alpha(self, alpha):
+        self.object_alpha = clamp(
+            safe_float(alpha, 1.0),
+            0.0,
+            1.0
+        )
+
+        self._schedule_refresh()
+
+    # --------------------------------------------------------
+    # Mouse controls
+    # --------------------------------------------------------
+
+    def _mouse_down(self, event):
+        self.last_mouse_x = event.x
+        self.last_mouse_y = event.y
+
+    def _mouse_rotate(self, event):
+        dx = event.x - self.last_mouse_x
+        dy = event.y - self.last_mouse_y
+
+        self.rotation_y += dx * 0.7
+        self.rotation_x += dy * 0.7
+
+        self.last_mouse_x = event.x
+        self.last_mouse_y = event.y
+
+        self._schedule_refresh()
+
+    def _mouse_pan(self, event):
+        dx = event.x - self.last_mouse_x
+        dy = event.y - self.last_mouse_y
+
+        scale = max(0.001, self.camera_distance * 0.002)
+
+        self.pan_x += dx * scale
+        self.pan_y -= dy * scale
+
+        self.last_mouse_x = event.x
+        self.last_mouse_y = event.y
+
+        self._schedule_refresh()
+
+    def _zoom(self, direction):
+        factor = 0.85 if direction > 0 else 1.18
+
+        self.camera_distance *= factor
+
+        self.camera_distance = clamp(
+            self.camera_distance,
+            0.05,
+            10000.0
+        )
+
+        self._schedule_refresh()
+
+    def _pointer_is_over_viewport(self, event):
+        try:
+            x = event.x_root - self.winfo_rootx()
+            y = event.y_root - self.winfo_rooty()
+            return (
+                0 <= x < self.winfo_width() and
+                0 <= y < self.winfo_height()
+            )
+        except Exception:
+            return False
+
+    def _mouse_wheel(self, event):
+        # Windows / macOS: zoom only while the pointer is over the 3D view.
+        if not self._pointer_is_over_viewport(event):
+            return None
+
+        delta = getattr(event, "delta", 0)
+        if delta > 0:
+            self._zoom(1)
+        elif delta < 0:
+            self._zoom(-1)
+
+        return "break"
+
+    def _mouse_wheel_linux(self, event):
+        # Linux Tk reports wheel-up/down as buttons 4 and 5.
+        if not self._pointer_is_over_viewport(event):
+            return None
+
+        if event.num == 4:
+            self._zoom(1)
+        elif event.num == 5:
+            self._zoom(-1)
+
+        return "break"
+
+    # --------------------------------------------------------
+    # Camera presets
+    # --------------------------------------------------------
+
+    def reset_camera(self):
+        self.rotation_x = 25.0
+        self.rotation_y = -35.0
+        # Reset camera only; preserve the model's independent orientation.
+        self.pan_x = 0.0
+        self.pan_y = 0.0
+        self.fit_mesh()
+        self._schedule_refresh()
+
+    def view_front(self):
+        self.rotation_x = 0.0
+        self.rotation_y = 0.0
+        self._schedule_refresh()
+
+    def view_side(self):
+        self.rotation_x = 0.0
+        self.rotation_y = 90.0
+        self._schedule_refresh()
+
+    def view_top(self):
+        self.rotation_x = 90.0
+        self.rotation_y = 0.0
+        self._schedule_refresh()
+
+    def fit_mesh(self):
+        if self.mesh is None or not self.mesh.vertices:
+            self.camera_distance = 8.0
+            self._schedule_refresh()
+            return
+
+        minimum, maximum = self.mesh.bounds()
+        axis_length = self._axis_length()
+        corner_radius = 0.0
+        for x in (minimum[0], maximum[0]):
+            for y in (minimum[1], maximum[1]):
+                for z in (minimum[2], maximum[2]):
+                    corner_radius = max(
+                        corner_radius, math.sqrt(x*x + y*y + z*z)
+                    )
+        scene_radius = max(corner_radius, axis_length * 1.12, 0.5)
+
+        aspect = float(max(1, self.width)) / float(max(1, self.height))
+        vertical_half_fov = math.radians(22.5)
+        horizontal_half_fov = math.atan(
+            math.tan(vertical_half_fov) * max(0.01, aspect)
+        )
+        limiting_half_fov = min(vertical_half_fov, horizontal_half_fov)
+        self.camera_distance = max(
+            1.0, (scene_radius / math.sin(limiting_half_fov)) * 1.22
+        )
+        self.pan_x = 0.0
+        self.pan_y = 0.0
+        self._schedule_refresh()
+        
+# ============================================================
+# DDS helpers
+# ============================================================
+
+class DDSFile(object):
+
+    def __init__(self, path):
+        self.path = path
+        self.data = None
+        self.width = 0
+        self.height = 0
+        self.mipmap_count = 1
+        self.fourcc = ""
+        self.pixel_format_flags = 0
+
+    def load(self):
+        handle = open(self.path, "rb")
+
+        try:
+            data = handle.read()
+        finally:
+            handle.close()
+
+        if len(data) < 128:
+            raise ValueError("DDS file is smaller than 128 bytes")
+
+        if data[:4] != b"DDS ":
+            raise ValueError("Invalid DDS signature")
+
+        header_size = read_u32(data, 4)
+
+        if header_size != 124:
+            raise ValueError("Invalid DDS header size")
+
+        self.height = read_u32(data, 12)
+        self.width = read_u32(data, 16)
+
+        self.mipmap_count = read_u32(data, 28)
+
+        self.pixel_format_flags = read_u32(data, 80)
+        self.fourcc = data[84:88]
+
+        if self.width <= 0 or self.height <= 0:
+            raise ValueError("Invalid DDS dimensions")
+
+        self.data = data
+        return self
+
+    def save_copy(self, destination):
+        if self.data is None:
+            raise ValueError("No DDS data loaded")
+
+        handle = open(destination, "wb")
+
+        try:
+            handle.write(self.data)
+        finally:
+            handle.close()
+
+    def format_name(self):
+        if self.fourcc == b"DXT1":
+            return "BC1 / DXT1"
+
+        if self.fourcc == b"DXT3":
+            return "BC2 / DXT3"
+
+        if self.fourcc == b"DXT5":
+            return "BC3 / DXT5"
+
+        if self.fourcc == b"DX10":
+            return "DX10"
+
+        return "Uncompressed / Other"
+
+
+# ============================================================
+# Model editor window
+# ============================================================
+
+class BigWorldModelEditorWindow(tk.Toplevel):
+
+    def __init__(self, master):
+        tk.Toplevel.__init__(self, master)
+
+        self.title("BigWorld 3D Model Editor")
+        self.geometry("1360x860")
+        self.minsize(1050, 650)
+
+        self.mesh = None
+        self.source_mesh = None
+        self.source_dds = None
+        self.source_path = None
+
+        self.variables = {}
+
+        self._build_ui()
+        self.protocol("WM_DELETE_WINDOW", self._on_editor_close)
+
+        self._create_initial_mesh()
+
+    def _on_editor_close(self):
+        try:
+            if self.viewport is not None:
+                self.viewport.cleanup()
+        except Exception:
+            pass
+        self.destroy()
+
+    # --------------------------------------------------------
+    # UI helpers
+    # --------------------------------------------------------
+
+    def _make_var(self, name, value):
+        variable = tk.StringVar()
+        variable.set(str(value))
+        self.variables[name] = variable
+        return variable
+
+    def _get_value(self, name, default=0.0):
+        return safe_float(
+            self.variables[name].get(),
+            default
+        )
+
+    def _set_value(self, name, value):
+        if name in self.variables:
+            self.variables[name].set(str(value))
+
+    def _build_ui(self):
+        # A fixed-width control column and a stretchable viewport column.
+        # Grid prevents the OpenGL widget from stealing space from controls.
+        root = ttk.Frame(self)
+        root.pack(fill=tk.BOTH, expand=True)
+        root.grid_rowconfigure(0, weight=1)
+        root.grid_columnconfigure(0, weight=0, minsize=330)
+        root.grid_columnconfigure(1, weight=1)
+
+        left = ttk.Frame(root, width=330)
+        left.grid(row=0, column=0, sticky="ns", padx=(6, 3), pady=6)
+        left.grid_propagate(False)
+
+        right = ttk.Frame(root)
+        right.grid(row=0, column=1, sticky="nsew", padx=(3, 6), pady=6)
+        right.grid_rowconfigure(1, weight=1)
+        right.grid_columnconfigure(0, weight=1)
+
+        self._build_controls(left)
+        self._build_viewport(right)
+
+    def _build_controls(self, parent):
+        canvas = tk.Canvas(
+            parent,
+            highlightthickness=0,
+            width=300,
+            borderwidth=0
+        )
+
+        scrollbar = ttk.Scrollbar(
+            parent,
+            orient=tk.VERTICAL,
+            command=canvas.yview
+        )
+
+        controls = ttk.Frame(canvas)
+
+        controls.bind(
+            "<Configure>",
+            lambda event: canvas.configure(
+                scrollregion=canvas.bbox("all")
+            )
+        )
+
+        self.controls_canvas = canvas
+        self.controls_parent = parent
+        self.controls_window = canvas.create_window(
+            (0, 0),
+            window=controls,
+            anchor="nw"
+        )
+        canvas.bind(
+            "<Configure>",
+            lambda event: canvas.itemconfigure(
+                self.controls_window, width=max(1, event.width)
+            )
+        )
+
+        canvas.configure(yscrollcommand=scrollbar.set)
+
+        canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+        # Scroll the left control column with the mouse wheel.
+        # The viewport's own toplevel handler runs first and ignores this area.
+        self.bind_all("<MouseWheel>", self._scroll_controls_wheel, add="+")
+        self.bind_all("<Button-4>", self._scroll_controls_wheel_linux, add="+")
+        self.bind_all("<Button-5>", self._scroll_controls_wheel_linux, add="+")
+
+        self.controls_frame = controls
+
+        self._build_geometry_controls(controls)
+        self._build_origin_controls(controls)
+        self._build_transform_controls(controls)
+        self._build_display_controls(controls)
+        self._build_export_controls(controls)
+        self._build_dds_controls(controls)
+
+    def _pointer_is_over_controls(self, event):
+        try:
+            parent = self.controls_parent
+            x = event.x_root - parent.winfo_rootx()
+            y = event.y_root - parent.winfo_rooty()
+            return (
+                0 <= x < parent.winfo_width() and
+                0 <= y < parent.winfo_height()
+            )
+        except Exception:
+            return False
+
+    def _scroll_controls_wheel(self, event):
+        if not self._pointer_is_over_controls(event):
+            return None
+
+        delta = getattr(event, "delta", 0)
+        if delta:
+            # Windows typically reports +/-120; macOS may report smaller steps.
+            steps = int(abs(delta) / 120.0)
+            if steps < 1:
+                steps = 1
+            self.controls_canvas.yview_scroll(
+                -steps if delta > 0 else steps, "units"
+            )
+        return "break"
+
+    def _scroll_controls_wheel_linux(self, event):
+        if not self._pointer_is_over_controls(event):
+            return None
+
+        if event.num == 4:
+            self.controls_canvas.yview_scroll(-3, "units")
+        elif event.num == 5:
+            self.controls_canvas.yview_scroll(3, "units")
+        return "break"
+
+    def _section(self, parent, title):
+        frame = ttk.LabelFrame(
+            parent,
+            text=title,
+            padding=4
+        )
+
+        frame.pack(fill=tk.X, padx=3, pady=2)
+        return frame
+
+    def _field(self, parent, label, name, value):
+        row = ttk.Frame(parent)
+        row.pack(fill=tk.X, pady=1)
+
+        ttk.Label(
+            row,
+            text=label,
+            width=13
+        ).pack(side=tk.LEFT)
+
+        variable = self._make_var(name, value)
+
+        entry = ttk.Entry(
+            row,
+            textvariable=variable,
+            width=12
+        )
+
+        entry.pack(side=tk.RIGHT, fill=tk.X, expand=True)
+
+        return entry
+
+    def _build_geometry_controls(self, parent):
+        frame = self._section(parent, "Geometry")
+
+        ttk.Label(frame, text="Primitive").pack(anchor=tk.W)
+
+        self.geometry_type = tk.StringVar()
+        self.geometry_type.set("Cube")
+
+        choices = [
+            "Cube",
+            "Box",
+            "Sphere",
+            "Cylinder",
+            "Cone",
+            "Frustum",
+            "Prism",
+            "Pyramid",
+            "Torus"
+        ]
+
+        self.geometry_combo = ttk.Combobox(
+            frame,
+            textvariable=self.geometry_type,
+            values=choices,
+            state="readonly"
+        )
+
+        self.geometry_combo.pack(fill=tk.X, pady=3)
+
+        self.geometry_combo.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self._geometry_changed()
+        )
+
+        self._field(frame, "Width (m)", "width", 1.0)
+        self._field(frame, "Height (m)", "height", 1.0)
+        self._field(frame, "Depth (m)", "depth", 1.0)
+
+        ttk.Separator(frame).pack(fill=tk.X, pady=5)
+
+        self._field(frame, "Bottom radius", "radius", 0.5)
+        self._field(frame, "Top radius", "top_radius", 0.25)
+
+        self.diameter_label = ttk.Label(
+            frame,
+            text="Bottom diameter: 1.000 m"
+        )
+        self.diameter_label.pack(anchor=tk.W, pady=2)
+
+        self.top_diameter_label = ttk.Label(
+            frame,
+            text="Top diameter: 0.500 m"
+        )
+        self.top_diameter_label.pack(anchor=tk.W, pady=2)
+
+        self._field(frame, "Segments", "segments", 32)
+        self._field(frame, "Rings", "rings", 16)
+        self._field(frame, "Polygon sides", "sides", 6)
+
+        ttk.Button(
+            frame,
+            text="Update Geometry",
+            command=self._update_geometry
+        ).pack(fill=tk.X, pady=5)
+
+        ttk.Button(
+            frame,
+            text="Calculate Dimensions",
+            command=self._update_dimension_labels
+        ).pack(fill=tk.X)
+
+    def _geometry_changed(self):
+        kind = self.geometry_type.get().lower()
+
+        if kind in ("sphere", "cylinder", "cone", "frustum",
+                    "prism", "pyramid", "torus"):
+            self._set_value("radius", 0.5)
+
+        if kind in ("cube", "box"):
+            self._set_value("width", 1.0)
+            self._set_value("height", 1.0)
+            self._set_value("depth", 1.0)
+
+        self._update_dimension_labels()
+
+    def _update_dimension_labels(self):
+        radius = self._get_value("radius", 0.5)
+        top_radius = self._get_value("top_radius", 0.25)
+
+        self.diameter_label.configure(
+            text="Bottom diameter: %.3f m" % (radius * 2.0)
+        )
+
+        self.top_diameter_label.configure(
+            text="Top diameter: %.3f m" % (top_radius * 2.0)
+        )
+
+    def _build_origin_controls(self, parent):
+        frame = self._section(parent, "Origin Position (Coordinate Origin)")
+
+        ttk.Label(frame, text="Coordinate origin").pack(anchor=tk.W)
+        self.origin_var = tk.StringVar()
+        self.origin_var.set("Middle Center")
+        self.origin_combo = ttk.Combobox(
+            frame,
+            textvariable=self.origin_var,
+            values=("Bottom Center", "Middle Center", "Top Center"),
+            state="readonly"
+        )
+        self.origin_combo.pack(fill=tk.X, pady=3)
+
+        ttk.Button(
+            frame,
+            text="Apply Origin",
+            command=self._apply_origin
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Label(
+            frame,
+            text="X/Z: model centre; Y = 0: selected height",
+            wraplength=270
+        ).pack(anchor=tk.W, pady=(1, 2))
+
+    def _build_transform_controls(self, parent):
+        frame = self._section(parent, "Position (metres)")
+
+        self._field(frame, "Position X", "pos_x", 0.0)
+        self._field(frame, "Position Y", "pos_y", 0.0)
+        self._field(frame, "Position Z", "pos_z", 0.0)
+
+        ttk.Button(
+            frame,
+            text="Apply Position",
+            command=self._apply_position
+        ).pack(fill=tk.X, pady=4)
+
+        ttk.Button(
+            frame,
+            text="Center Model",
+            command=self._center_model
+        ).pack(fill=tk.X)
+
+        ttk.Label(frame, text="Rotate model (90 degrees)").pack(
+            anchor=tk.W, pady=(7, 2)
+        )
+        rotation_row = ttk.Frame(frame)
+        rotation_row.pack(fill=tk.X)
+        for label, axis, degrees in (
+            ("X -", "x", -90), ("X +", "x", 90)
+        ):
+            ttk.Button(
+                rotation_row, text=label,
+                command=lambda a=axis, d=degrees: self._rotate_model(a, d)
+            ).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
+
+    def _build_display_controls(self, parent):
+        frame = self._section(parent, "Display")
+
+        self.wireframe_var = tk.BooleanVar()
+        self.wireframe_var.set(False)
+
+        ttk.Checkbutton(
+            frame,
+            text="Wireframe",
+            variable=self.wireframe_var,
+            command=self._toggle_wireframe
+        ).pack(anchor=tk.W)
+
+        self.culling_var = tk.BooleanVar()
+        self.culling_var.set(True)
+        ttk.Checkbutton(
+            frame,
+            text="Backface Culling",
+            variable=self.culling_var,
+            command=self._toggle_backface_culling
+        ).pack(anchor=tk.W)
+
+        self.grid_var = tk.BooleanVar()
+        self.grid_var.set(True)
+
+        ttk.Checkbutton(
+            frame,
+            text="Grid",
+            variable=self.grid_var,
+            command=self._toggle_grid
+        ).pack(anchor=tk.W)
+
+        self.axes_var = tk.BooleanVar()
+        self.axes_var.set(True)
+
+        ttk.Checkbutton(
+            frame,
+            text="Axes",
+            variable=self.axes_var,
+            command=self._toggle_axes
+        ).pack(anchor=tk.W)
+
+        ttk.Button(
+            frame,
+            text="Validate Geometry",
+            command=self._validate_geometry
+        ).pack(fill=tk.X, pady=3)
+
+        ttk.Button(
+            frame,
+            text="Choose Object Colour",
+            command=self._choose_colour
+        ).pack(fill=tk.X, pady=3)
+
+        colour_frame = ttk.Frame(frame)
+        colour_frame.pack(fill=tk.X, pady=3)
+        ttk.Label(colour_frame, text="RGB").grid(row=0, column=0, sticky=tk.W)
+        self.rgb_var = tk.StringVar()
+        self.rgb_var.set("166, 191, 242")
+        self.rgb_entry = ttk.Entry(colour_frame, textvariable=self.rgb_var)
+        self.rgb_entry.grid(row=0, column=1, sticky=tk.EW, padx=3)
+        ttk.Label(colour_frame, text="HEX").grid(row=1, column=0, sticky=tk.W)
+        self.hex_var = tk.StringVar()
+        self.hex_var.set("#A6BFF2")
+        self.hex_entry = ttk.Entry(colour_frame, textvariable=self.hex_var)
+        self.hex_entry.grid(row=1, column=1, sticky=tk.EW, padx=3)
+        colour_frame.columnconfigure(1, weight=1)
+        self.colour_swatch = tk.Label(
+            colour_frame, text="      ", background="#A6BFF2",
+            relief=tk.SUNKEN, borderwidth=1
+        )
+        self.colour_swatch.grid(row=0, column=2, rowspan=2, padx=4, sticky="ns")
+        self.rgb_entry.bind("<Return>", self._rgb_entry_changed)
+        self.rgb_entry.bind("<FocusOut>", self._rgb_entry_changed)
+        self.hex_entry.bind("<Return>", self._hex_entry_changed)
+        self.hex_entry.bind("<FocusOut>", self._hex_entry_changed)
+
+        self._field(frame, "Alpha (0-1)", "alpha", 1.0)
+
+        ttk.Button(
+            frame,
+            text="Apply Alpha",
+            command=self._apply_alpha
+        ).pack(fill=tk.X)
+
+        ttk.Button(
+            frame,
+            text="Reset Camera",
+            command=self._reset_camera
+        ).pack(fill=tk.X, pady=3)
+
+        ttk.Button(
+            frame,
+            text="Fit Model",
+            command=self._fit_model
+        ).pack(fill=tk.X)
+
+        ttk.Button(
+            frame,
+            text="Front View",
+            command=self._view_front
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Button(
+            frame,
+            text="Side View",
+            command=self._view_side
+        ).pack(fill=tk.X)
+
+        ttk.Button(
+            frame,
+            text="Top View",
+            command=self._view_top
+        ).pack(fill=tk.X, pady=2)
+
+    def _build_export_controls(self, parent):
+        frame = self._section(parent, "Import / Export")
+
+        ttk.Button(
+            frame,
+            text="Import OBJ",
+            command=self._import_obj
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Button(
+            frame,
+            text="Export OBJ",
+            command=self._export_obj
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Button(
+            frame,
+            text="Import primitives_processed",
+            command=self._import_primitives
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Separator(frame).pack(fill=tk.X, pady=5)
+
+        ttk.Button(
+            frame,
+            text="Export BW Pack",
+            command=self._export_bw_pack
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Button(
+            frame,
+            text="Export BW/Core Pack",
+            command=self._export_bw_core_pack
+        ).pack(fill=tk.X, pady=2)
+
+    def _build_dds_controls(self, parent):
+        frame = self._section(parent, "Texture DDS")
+
+        ttk.Button(
+            frame,
+            text="Load DDS",
+            command=self._load_dds
+        ).pack(fill=tk.X, pady=2)
+
+        ttk.Button(
+            frame,
+            text="Export DDS",
+            command=self._export_dds
+        ).pack(fill=tk.X, pady=2)
+
+        self.dds_info = ttk.Label(
+            frame,
+            text="No DDS loaded",
+            wraplength=250
+        )
+
+        self.dds_info.pack(fill=tk.X, pady=3)
+
+    # --------------------------------------------------------
+    # Viewport
+    # --------------------------------------------------------
+
+    def _build_viewport(self, parent):
+        toolbar = ttk.Frame(parent)
+        toolbar.pack(fill=tk.X)
+
+        ttk.Label(
+            toolbar,
+            text="3D Preview"
+        ).pack(side=tk.LEFT, padx=5)
+
+        self.viewport_status = ttk.Label(
+            toolbar,
+            text="Waiting for model"
+        )
+
+        self.viewport_status.pack(side=tk.RIGHT, padx=5)
+
+        if OPENGL_AVAILABLE:
+            try:
+                self.viewport = BigWorldViewport(
+                    parent,
+                    width=640,
+                    height=480
+                )
+
+                self.viewport.pack(
+                    fill=tk.BOTH,
+                    expand=True,
+                    pady=5
+                )
+
+            except Exception as error:
+                self.viewport = None
+
+                ttk.Label(
+                    parent,
+                    text="OpenGL initialization failed: %s" % error
+                ).pack(fill=tk.BOTH, expand=True)
+
+        else:
+            self.viewport = None
+
+            ttk.Label(
+                parent,
+                text=(
+                    "3D preview is unavailable.\n\n"
+                    "Install PyOpenGL and pyopengltk."
+                ),
+                justify=tk.CENTER
+            ).pack(fill=tk.BOTH, expand=True)
+
+        self.model_info = ttk.Label(
+            parent,
+            text="No model",
+            justify=tk.LEFT
+        )
+
+        self.model_info.pack(fill=tk.X, pady=5)
+
+    # --------------------------------------------------------
+    # Geometry operations
+    # --------------------------------------------------------
+
+    def _collect_geometry_values(self):
+        values = {}
+
+        for name in (
+            "width",
+            "height",
+            "depth",
+            "radius",
+            "top_radius",
+            "segments",
+            "rings",
+            "sides"
+        ):
+            values[name] = self._get_value(name)
+
+        return values
+
+    def _create_initial_mesh(self):
+        self._update_geometry()
+
+    def _update_geometry(self):
+        try:
+            kind = self.geometry_type.get()
+            values = self._collect_geometry_values()
+
+            mesh = create_geometry(kind, values)
+            self.source_mesh = clone_mesh(mesh)
+            self._rebuild_mesh_from_source()
+            mesh = self.mesh
+
+            if self.viewport is not None:
+                self.viewport.set_mesh(mesh)
+
+            self._update_dimension_labels()
+            self._update_model_info()
+
+        except Exception as error:
+            messagebox.showerror(
+                "Geometry error",
+                str(error),
+                parent=self
+            )
+
+    def _apply_origin(self):
+        if self.source_mesh is None:
+            return
+
+        try:
+            self._rebuild_mesh_from_source()
+            if self.viewport is not None:
+                self.viewport.set_mesh(self.mesh, auto_center=False)
+            self._update_model_info()
+        except Exception as error:
+            messagebox.showerror(
+                "Origin error",
+                str(error),
+                parent=self
+            )
+
+    def _rebuild_mesh_from_source(self):
+        if self.source_mesh is None:
+            self.mesh = None
+            return
+        base = apply_mesh_origin(clone_mesh(self.source_mesh), self.origin_var.get())
+        self.mesh = transform_mesh(
+            base,
+            offset_x=self._get_value("pos_x"),
+            offset_y=self._get_value("pos_y"),
+            offset_z=self._get_value("pos_z")
+        )
+        if self.viewport is not None:
+            self.viewport.set_mesh(self.mesh, auto_center=False)
+
+    def _apply_position(self):
+        if self.source_mesh is None:
+            return
+        self._rebuild_mesh_from_source()
+        self._update_model_info()
+
+    def _center_model(self):
+        if self.source_mesh is None:
+            return
+        # Center means selected Origin at world (0, 0, 0), not geometric Y centre.
+        self._set_value("pos_x", 0.0)
+        self._set_value("pos_y", 0.0)
+        self._set_value("pos_z", 0.0)
+        self._rebuild_mesh_from_source()
+        self._update_model_info()
+
+    def _update_model_info(self):
+        if self.mesh is None:
+            self.model_info.configure(text="No model")
+            return
+
+        dimensions = self.mesh.dimensions()
+        minimum, maximum = self.mesh.bounds()
+
+        text = (
+            "Object: %s | Vertices: %d | Triangles: %d\n"
+            "Dimensions: X %.3f m | Y %.3f m | Z %.3f m\n"
+            "Bounds: Min (%.3f, %.3f, %.3f) | "
+            "Max (%.3f, %.3f, %.3f)"
+        ) % (
+            self.mesh.name,
+            self.mesh.vertex_count(),
+            self.mesh.triangle_count(),
+            dimensions[0],
+            dimensions[1],
+            dimensions[2],
+            minimum[0],
+            minimum[1],
+            minimum[2],
+            maximum[0],
+            maximum[1],
+            maximum[2]
+        )
+
+        self.model_info.configure(text=text)
+
+        if self.viewport is not None:
+            self.viewport_status.configure(
+                text="%d vertices / %d triangles" %
+                (
+                    self.mesh.vertex_count(),
+                    self.mesh.triangle_count()
+                )
+            )
+
+    # --------------------------------------------------------
+    # Display operations
+    # --------------------------------------------------------
+
+    def _validate_geometry(self):
+        if self.mesh is None:
+            return
+        report = validate_mesh_geometry(self.mesh, repair_winding=False)
+        message = (
+            "Vertices: %(vertices)d\nTriangles: %(triangles)d\n"
+            "Invalid indices: %(invalid_indices)d\n"
+            "Degenerate faces: %(degenerate_faces)d\n"
+            "Non-finite vertices: %(non_finite_vertices)d\n\n"
+            "Valid: %(valid)s"
+        ) % report
+        if report["valid"]:
+            messagebox.showinfo("Geometry validation", message, parent=self)
+        else:
+            messagebox.showwarning("Geometry validation", message, parent=self)
+
+    def _toggle_wireframe(self):
+        if self.viewport is not None:
+            self.viewport.set_wireframe(
+                self.wireframe_var.get()
+            )
+
+    def _toggle_backface_culling(self):
+        if self.viewport is not None:
+            self.viewport.set_backface_culling(self.culling_var.get())
+
+    def _toggle_grid(self):
+        if self.viewport is not None:
+            self.viewport.set_grid(
+                self.grid_var.get()
+            )
+
+    def _toggle_axes(self):
+        if self.viewport is not None:
+            self.viewport.set_axes(
+                self.axes_var.get()
+            )
+
+    def _choose_colour(self):
+        if self.viewport is None:
+            return
+
+        result = colorchooser.askcolor(
+            title="Object colour",
+            parent=self
+        )
+
+        if not result or not result[0]:
+            return
+
+        rgb = result[0]
+
+        self._apply_rgb_colour(
+            int(round(rgb[0])), int(round(rgb[1])), int(round(rgb[2]))
+        )
+
+    def _apply_alpha(self):
+        if self.viewport is not None:
+            self.viewport.set_alpha(self._get_value("alpha", 1.0))
+
+    def _apply_rgb_colour(self, red, green, blue):
+        colour = "#%02X%02X%02X" % (red, green, blue)
+        self.rgb_var.set("%d, %d, %d" % (red, green, blue))
+        self.hex_var.set(colour)
+        self.colour_swatch.configure(background=colour)
+        if self.viewport is not None:
+            self.viewport.set_color((
+                red / 255.0, green / 255.0, blue / 255.0
+            ))
+
+    def _rgb_entry_changed(self, event=None):
+        try:
+            raw = self.rgb_var.get().strip().lower()
+            if raw.startswith("rgb(") and raw.endswith(")"):
+                raw = raw[4:-1]
+            values = [int(part.strip()) for part in raw.split(",")]
+            if len(values) != 3 or any(v < 0 or v > 255 for v in values):
+                raise ValueError("RGB values must be between 0 and 255.")
+            self._apply_rgb_colour(values[0], values[1], values[2])
+        except Exception:
+            self.bell()
+
+    def _hex_entry_changed(self, event=None):
+        try:
+            raw = self.hex_var.get().strip().lstrip("#")
+            if len(raw) != 6:
+                raise ValueError("HEX must contain six digits.")
+            int(raw, 16)
+            self._apply_rgb_colour(
+                int(raw[0:2], 16), int(raw[2:4], 16), int(raw[4:6], 16)
+            )
+        except Exception:
+            self.bell()
+
+    def _rotate_model(self, axis, degrees):
+        if self.viewport is not None:
+            self.viewport.rotate_model(axis, degrees)
+
+    def _reset_camera(self):
+        if self.viewport is not None:
+            self.viewport.reset_camera()
+
+    def _fit_model(self):
+        if self.viewport is not None:
+            self.viewport.fit_mesh()
+
+    def _view_front(self):
+        if self.viewport is not None:
+            self.viewport.view_front()
+
+    def _view_side(self):
+        if self.viewport is not None:
+            self.viewport.view_side()
+
+    def _view_top(self):
+        if self.viewport is not None:
+            self.viewport.view_top()
+
+    # --------------------------------------------------------
+    # OBJ operations
+    # --------------------------------------------------------
+
+    def _import_obj(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Import OBJ",
+            filetypes=[
+                ("Wavefront OBJ", "*.obj"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            self.source_mesh = clone_mesh(import_obj(path))
+            self._rebuild_mesh_from_source()
+
+            if self.viewport is not None:
+                self.viewport.set_mesh(self.mesh, auto_center=False)
+
+            self._update_model_info()
+
+            messagebox.showinfo(
+                "OBJ Import",
+                "OBJ model imported successfully.",
+                parent=self
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "OBJ Import Error",
+                str(error),
+                parent=self
+            )
+
+    def _mesh_with_model_rotation(self):
+        if self.mesh is None or self.viewport is None:
+            return self.mesh
+        rx = self.viewport.model_rotation_x % 360.0
+        ry = self.viewport.model_rotation_y % 360.0
+        if abs(rx) < 0.000001 and abs(ry) < 0.000001:
+            return self.mesh
+        cx, cy, cz = self.mesh.center()
+        sx, cxr = math.sin(math.radians(rx)), math.cos(math.radians(rx))
+        sy, cyr = math.sin(math.radians(ry)), math.cos(math.radians(ry))
+        result = Mesh(self.mesh.name)
+        for vertex in self.mesh.vertices:
+            x, y, z = vertex[0] - cx, vertex[1] - cy, vertex[2] - cz
+            y, z = y * cxr - z * sx, y * sx + z * cxr
+            x, z = x * cyr + z * sy, -x * sy + z * cyr
+            result.add_vertex(x + cx, y + cy, z + cz)
+        for face in self.mesh.faces:
+            result.add_face(face[0], face[1], face[2])
+        result.uvs = list(getattr(self.mesh, "uvs", []))
+        result.face_uvs = list(getattr(self.mesh, "face_uvs", []))
+        result.face_normal_indices = list(getattr(self.mesh, "face_normal_indices", []))
+        result.materials = dict(getattr(self.mesh, "materials", {}))
+        result.face_materials = list(getattr(self.mesh, "face_materials", []))
+        result.face_groups = list(getattr(self.mesh, "face_groups", []))
+        result.face_smoothing = list(getattr(self.mesh, "face_smoothing", []))
+        result.obj_normals = []
+        for normal in getattr(self.mesh, "obj_normals", []):
+            nx, ny, nz = normal
+            ny, nz = ny * cxr - nz * sx, ny * sx + nz * cxr
+            nx, nz = nx * cyr + nz * sy, -nx * sy + nz * cyr
+            result.obj_normals.append((nx, ny, nz))
+        result.calculate_normals()
+        return result
+
+    def _export_obj(self):
+        if self.mesh is None:
+            messagebox.showwarning(
+                "Export OBJ",
+                "There is no model to export.",
+                parent=self
+            )
+            return
+
+        path = filedialog.asksaveasfilename(
+            parent=self,
+            title="Export OBJ",
+            defaultextension=".obj",
+            filetypes=[
+                ("Wavefront OBJ", "*.obj")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            export_obj(self._mesh_with_model_rotation(), path)
+
+            messagebox.showinfo(
+                "Export OBJ",
+                "OBJ file saved:\n%s" % path,
+                parent=self
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Export OBJ Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # BigWorld primitive import
+    # --------------------------------------------------------
+
+    def _import_primitives(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Import BigWorld primitives",
+            filetypes=[
+                ("BigWorld primitives", "*.primitives *.primitives_processed"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            info = load_primitive_file(path)
+
+            messagebox.showinfo(
+                "Primitive file",
+                (
+                    "Header recognized.\n\n"
+                    "Version: %d\n"
+                    "File size: %d bytes\n\n"
+                    "This version validates the header only. "
+                    "It does not yet reconstruct mesh buffers."
+                ) % (
+                    info["version"],
+                    info["size"]
+                ),
+                parent=self
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Primitive Import Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # DDS operations
+    # --------------------------------------------------------
+
+    def _load_dds(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Load DDS texture",
+            filetypes=[
+                ("DDS textures", "*.dds"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            texture = DDSFile(path)
+            texture.load()
+
+            self.source_dds = texture
+            self.source_path = path
+
+            self.dds_info.configure(
+                text=(
+                    "%s\n"
+                    "%d x %d\n"
+                    "Format: %s\n"
+                    "Mipmaps: %d"
+                ) % (
+                    os.path.basename(path),
+                    texture.width,
+                    texture.height,
+                    texture.format_name(),
+                    texture.mipmap_count
+                )
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "DDS Load Error",
+                str(error),
+                parent=self
+            )
+
+    def _export_dds(self):
+        if self.source_dds is None:
+            messagebox.showwarning(
+                "Export DDS",
+                "Load a DDS texture first.",
+                parent=self
+            )
+            return
+
+        path = filedialog.asksaveasfilename(
+            parent=self,
+            title="Export DDS",
+            defaultextension=".dds",
+            filetypes=[
+                ("DDS texture", "*.dds")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            self.source_dds.save_copy(path)
+
+            messagebox.showinfo(
+                "Export DDS",
+                "DDS texture copied:\n%s" % path,
+                parent=self
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "DDS Export Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # BigWorld export placeholders
+    # --------------------------------------------------------
+
+    def _export_bw_pack(self):
+        messagebox.showwarning(
+            "BW Pack",
+            (
+                "BigWorld Pack export is not implemented yet.\n\n"
+                "A valid pack must generate compatible:\n"
+                ".model\n"
+                ".visual\n"
+                ".primitives\n\n"
+                "This button does not create fake files."
+            ),
+            parent=self
+        )
+
+    def _export_bw_core_pack(self):
+        messagebox.showwarning(
+            "BW/Core Pack",
+            (
+                "BigWorld/Core Pack export is not implemented yet.\n\n"
+                "A valid Core pack must generate compatible:\n"
+                ".model\n"
+                ".visual_processed\n"
+                ".primitives_processed\n\n"
+                "This button does not create fake files."
+            ),
+            parent=self
+        )
+
+
+# ============================================================
+# Main text editor
+# ============================================================
+
+class BigWorldTextEditor(tk.Tk):
+
+    def __init__(self):
+        tk.Tk.__init__(self)
+
+        self.title(APP_TITLE)
+        self.geometry("1100x750")
+        self.minsize(700, 500)
+
+        self.current_file = None
+        self.modified = False
+
+        self._build_ui()
+
+        self.protocol(
+            "WM_DELETE_WINDOW",
+            self._on_close
+        )
+
+    def _build_ui(self):
+        toolbar = ttk.Frame(self)
+        toolbar.pack(fill=tk.X, padx=5, pady=5)
+
+        buttons = [
+            ("Open", self.open_file),
+            ("Save", self.save_file),
+            ("Save As", self.save_file_as),
+            ("Decode PackedSection", self.decode_packed),
+            ("Export primitives OBJ", self.export_primitives_obj),
+            ("3D Model Editor", self.open_model_editor)
+        ]
+
+        for label, callback in buttons:
+            ttk.Button(
+                toolbar,
+                text=label,
+                command=callback
+            ).pack(side=tk.LEFT, padx=2)
+
+        self.status = tk.StringVar()
+        self.status.set("Ready")
+
+        status_bar = ttk.Label(
+            self,
+            textvariable=self.status,
+            relief=tk.SUNKEN,
+            anchor=tk.W
+        )
+
+        status_bar.pack(
+            side=tk.BOTTOM,
+            fill=tk.X
+        )
+
+        self.text = tk.Text(
+            self,
+            wrap=tk.NONE,
+            undo=True,
+            font=("Consolas", 10)
+        )
+
+        y_scroll = ttk.Scrollbar(
+            self,
+            orient=tk.VERTICAL,
+            command=self.text.yview
+        )
+
+        x_scroll = ttk.Scrollbar(
+            self,
+            orient=tk.HORIZONTAL,
+            command=self.text.xview
+        )
+
+        self.text.configure(
+            yscrollcommand=y_scroll.set,
+            xscrollcommand=x_scroll.set
+        )
+
+        self.text.pack(
+            side=tk.LEFT,
+            fill=tk.BOTH,
+            expand=True
+        )
+
+        y_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        x_scroll.pack(side=tk.BOTTOM, fill=tk.X)
+
+        self.text.bind(
+            "<<Modified>>",
+            self._on_modified
+        )
+
+    def _on_modified(self, event=None):
+        if self.text.edit_modified():
+            self.modified = True
+            self.text.edit_modified(False)
+            self._update_title()
+
+    def _update_title(self):
+        name = self.current_file or "Untitled"
+
+        suffix = "*" if self.modified else ""
+
+        self.title(
+            "%s - %s%s" %
+            (APP_TITLE, name, suffix)
+        )
+
+    def _read_text_file(self, path):
+        handle = open(path, "rb")
+
+        try:
+            data = handle.read()
+        finally:
+            handle.close()
+
+        try:
+            return data.decode("utf-8")
+        except Exception:
+            try:
+                return data.decode("cp1251")
+            except Exception:
+                return data.decode("latin-1")
+
+    def _write_text_file(self, path, content):
+        if sys.version_info[0] >= 3:
+            data = content.encode("utf-8")
+        else:
+            data = content.encode("utf-8")
+
+        handle = open(path, "wb")
+
+        try:
+            handle.write(data)
+        finally:
+            handle.close()
+
+    def open_file(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Open file",
+            filetypes=[
+                ("Text and BigWorld files",
+                 "*.xml *.model *.visual *.py *.txt *.visual_processed"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            content = self._read_text_file(path)
+
+            self.text.delete("1.0", tk.END)
+            self.text.insert("1.0", content)
+
+            self.current_file = path
+            self.modified = False
+
+            self.text.edit_modified(False)
+            self._update_title()
+
+            self.status.set(
+                "Opened: %s" % path
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Open Error",
+                str(error),
+                parent=self
+            )
+
+    def save_file(self):
+        if not self.current_file:
+            return self.save_file_as()
+
+        try:
+            content = self.text.get("1.0", "end-1c")
+
+            self._write_text_file(
+                self.current_file,
+                content
+            )
+
+            self.modified = False
+            self._update_title()
+
+            self.status.set(
+                "Saved: %s" % self.current_file
+            )
+
+            return True
+
+        except Exception as error:
+            messagebox.showerror(
+                "Save Error",
+                str(error),
+                parent=self
+            )
+
+            return False
+
+    def save_file_as(self):
+        path = filedialog.asksaveasfilename(
+            parent=self,
+            title="Save file",
+            defaultextension=".xml",
+            filetypes=[
+                ("XML files", "*.xml"),
+                ("Text files", "*.txt"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return False
+
+        old_path = self.current_file
+        self.current_file = path
+
+        if self.save_file():
+            return True
+
+        self.current_file = old_path
+        return False
+
+    # --------------------------------------------------------
+    # PackedSection decoder
+    # --------------------------------------------------------
+
+    def decode_packed(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Decode PackedSection",
+            filetypes=[
+                ("BigWorld files", "*.xml *.model *.visual *.packed"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            info = decode_packed_section(path)
+            xml_text = packed_section_to_xml(info)
+
+            self.text.delete("1.0", tk.END)
+            self.text.insert("1.0", xml_text)
+
+            self.current_file = None
+            self.modified = True
+            self._update_title()
+
+            self.status.set(
+                "Decoded PackedSection: %s" % path
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "PackedSection Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # Primitive OBJ export placeholder
+    # --------------------------------------------------------
+
+    def export_primitives_obj(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Select primitives file",
+            filetypes=[
+                ("BigWorld primitives",
+                 "*.primitives *.primitives_processed"),
+                ("All files", "*.*")
+            ]
+        )
+
+        if not path:
+            return
+
+        try:
+            info = load_primitive_file(path)
+
+            messagebox.showinfo(
+                "Primitive file",
+                (
+                    "Primitive header is valid.\n\n"
+                    "Version: %d\n"
+                    "Size: %d bytes\n\n"
+                    "Mesh-buffer extraction is not implemented "
+                    "in this build, so OBJ was not generated."
+                ) % (
+                    info["version"],
+                    info["size"]
+                ),
+                parent=self
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Primitive Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # Model editor
+    # --------------------------------------------------------
+
+    def open_model_editor(self):
+        try:
+            BigWorldModelEditorWindow(self)
+
+        except Exception as error:
+            messagebox.showerror(
+                "3D Editor Error",
+                str(error),
+                parent=self
+            )
+
+    # --------------------------------------------------------
+    # Closing
+    # --------------------------------------------------------
+
+    def _on_close(self):
+        if self.modified:
+            answer = messagebox.askyesnocancel(
+                "Unsaved changes",
+                "Save changes before closing?",
+                parent=self
+            )
+
+            if answer is None:
+                return
+
+            if answer:
+                if not self.save_file():
+                    return
+
+        self.destroy()
+
+
+# ============================================================
+# Application entry point
+# ============================================================
+
+def main():
+    # Create TEMP beside this script when missing. Existing contents are never touched.
+    temp_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "TEMP")
+    if not os.path.isdir(temp_dir):
+        try:
+            os.makedirs(temp_dir)
+        except OSError:
+            if not os.path.isdir(temp_dir):
+                raise
+
+    app = BigWorldTextEditor()
+    app.mainloop()
+
+
+if __name__ == "__main__":
+    main()
