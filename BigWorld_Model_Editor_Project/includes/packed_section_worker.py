@@ -50,7 +50,7 @@ def _decode_value(value_type, raw):
     if value_type == TYPE_BOOL:
         if len(raw) not in (0, 1):
             raise ResourceDecodeError("Invalid PackedSection boolean size")
-        return "true" if raw and raw[:1] != b"\\x00" else "false"
+        return "true" if raw and raw[:1] != b"\x00" else "false"
     if value_type == TYPE_BLOB:
         import base64
         return base64.b64encode(raw).decode("ascii")
