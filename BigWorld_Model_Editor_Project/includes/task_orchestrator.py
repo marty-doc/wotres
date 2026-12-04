@@ -76,11 +76,42 @@ class TaskOrchestrator(object):
     def is_alive(self):
         return self._manager.is_alive()
 
+    def is_idle(self):
+        """True only after queued work and all worker threads have finished."""
+        if not self._tasks.empty():
+            return False
+        for thread in list(self._active.values()):
+            if thread.is_alive():
+                return False
+        return self._events.empty() and self._critical_events.empty()
+
     def _manager_guard(self):
         try:
             self._manager_loop()
         except BaseException:
             self._emit_fatal("Unhandled exception in orchestrator manager")
+            self._cancel_queued_after_fatal()
+
+    def _cancel_queued_after_fatal(self):
+        """Return queued tasks as cancelled if the manager itself has failed."""
+        while True:
+            try:
+                task = self._tasks.get_nowait()
+            except Queue.Empty:
+                break
+            self._events.put({
+                "event": "TASK_RESULT",
+                "task_id": task.get("task_id"),
+                "operation": task.get("operation"),
+                "result": {
+                    "status": "CANCELLED",
+                    "operation": task.get("operation"),
+                    "source_file": task.get("source_path"),
+                    "error_code": "ORCHESTRATOR_FAILED",
+                    "message": "Task was not started because the orchestrator failed",
+                    "warnings": []
+                }
+            })
 
     def _manager_loop(self):
         while not self._stop_event.is_set():
