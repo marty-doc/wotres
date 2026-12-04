@@ -96,7 +96,7 @@ def setup_logging(temp_dir):
 
     LOGGER.info("=" * 72)
     LOGGER.info("Запуск %s", APP_TITLE)
-    LOGGER.info("Python: %s", sys.version.replace("\\n", " "))
+    LOGGER.info("Python: %s", sys.version.replace("\n", " "))
     LOGGER.info("Файл журнала: %s", log_path)
     return log_path
 
@@ -1454,7 +1454,7 @@ class BigWorldViewport(OpenGLFrame):
                 self._draw_mesh(self.mesh)
 
         except Exception:
-            traceback.print_exc()
+            LOGGER.exception("Ошибка выполнения OpenGL")
 
     def _draw_grid(self):
         glPushAttrib(GL_ALL_ATTRIB_BITS)
