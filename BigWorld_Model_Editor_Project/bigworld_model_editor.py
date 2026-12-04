@@ -1805,8 +1805,14 @@ GUI_FONT_SIZE = 12
 
 
 def configure_gui_fonts(root):
-    # Задаём общий размер шрифта, сохраняя стандартную тему Tk/ttk.
+    # Единый шрифт для обычных Tk-виджетов и ttk без изменения темы и цветов.
     root.option_add("*Font", "{Lucida Console} 12")
+    try:
+        ttk.Style(root).configure(
+            ".", font=("Lucida Console", 12)
+        )
+    except Exception:
+        pass
 
 class BigWorldModelEditorWindow(tk.Toplevel):
 
@@ -3005,7 +3011,7 @@ class BigWorldTextEditor(tk.Tk):
             self,
             wrap=tk.NONE,
             undo=True,
-            font=("Lucida Console", 14)
+            font=("Lucida Console", 12)
         )
 
         y_scroll = ttk.Scrollbar(
