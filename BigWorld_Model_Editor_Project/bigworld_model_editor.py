@@ -2018,18 +2018,47 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.current_source_file = None
 
         self.variables = {}
+        self.orchestrator = None
+        self._pending_model_open = None
+        self._orchestrator_poll_id = None
 
         self._build_ui()
         self.protocol("WM_DELETE_WINDOW", self._on_editor_close)
 
+        # Фоновый диспетчер не выполняет файловые операции в потоке Tk.
+        try:
+            from includes.task_orchestrator import TaskOrchestrator
+            self.orchestrator = TaskOrchestrator(max_workers=4)
+            self._orchestrator_poll_id = self.after(
+                100, self._poll_orchestrator_events
+            )
+        except Exception:
+            LOGGER.exception("Failed to start task orchestrator")
+            messagebox.showerror(
+                "Background Processing",
+                "Task orchestrator could not be started. See TEMP/editor.log.",
+                parent=self
+            )
+
         self._create_initial_mesh()
 
     def _on_editor_close(self):
+        # Остановка оркестратора не должна блокировать закрытие окна.
+        try:
+            if self.orchestrator is not None:
+                self.orchestrator.shutdown(wait=False)
+        except Exception:
+            LOGGER.exception("Failed to request orchestrator shutdown")
+        try:
+            if self._orchestrator_poll_id is not None:
+                self.after_cancel(self._orchestrator_poll_id)
+        except Exception:
+            pass
         try:
             if self.viewport is not None:
                 self.viewport.cleanup()
         except Exception:
-            pass
+            LOGGER.exception("Viewport cleanup failed")
         self.destroy()
         try:
             if self.master is not None and self.master.winfo_exists():
@@ -3026,42 +3055,176 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         return project_dir, staged_entry
 
     def _decode_project_entry(self, project_dir, staged_entry):
-        """Decode the selected .model into Decoded without changing Original."""
+        """Queue decoding; the GUI thread never decodes resources itself."""
         if os.path.splitext(staged_entry)[1].lower() != ".model":
-            return {"status": "unsupported"}
-
-        try:
-            from includes import packed_section_worker
-        except Exception as error:
-            raise RuntimeError("PackedSection worker could not be loaded: %s" % error)
-
+            return {"status": "UNSUPPORTED"}
+        if self.orchestrator is None or not self.orchestrator.is_alive():
+            raise RuntimeError("Task orchestrator is not available")
         decoded_path = os.path.join(
             project_dir, "Decoded",
             os.path.basename(staged_entry) + ".xml"
         )
-        result = packed_section_worker.decode_file(staged_entry, decoded_path)
-        manifest_path = os.path.join(project_dir, "project_manifest.json")
-        handle = open(manifest_path, "rb")
-        try:
-            manifest = json.loads(handle.read().decode("utf-8"))
-        finally:
-            handle.close()
+        task_id = self.orchestrator.submit({
+            "operation": "DECODE",
+            "source_path": staged_entry,
+            "destination_path": decoded_path
+        })
+        self._pending_model_open = {
+            "project_dir": project_dir,
+            "source_path": staged_entry,
+            "original_path": None,
+            "decoded_path": decoded_path,
+            "task_id": task_id
+        }
+        return {"status": "QUEUED", "task_id": task_id, "path": decoded_path}
 
+    def _write_decode_manifest(self, pending, result):
+        manifest_path = os.path.join(
+            pending["project_dir"], "project_manifest.json"
+        )
+        with open(manifest_path, "rb") as handle:
+            manifest = json.loads(handle.read().decode("utf-8"))
         for resource in manifest.get("staged_resources", []):
-            if resource.get("working_copy") == staged_entry:
-                resource["decode_status"] = "success"
-                resource["decoded_file"] = decoded_path
-                resource["decoded_format"] = result.get("format")
-                resource["decoded_size"] = result.get("decoded_size")
+            if resource.get("working_copy") == pending["source_path"]:
+                resource["decode_status"] = (
+                    "success" if result.get("status") == "SUCCESS" else "error"
+                )
+                if result.get("status") == "SUCCESS":
+                    resource["decoded_file"] = pending["decoded_path"]
+                    details = result.get("details") or {}
+                    resource["decoded_format"] = details.get("format")
+                    resource["decoded_size"] = details.get("decoded_size")
+                else:
+                    resource["decode_error"] = result.get("message")
                 break
-        manifest["decode_status"] = "success"
+        manifest["decode_status"] = (
+            "success" if result.get("status") == "SUCCESS" else "error"
+        )
         manifest["dependency_scan_status"] = "not_started"
-        handle = open(manifest_path, "wb")
+        temporary_manifest = manifest_path + ".tmp"
+        with open(temporary_manifest, "wb") as handle:
+            handle.write(json.dumps(
+                manifest, indent=4, sort_keys=True
+            ).encode("utf-8"))
+        if os.path.exists(manifest_path):
+            os.remove(manifest_path)
+        os.rename(temporary_manifest, manifest_path)
+
+    def _log_worker_result(self, result):
+        status = result.get("status", "ERROR")
+        operation = result.get("operation", "UNKNOWN")
+        source_file = result.get("source_file", "<unknown>")
+        if status == "SUCCESS":
+            LOGGER.info(
+                "Worker %s succeeded for %s: %s",
+                operation, source_file, result.get("message", "")
+            )
+        elif status == "WARNING":
+            LOGGER.warning(
+                "Worker %s warning for %s: %s",
+                operation, source_file, result.get("message", "")
+            )
+        else:
+            LOGGER.error(
+                "Worker %s %s for %s | code=%s | type=%s | message=%s\n%s",
+                operation, status, source_file,
+                result.get("error_code"), result.get("error_type"),
+                result.get("message"), result.get("traceback") or result.get("details") or ""
+            )
+
+    def _poll_orchestrator_events(self):
+        """Read background events on the Tk main thread and own all logging."""
         try:
-            handle.write(json.dumps(manifest, indent=4, sort_keys=True).encode("utf-8"))
-        finally:
-            handle.close()
-        return {"status": "success", "path": decoded_path, "details": result}
+            if self.orchestrator is None:
+                return
+            events = self.orchestrator.get_events()
+            for event in events:
+                event_type = event.get("event")
+                if event_type == "TASK_QUEUED":
+                    LOGGER.info(
+                        "Task queued: %s (%s)",
+                        event.get("task_id"), event.get("operation")
+                    )
+                elif event_type == "TASK_STARTED":
+                    LOGGER.info(
+                        "Task started: %s (%s)",
+                        event.get("task_id"), event.get("operation")
+                    )
+                    if self._pending_model_open and self._pending_model_open.get("task_id") == event.get("task_id"):
+                        self.viewport_status.configure(text="Decoding model resource...")
+                elif event_type == "TASK_RESULT":
+                    result = event.get("result") or {}
+                    self._log_worker_result(result)
+                    pending = self._pending_model_open
+                    if pending and pending.get("task_id") == event.get("task_id"):
+                        try:
+                            self._write_decode_manifest(pending, result)
+                        except Exception:
+                            LOGGER.exception("Failed to update project manifest")
+                        if result.get("status") == "SUCCESS":
+                            self.current_project = pending["project_dir"]
+                            self.current_source_file = pending.get("original_path")
+                            self.source_path = pending["source_path"]
+                            self.mesh = None
+                            self.source_mesh = None
+                            if self.viewport is not None:
+                                self.viewport.set_mesh(None)
+                            self._update_model_info()
+                            self.viewport_status.configure(text="BigWorld resource decoded")
+                            messagebox.showinfo(
+                                "BigWorld Model",
+                                "Temporary project created and selected .model decoded.\n\n"
+                                "Project:\n%s\n\nDecoded file:\n%s\n\n"
+                                "Dependency discovery and geometry loading are not implemented yet."
+                                % (pending["project_dir"], pending["decoded_path"]),
+                                parent=self
+                            )
+                        else:
+                            self.viewport_status.configure(text="Model decoding failed")
+                            messagebox.showerror(
+                                "Model Processing Error",
+                                "The selected resource could not be decoded.\n\n"
+                                "File: %s\nStatus: %s\nCode: %s\nError: %s\n\n"
+                                "Full details were written to TEMP/editor.log."
+                                % (
+                                    result.get("source_file"),
+                                    result.get("status"),
+                                    result.get("error_code"),
+                                    result.get("message")
+                                ),
+                                parent=self
+                            )
+                        self._pending_model_open = None
+                elif event_type == "ORCHESTRATOR_FATAL":
+                    LOGGER.critical(
+                        "Orchestrator fatal error | %s | %s\n%s",
+                        event.get("error_type"),
+                        event.get("message"),
+                        event.get("traceback", "")
+                    )
+                    self.viewport_status.configure(text="Background manager failed")
+                    messagebox.showerror(
+                        "Background Processing Failure",
+                        "The task orchestrator encountered an internal error.\n"
+                        "The editor will remain open. See TEMP/editor.log.",
+                        parent=self
+                    )
+            if not self.orchestrator.is_alive():
+                LOGGER.critical(
+                    "Task orchestrator thread stopped unexpectedly"
+                )
+                self.viewport_status.configure(text="Background manager stopped")
+                self.orchestrator = None
+                return
+        except Exception:
+            LOGGER.exception("Error while receiving orchestrator events")
+        try:
+            if self.winfo_exists():
+                self._orchestrator_poll_id = self.after(
+                    100, self._poll_orchestrator_events
+                )
+        except Exception:
+            LOGGER.exception("Could not reschedule orchestrator event polling")
 
     def _open_model_file(self):
         """Open a BigWorld .model asset or import an auxiliary OBJ file."""
@@ -3094,32 +3257,21 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             project_dir, staged_entry = self._create_working_project(
                 path, "bigworld"
             )
-            decode_result = self._decode_project_entry(project_dir, staged_entry)
-            self.current_project = project_dir
-            self.current_source_file = path
-            self.source_path = staged_entry
-            self.mesh = None
-            self.source_mesh = None
-            if self.viewport is not None:
-                self.viewport.set_mesh(None)
-            self._update_model_info()
-            self.viewport_status.configure(text="BigWorld project staged")
-            messagebox.showinfo(
-                "BigWorld Model",
-                "A temporary working project was created.\n\n"
-                "Source files were copied without modifying the originals.\n"
-                "Project:\n%s\n\n"
-                "Decoded .model: %s\n\n"
-                "Dependency discovery and full BigWorld geometry loading "
-                "are the next implementation steps." % (
-                    decode_result.get("status"), project_dir
-                ),
-                parent=self
+            queued = self._decode_project_entry(project_dir, staged_entry)
+            self._pending_model_open["original_path"] = path
+            self.viewport_status.configure(
+                text="Queued model decoding: %s" % queued.get("task_id")
+            )
+            LOGGER.info(
+                "Model open queued: %s | project: %s | task: %s",
+                path, project_dir, queued.get("task_id")
             )
         except Exception as error:
-            LOGGER.exception("Failed to create BigWorld working project")
+            LOGGER.exception("Failed to queue BigWorld model processing")
             messagebox.showerror(
-                "Open Model Error", str(error), parent=self
+                "Open Model Error",
+                "%s\n\nSee TEMP/editor.log for details." % error,
+                parent=self
             )
 
     # --------------------------------------------------------
