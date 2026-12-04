@@ -1817,6 +1817,11 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         except Exception:
             pass
         self.destroy()
+        try:
+            if self.master is not None and self.master.winfo_exists():
+                self.master.destroy()
+        except Exception:
+            pass
 
     # --------------------------------------------------------
     # UI helpers
@@ -1839,6 +1844,25 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             self.variables[name].set(str(value))
 
     def _build_ui(self):
+        # Main command bar: keep the primary file actions in one row.
+        main_toolbar = ttk.Frame(self)
+        main_toolbar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 2))
+
+        ttk.Button(
+            main_toolbar, text="Open", command=self._import_obj
+        ).pack(side=tk.LEFT, padx=(0, 4))
+        ttk.Button(
+            main_toolbar, text="Save", command=self._export_obj
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Button(
+            main_toolbar, text="Convert", command=self._export_bw_pack
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Button(
+            main_toolbar, text="DDS", command=self._load_dds
+        ).pack(side=tk.LEFT, padx=4)
+
+        ttk.Separator(self).pack(side=tk.TOP, fill=tk.X, padx=6, pady=(2, 0))
+
         # A fixed-width control column and a stretchable viewport column.
         # Grid prevents the OpenGL widget from stealing space from controls.
         root = ttk.Frame(self)
@@ -3262,7 +3286,11 @@ def main():
             if not os.path.isdir(temp_dir):
                 raise
 
-    app = BigWorldTextEditor()
+    # The 3D editor is now the application's primary window.
+    # Keep a hidden Tk root only as the owner of the editor Toplevel.
+    root = tk.Tk()
+    root.withdraw()
+    app = BigWorldModelEditorWindow(root)
     app.mainloop()
 
 
