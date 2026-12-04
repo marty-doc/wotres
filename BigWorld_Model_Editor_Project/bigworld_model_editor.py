@@ -1879,27 +1879,31 @@ class RoundedButton(tk.Canvas):
         self.bind("<space>", self._on_keyboard_activate)
 
     def _draw_button(self):
-        # В обычном состоянии фон прозрачный (цвет Canvas — чёрный).
-        # При наведении/нажатии рисуется только тонкая рамка с небольшим радиусом.
+        # Кнопка всегда немного отличается от серой панели: светлая заливка,
+        # тонкая рамка и тёмный текст. Наведение и нажатие усиливают подсветку.
         self.delete("all")
         width = self.button_width
         height = GUI_BUTTON_HEIGHT
-        text_color = "#f1f4f7"
-        if self._hover or self._pressed:
-            radius = 4
-            outline = "#829bb5" if self._pressed else "#657f99"
-            self.create_polygon(
-                [
-                    radius, 1, width - radius, 1,
-                    width - 1, radius, width - 1, height - radius,
-                    width - radius, height - 1, radius, height - 1,
-                    1, height - radius, 1, radius
-                ],
-                smooth=True, splinesteps=4,
-                fill="", outline=outline, width=1
-            )
-            if self._pressed:
-                text_color = "#ffffff"
+        radius = 4
+        fill = "#e2e2e2"
+        outline = "#b8b8b8"
+        text_color = "#202020"
+        if self._hover:
+            fill = "#d9e3ed"
+            outline = "#718ba5"
+        if self._pressed:
+            fill = "#cbd8e5"
+            outline = "#526f8b"
+        points = [
+            radius, 1, width - radius, 1,
+            width - 1, radius, width - 1, height - radius,
+            width - radius, height - 1, radius, height - 1,
+            1, height - radius, 1, radius
+        ]
+        self.create_polygon(
+            points, smooth=True, splinesteps=4,
+            fill=fill, outline=outline, width=1
+        )
         self.create_text(
             width / 2.0, height / 2.0,
             text=self.button_text, fill=text_color, font=self.font
