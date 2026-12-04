@@ -1282,7 +1282,7 @@ class BigWorldViewport(OpenGLFrame):
         # Таймер хранится отдельно, чтобы его можно было корректно остановить.
         self._orbiting = False
         self._orbit_after_id = None
-        self._orbit_step_degrees = 0.6
+        self._orbit_speed_degrees = 20.0
         self._orbit_interval_ms = 30
 
         OpenGLFrame.__init__(self, master, **kwargs)
@@ -1497,6 +1497,14 @@ class BigWorldViewport(OpenGLFrame):
         except Exception:
             LOGGER.exception("OpenGL operation failed")
 
+    def set_orbit_speed(self, degrees_per_second):
+        """Устанавливает скорость вращения в градусах в секунду."""
+        self._orbit_speed_degrees = clamp(
+            safe_float(degrees_per_second, 20.0),
+            10.0,
+            40.0
+        )
+
     def start_orbit(self):
         """Запускает плавное вращение камеры вокруг модели."""
         if self._orbiting:
@@ -1528,7 +1536,12 @@ class BigWorldViewport(OpenGLFrame):
 
         # Меняем угол камеры, а не геометрию модели: вращение похоже
         # на поворотную платформу и не влияет на экспорт OBJ.
-        self.rotation_y = (self.rotation_y + self._orbit_step_degrees) % 360.0
+        # Пересчитываем шаг по текущей скорости на каждом тике,
+        # поэтому ползунок действует сразу, даже во время вращения.
+        step_degrees = self._orbit_speed_degrees * (
+            float(self._orbit_interval_ms) / 1000.0
+        )
+        self.rotation_y = (self.rotation_y + step_degrees) % 360.0
         self._schedule_refresh()
         self._schedule_orbit_step()
 
@@ -2547,19 +2560,40 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             text="3D Preview"
         ).pack(side=tk.LEFT, padx=5)
 
+        self.viewport_status = ttk.Label(
+            toolbar,
+            text="Waiting for model"
+        )
+        self.viewport_status.pack(side=tk.RIGHT, padx=5)
+
+        # Горизонтальный регулятор скорости доступен и до запуска,
+        # и во время вращения; текущее значение всегда применяется сразу.
+        self.orbit_speed_var = tk.IntVar()
+        self.orbit_speed_var.set(20)
+        self.orbit_speed_label = ttk.Label(toolbar, text="20 deg/s")
+        self.orbit_speed_label.pack(side=tk.RIGHT, padx=(4, 2))
+
+        self.orbit_speed_scale = tk.Scale(
+            toolbar,
+            from_=10,
+            to=40,
+            orient=tk.HORIZONTAL,
+            resolution=1,
+            variable=self.orbit_speed_var,
+            length=115,
+            width=12,
+            showvalue=False,
+            highlightthickness=0,
+            command=self._set_orbit_speed
+        )
+        self.orbit_speed_scale.pack(side=tk.RIGHT, padx=3)
+
         self.orbit_button = ttk.Button(
             toolbar,
             text="Start Orbit",
             command=self._toggle_orbit
         )
         self.orbit_button.pack(side=tk.RIGHT, padx=5)
-
-        self.viewport_status = ttk.Label(
-            toolbar,
-            text="Waiting for model"
-        )
-
-        self.viewport_status.pack(side=tk.RIGHT, padx=5)
 
         if OPENGL_AVAILABLE:
             try:
@@ -2842,6 +2876,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         if self.viewport is not None:
             self.viewport.rotate_model(axis, degrees)
 
+    def _set_orbit_speed(self, value):
+        speed = int(round(safe_float(value, 20.0)))
+        self.orbit_speed_label.configure(text="%d deg/s" % speed)
+        if self.viewport is not None:
+            self.viewport.set_orbit_speed(speed)
+
     def _toggle_orbit(self):
         if self.viewport is None:
             return
@@ -2850,6 +2890,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             self.viewport.stop_orbit()
             self.orbit_button.configure(text="Start Orbit")
         else:
+            # Перед запуском передаём актуальное значение ползунка.
+            self._set_orbit_speed(self.orbit_speed_var.get())
             self.viewport.start_orbit()
             self.orbit_button.configure(text="Stop Orbit")
 
