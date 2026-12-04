@@ -7,7 +7,10 @@
 через отдельную очередь, которую периодически опрашивает главный поток Tk.
 """
 import threading
-import Queue
+try:
+    import Queue
+except ImportError:
+    import queue as Queue
 import time
 import traceback
 
@@ -19,6 +22,8 @@ class TaskOrchestrator(object):
         self.max_workers = max(1, int(max_workers))
         self._tasks = Queue.Queue()
         self._events = Queue.Queue()
+        # Critical failures are isolated from ordinary progress notifications.
+        self._critical_events = Queue.Queue()
         self._stop_event = threading.Event()
         self._lock = threading.Lock()
         self._active = {}
@@ -53,9 +58,15 @@ class TaskOrchestrator(object):
         return task_id
 
     def get_events(self, limit=100):
-        """Неблокирующе забрать накопившиеся события для GUI."""
+        """Return critical events first, then ordinary notifications."""
         result = []
-        for unused in range(max(1, int(limit))):
+        count = max(1, int(limit))
+        for unused in range(count):
+            try:
+                result.append(self._critical_events.get_nowait())
+            except Queue.Empty:
+                break
+        for unused in range(max(0, count - len(result))):
             try:
                 result.append(self._events.get_nowait())
             except Queue.Empty:
@@ -121,7 +132,27 @@ class TaskOrchestrator(object):
             "task_id": task_id,
             "operation": task.get("operation", "UNKNOWN")
         })
-        thread.start()
+        try:
+            thread.start()
+        except BaseException as error:
+            self._active.pop(task_id, None)
+            self._events.put({
+                "event": "TASK_RESULT",
+                "task_id": task_id,
+                "operation": task.get("operation", "UNKNOWN"),
+                "result": {
+                    "status": "ERROR",
+                    "operation": task.get("operation", "UNKNOWN"),
+                    "source_file": task.get("source_path"),
+                    "output_file": task.get("destination_path"),
+                    "error_code": "WORKER_THREAD_START_FAILED",
+                    "error_type": error.__class__.__name__,
+                    "message": str(error),
+                    "traceback": traceback.format_exc(),
+                    "details": traceback.format_exc(),
+                    "warnings": []
+                }
+            })
 
     def _run_task_guard(self, task):
         task_id = task.get("task_id")
@@ -163,7 +194,7 @@ class TaskOrchestrator(object):
         if self._fatal_reported:
             return
         self._fatal_reported = True
-        self._events.put({
+        self._critical_events.put({
             "event": "ORCHESTRATOR_FATAL",
             "component": "TASK_ORCHESTRATOR",
             "error_type": "OrchestratorError",
