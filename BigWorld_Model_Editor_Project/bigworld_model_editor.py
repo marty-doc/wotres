@@ -2566,34 +2566,41 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         )
         self.viewport_status.pack(side=tk.RIGHT, padx=5)
 
-        # Горизонтальный регулятор скорости доступен и до запуска,
-        # и во время вращения; текущее значение всегда применяется сразу.
-        self.orbit_speed_var = tk.IntVar()
-        self.orbit_speed_var.set(20)
-        self.orbit_speed_label = ttk.Label(toolbar, text="20 deg/s")
-        self.orbit_speed_label.pack(side=tk.RIGHT, padx=(4, 2))
-
-        self.orbit_speed_scale = tk.Scale(
-            toolbar,
-            from_=10,
-            to=40,
-            orient=tk.HORIZONTAL,
-            resolution=1,
-            variable=self.orbit_speed_var,
-            length=115,
-            width=12,
-            showvalue=False,
-            highlightthickness=0,
-            command=self._set_orbit_speed
-        )
-        self.orbit_speed_scale.pack(side=tk.RIGHT, padx=3)
-
+        # Кнопка вращения остаётся отдельной, а регулятор собран
+        # в собственную панель, чтобы его ширина не зависела от соседних виджетов.
         self.orbit_button = ttk.Button(
             toolbar,
             text="Start Orbit",
             command=self._toggle_orbit
         )
         self.orbit_button.pack(side=tk.RIGHT, padx=5)
+
+        # Скорость можно менять до запуска и прямо во время вращения.
+        # ttk.Scale использует текущую тему Windows и заметнее стандартного tk.Scale.
+        orbit_speed_panel = ttk.Frame(toolbar)
+        orbit_speed_panel.pack(side=tk.RIGHT, padx=(2, 5))
+
+        self.orbit_speed_var = tk.IntVar()
+        self.orbit_speed_var.set(20)
+
+        self.orbit_speed_scale = ttk.Scale(
+            orbit_speed_panel,
+            from_=10,
+            to=40,
+            orient=tk.HORIZONTAL,
+            variable=self.orbit_speed_var,
+            length=130,
+            command=self._set_orbit_speed
+        )
+        self.orbit_speed_scale.pack(side=tk.LEFT, padx=(2, 5))
+
+        self.orbit_speed_label = ttk.Label(
+            orbit_speed_panel,
+            text="20 deg/s",
+            width=9,
+            anchor=tk.W
+        )
+        self.orbit_speed_label.pack(side=tk.LEFT)
 
         if OPENGL_AVAILABLE:
             try:
