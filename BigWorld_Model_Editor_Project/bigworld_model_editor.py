@@ -3228,6 +3228,13 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
     def _open_model_file(self):
         """Open a BigWorld .model asset or import an auxiliary OBJ file."""
+        if self._pending_model_open is not None:
+            messagebox.showwarning(
+                "Background Processing",
+                "The previous model is still being processed. Please wait for its result.",
+                parent=self
+            )
+            return
         path = filedialog.askopenfilename(
             parent=self,
             title="Open Model",
