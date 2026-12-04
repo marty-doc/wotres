@@ -290,12 +290,35 @@ def encode_file(source_path, destination_path):
         )
 
     if normalized(original_root) != normalized(decoded_root):
+        def same_xml_text(source_text, result_text):
+            if source_text == result_text:
+                return True
+            source_parts = source_text.split()
+            result_parts = result_text.split()
+            if len(source_parts) != len(result_parts) or not source_parts:
+                return False
+            # PackedSection FLOAT values are stored as IEEE-754 float32.
+            # Their decoded decimal representation may differ from the XML
+            # input while representing exactly the same float32 values.
+            has_float_notation = any(
+                "." in part or "e" in part.lower()
+                for part in source_parts + result_parts)
+            if not has_float_notation:
+                return False
+            try:
+                return all(
+                    struct.pack("<f", float(left)) ==
+                    struct.pack("<f", float(right))
+                    for left, right in zip(source_parts, result_parts))
+            except (ValueError, OverflowError, struct.error):
+                return False
+
         def find_difference(source, result, node_path):
             if source.tag != result.tag:
                 return (node_path, "tag", source.tag, result.tag)
             source_text = (source.text or "").strip()
             result_text = (result.text or "").strip()
-            if source_text != result_text:
+            if not same_xml_text(source_text, result_text):
                 return (node_path, "text", source_text, result_text)
             source_children = list(source)
             result_children = list(result)
