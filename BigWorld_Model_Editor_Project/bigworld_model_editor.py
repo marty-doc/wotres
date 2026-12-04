@@ -1807,11 +1807,19 @@ GUI_BUTTON_BACKGROUND = None
 
 
 def configure_gui_fonts(root):
-    # Единый размер шрифта для стандартных элементов Tkinter и ttk.
+    # Единый размер шрифта и спокойный светло-серый фон панелей.
     root.option_add("*Font", "{Lucida Console} 12")
     try:
         style = ttk.Style(root)
-        style.configure(".", font=(GUI_FONT_FAMILY, GUI_FONT_SIZE))
+        panel_background = "#eeeeee"
+        style.configure(
+            ".", font=(GUI_FONT_FAMILY, GUI_FONT_SIZE),
+            background=panel_background
+        )
+        for style_name in (
+            "TFrame", "TLabelframe", "TLabelframe.Label"
+        ):
+            style.configure(style_name, background=panel_background)
         for style_name in (
             "TLabel", "TEntry", "TCombobox", "TCheckbutton",
             "TRadiobutton", "TSpinbox", "Treeview", "TNotebook.Tab"
@@ -1831,14 +1839,22 @@ class RoundedButton(tk.Canvas):
             root=master, family=GUI_FONT_FAMILY, size=GUI_FONT_SIZE
         )
         self.button_width = self.font.measure(text) + 24
-        # Canvas не поддерживает прозрачность: берём цвет родительской панели,
-        # чтобы область кнопки визуально сливалась с интерфейсом.
+        # Canvas не поддерживает прозрачность. Для ttk-панелей берём
+        # цвет из стиля родительского виджета, чтобы не было чёрных прямоугольников.
+        button_background = None
         try:
-            button_background = master.cget("background")
+            button_background = ttk.Style(master).lookup(
+                master.winfo_class(), "background"
+            )
         except Exception:
-            button_background = master.cget("bg")
+            pass
         if not button_background:
-            button_background = "#252b33"
+            try:
+                button_background = master.cget("background")
+            except Exception:
+                button_background = "#eeeeee"
+        if not button_background:
+            button_background = "#eeeeee"
 
         tk.Canvas.__init__(
             self, master, width=self.button_width,
