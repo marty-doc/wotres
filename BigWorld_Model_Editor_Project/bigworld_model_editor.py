@@ -1811,6 +1811,12 @@ def configure_gui_fonts(root):
     root.option_add("*Font", "{Lucida Console} 12")
     try:
         style = ttk.Style(root)
+        # На Windows темы vista/xpnative могут игнорировать background у ttk.
+        # Тема clam позволяет применить единый светло-серый фон панелей.
+        try:
+            style.theme_use("clam")
+        except Exception:
+            pass
         panel_background = "#eeeeee"
         style.configure(
             ".", font=(GUI_FONT_FAMILY, GUI_FONT_SIZE),
@@ -2028,11 +2034,14 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._build_viewport(right)
 
     def _build_controls(self, parent):
+        # Явно задаём фон прокручиваемой области: обычный tk.Canvas
+        # не наследует фон ttk.Frame и иначе может выделяться отдельным цветом.
         canvas = tk.Canvas(
             parent,
             highlightthickness=0,
             width=300,
-            borderwidth=0
+            borderwidth=0,
+            background="#eeeeee"
         )
 
         scrollbar = ttk.Scrollbar(
