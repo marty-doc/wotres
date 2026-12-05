@@ -8,7 +8,8 @@ WORKERS={
     ".visual_processed":"visual_processed_worker.py",
     ".primitives_processed":"primitives_processed_worker.py",
     ".obj":"obj_worker.py",
-    ".mtl":"mtl_worker.py"
+    ".mtl":"mtl_worker.py",
+    ".dds":"dds_worker.py"
 }
 
 class DispatchError(Exception):
