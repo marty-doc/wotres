@@ -4,15 +4,20 @@ from __future__ import print_function
 import os
 import re
 import zipfile
+import tarfile
 import xml.etree.ElementTree as ET
 
-TEXT_EXTENSIONS = set((".py", ".pyw", ".md", ".txt", ".json", ".xml", ".docx",
-                       ".ini", ".cfg", ".bat", ".yml", ".yaml", ".csv",
-                       ".obj", ".mtl", ".mfm"))
-SKIP_DIRS = set((".git", "__pycache__", "TEMP", ".idea", ".vscode",
-                 ".venv", "venv", "Conversations", "Cache"))
-MAX_FILE_BYTES = 256 * 1024
-MAX_WALK_FILES = 3000
+TEXT_EXTENSIONS = set((".py", ".pyw", ".md", ".rst", ".txt", ".json", ".xml", ".docx",
+                       ".ini", ".cfg", ".bat", ".cmd", ".yml", ".yaml", ".csv",
+                       ".tsv", ".log", ".html", ".htm", ".css", ".js", ".ts",
+                       ".c", ".h", ".cpp", ".hpp", ".java", ".properties",
+                       ".obj", ".mtl", ".mfm", ".fx", ".sql", ".toml", ".sh",
+                       ".ps1", ".def", ".inc", ".schema", ".mdown"))
+SKIP_DIRS = set()
+MAX_FILE_BYTES = 2 * 1024 * 1024
+MAX_ARCHIVE_MEMBER_BYTES = 2 * 1024 * 1024
+MAX_ARCHIVE_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_ARCHIVE_MEMBERS = 2000
 # Keep prompts modest for CPU-only 3B models. This is characters, not tokens.
 MAX_CONTEXT_CHARS = 12000
 
@@ -70,16 +75,100 @@ class ProjectExplorer(object):
             relative = _decode(relative)
         return relative.replace(u"\\", u"/")
 
+    def _is_archive(self, name):
+        return name.lower().endswith((".zip", ".whl", ".jar", ".docx", ".xlsx",
+                                      ".pptx", ".tar", ".tar.gz", ".tgz",
+                                      ".tar.bz2", ".tbz2", ".tar.xz", ".txz"))
+
+    def _archive_names(self, path):
+        names = []
+        try:
+            if zipfile.is_zipfile(path):
+                archive = zipfile.ZipFile(path, "r")
+                try:
+                    total = 0
+                    for info in archive.infolist()[:MAX_ARCHIVE_MEMBERS]:
+                        if info.is_dir() or info.file_size > MAX_ARCHIVE_MEMBER_BYTES:
+                            continue
+                        total += info.file_size
+                        if total > MAX_ARCHIVE_TOTAL_BYTES:
+                            break
+                        names.append(info.filename)
+                finally:
+                    archive.close()
+            elif tarfile.is_tarfile(path):
+                archive = tarfile.open(path, "r:*")
+                try:
+                    total = 0
+                    count = 0
+                    for info in archive:
+                        count += 1
+                        if count > MAX_ARCHIVE_MEMBERS:
+                            break
+                        if not info.isfile() or info.size > MAX_ARCHIVE_MEMBER_BYTES:
+                            continue
+                        total += info.size
+                        if total > MAX_ARCHIVE_TOTAL_BYTES:
+                            break
+                        names.append(info.name)
+                finally:
+                    archive.close()
+        except Exception:
+            return []
+        return names
+
     def inventory(self):
         files = []
         for current, dirs, names in os.walk(self.project_root):
-            dirs[:] = [name for name in dirs if name not in SKIP_DIRS]
-            for name in names:
+            dirs[:] = sorted(dirs)
+            for name in sorted(names):
                 full = os.path.join(current, name)
-                files.append(self._relative(full))
-                if len(files) >= MAX_WALK_FILES:
-                    return sorted(files), True
+                if not self._inside_root(full):
+                    continue
+                rel = self._relative(full)
+                files.append(rel)
+                if self._is_archive(name):
+                    for member in self._archive_names(full):
+                        files.append(rel + "!" + member.replace("\\\\", "/"))
         return sorted(files), False
+
+    def _read_archive_member(self, archive_path, member_name):
+        if not self._inside_root(archive_path):
+            return None
+        try:
+            if os.path.getsize(archive_path) > MAX_ARCHIVE_TOTAL_BYTES:
+                return None
+            if zipfile.is_zipfile(archive_path):
+                archive = zipfile.ZipFile(archive_path, "r")
+                try:
+                    info = archive.getinfo(member_name)
+                    if info.file_size > MAX_ARCHIVE_MEMBER_BYTES:
+                        return None
+                    data = archive.read(info)
+                finally:
+                    archive.close()
+            elif tarfile.is_tarfile(archive_path):
+                archive = tarfile.open(archive_path, "r:*")
+                try:
+                    info = archive.getmember(member_name)
+                    if not info.isfile() or info.size > MAX_ARCHIVE_MEMBER_BYTES:
+                        return None
+                    stream = archive.extractfile(info)
+                    if stream is None:
+                        return None
+                    try:
+                        data = stream.read(MAX_ARCHIVE_MEMBER_BYTES + 1)
+                    finally:
+                        stream.close()
+                finally:
+                    archive.close()
+            else:
+                return None
+            if len(data) > MAX_ARCHIVE_MEMBER_BYTES or b"\\x00" in data[:4096]:
+                return None
+            return _decode(data)
+        except Exception:
+            return None
 
     def _read_docx(self, path):
         archive = None
@@ -101,21 +190,36 @@ class ProjectExplorer(object):
                 archive.close()
 
     def _read_text(self, path):
+        if not isinstance(path, text_type):
+            path = _decode(path)
+        if "!" in path:
+            archive_rel, member = path.split("!", 1)
+            archive_path = os.path.join(self.project_root, archive_rel.replace("/", os.sep))
+            extension = os.path.splitext(member)[1].lower()
+            if extension not in TEXT_EXTENSIONS:
+                return None
+            return self._read_archive_member(archive_path, member)
         if not self._inside_root(path):
             return None
         extension = os.path.splitext(path)[1].lower()
-        if extension not in TEXT_EXTENSIONS:
-            return None
         try:
             if os.path.getsize(path) > MAX_FILE_BYTES:
                 return None
             if extension == ".docx":
                 return self._read_docx(path)
             with open(path, "rb") as handle:
-                return _decode(handle.read())
+                raw = handle.read(MAX_FILE_BYTES + 1)
+            if len(raw) > MAX_FILE_BYTES or b"\\x00" in raw[:4096]:
+                return None
+            if extension not in TEXT_EXTENSIONS:
+                sample = raw[:4096]
+                controls = sum(1 for ch in bytearray(sample)
+                               if ch < 9 or (13 < ch < 32))
+                if controls > max(2, len(sample) // 100):
+                    return None
+            return _decode(raw)
         except Exception:
             return None
-
 
     def _evidence_lines(self, path, needles, limit=4):
         content = self._read_text(path)
@@ -224,13 +328,12 @@ class ProjectExplorer(object):
         parts = []
         root_text = self.project_root if isinstance(self.project_root, text_type) else _decode(self.project_root)
         parts.append(u"PROJECT ROOT: " + root_text)
-        parts.append("PROJECT FILE INVENTORY (relative paths; truncated):")
-        parts.append(u"\n".join(inventory[:250]))
-        if truncated:
-            parts.append("[Inventory truncated at %d files]" % MAX_WALK_FILES)
+        parts.append("COMPLETE PROJECT FILE INVENTORY (first 1200 paths shown):")
+        parts.append(u"\n".join(inventory[:1200]))
+        parts.append("Indexed filesystem and archive entries: %d" % len(inventory))
 
         used = sum(len(part) for part in parts)
-        for score, rel, content in ranked[:5]:
+        for score, rel, content in ranked[:8]:
             excerpt = content[:1800]
             block = u"\n--- FILE: %s (relevance %d) ---\n%s" % (rel, score, excerpt)
             if used + len(block) > MAX_CONTEXT_CHARS:
@@ -244,5 +347,5 @@ class ProjectExplorer(object):
             else:
                 parts.append("ACTIVE RESOURCE is outside the shared project root; its contents were not read.")
         parts.append(u"DETERMINISTIC FORMAT EVIDENCE LEDGER (source paths and line numbers are authoritative):\n" + self.format_evidence())
-        parts.append("Binary model/resource files are listed but are not sent as text. Analyze them only through the editor's resource workers and explicit user-provided analysis results.")
+        parts.append("The assistant searches all project subdirectories and supported archive members. ZIP and TAR archives are inspected in place without extraction. Member count and size limits protect against resource exhaustion. Binary resources are listed and analyzed only through dedicated resource workers, not as plain text.")
         return u"\n".join(parts)
