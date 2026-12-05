@@ -2,6 +2,7 @@
 """Threaded AI request manager. It never calls Tkinter from worker threads."""
 from __future__ import print_function
 import os
+import json
 import threading
 try:
     import Queue
@@ -95,6 +96,22 @@ class AIManager(object):
         with self._lock:
             self.mode = mode
 
+    def _analyze_active_resource(self, active_file):
+        if not active_file or not os.path.isfile(active_file):
+            return None
+        extension = os.path.splitext(active_file)[1].lower()
+        if extension not in (".model", ".visual_processed", ".primitives_processed", ".xml", ".json"):
+            return None
+        try:
+            try:
+                from ..worker_dispatcher import dispatch
+            except (ImportError, ValueError):
+                from worker_dispatcher import dispatch
+            includes_dir = os.path.abspath(os.path.join(self.project_root, "includes"))
+            return dispatch("analyze", active_file, includes_dir=includes_dir)
+        except Exception as error:
+            return {"status": "ANALYSIS_ERROR", "path": active_file, "message": str(error)}
+
     def submit(self, question, provider="Local"):
         question = _to_text(question or "").strip()
         if not question:
@@ -130,6 +147,10 @@ class AIManager(object):
                     except Exception:
                         active_file = None
                 context = self.explorer.build_context(question, active_file)
+                active_analysis = self._analyze_active_resource(active_file)
+                if active_analysis is not None:
+                    analysis_text = json.dumps(active_analysis, ensure_ascii=True, indent=2)
+                    context += "\\n\\nACTIVE RESOURCE WORKER ANALYSIS (read-only):\\n" + analysis_text[:12000]
                 messages = [{"role": "system", "content": SYSTEM_PROMPT},
                             {"role": "system", "content": "READ-ONLY PROJECT CONTEXT:\n" + context}]
                 # Local chat history stays local. Internet requests receive only
