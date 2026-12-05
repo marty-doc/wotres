@@ -210,6 +210,16 @@ def run_worker(request):
     result = {"status": "error", "operation": operation, "source_path": source,
               "result_path": None, "error_code": None, "warnings": [], "details": {}}
     try:
+        if operation in ("check", "validate", "analyze") and source and os.path.splitext(source)[1].lower() == ".json":
+            document = _read_json(source)
+            checked = validate_document(document)
+            result["warnings"] = checked["warnings"]
+            result["details"] = {"header": checked["header"],
+                                 "file_size": checked["file_size"],
+                                 "sha256": checked["sha256"],
+                                 "typed_json": True}
+            result["status"] = "success"
+            return result
         if operation in ("decode", "check", "validate", "analyze", "roundtrip"):
             data, header, warnings = read_dds(source)
             result["warnings"] = warnings
