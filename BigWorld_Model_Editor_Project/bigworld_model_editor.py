@@ -2101,7 +2101,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 str(error),
                 parent=self
             )
-\n    def _active_ai_file(self):
+
+    def _active_ai_file(self):
         return self.current_source_file or self.source_path
 
     def _toggle_ai(self):
