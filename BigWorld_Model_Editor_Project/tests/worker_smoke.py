@@ -6,7 +6,7 @@ PROJECT_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0,PROJECT_ROOT)
 
-from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker
+from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker, dds_worker
 from includes.worker_dispatcher import dispatch
 
 SAMPLES=os.path.join(PROJECT_ROOT,"samples")
@@ -38,6 +38,49 @@ def run_mtl_smoke():
     from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
     assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
     require(assistant.classify(source).get("supported"),"Assistant did not recognize MTL")
+
+
+def run_dds_smoke():
+    folder=tempfile.mkdtemp(prefix="bw_dds_smoke_")
+    source=os.path.join(folder,"texture.dds")
+    json_path=os.path.join(folder,"texture.dds.json")
+    roundtrip_path=os.path.join(folder,"texture.roundtrip.dds")
+    exported_path=os.path.join(folder,"texture.exported.dds")
+
+    # Minimal legacy DXT1 DDS: 4x2 pixels, one 8-byte compressed block.
+    pixel_format=[32,4,struct.unpack("<I",b"DXT1")[0],0,0,0,0,0]
+    values=[124,0x1007,2,4,8,0,0]+([0]*11)+pixel_format+[0x1000,0,0,0,0]
+    raw=b"DDS "+struct.pack("<31I",*values)+b"12345678"
+    with open(source,"wb") as handle:
+        handle.write(raw)
+
+    decoded=dds_worker.run_worker({"operation":"decode","input_path":source,"output_path":json_path})
+    require(decoded.get("status")=="success","DDS decode failed: "+str(decoded))
+    with io.open(json_path,"r",encoding="utf-8") as handle:
+        document=json.load(handle)
+    stats=dds_worker.validate_document(document)
+    require(stats["header"]["width"]==4 and stats["header"]["height"]==2,
+            "DDS dimensions were parsed incorrectly")
+    require(stats["header"]["pixel_format"]["fourcc"]=="DXT1",
+            "DDS FourCC was parsed incorrectly")
+    require(stats["data"]==raw,"DDS typed JSON did not preserve the original bytes")
+
+    roundtrip=dds_worker.run_worker({"operation":"roundtrip","input_path":source,"output_path":roundtrip_path})
+    require(roundtrip.get("status")=="success" and roundtrip.get("details",{}).get("byte_identical_to_source"),
+            "DDS binary roundtrip failed: "+str(roundtrip))
+    exported=dds_worker.run_worker({"operation":"encode","input_path":json_path,"output_path":exported_path})
+    require(exported.get("status")=="success","DDS encode failed: "+str(exported))
+    with open(exported_path,"rb") as handle:
+        require(handle.read()==raw,"DDS encode changed source bytes")
+
+    routed=dispatch("analyze",source,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(routed.get("status")=="SUCCESS","DDS dispatcher routing failed: "+str(routed))
+    routed_json=dispatch("analyze",json_path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(routed_json.get("status")=="SUCCESS","DDS JSON dispatcher routing failed: "+str(routed_json))
+    from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
+    assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(assistant.classify(source).get("supported"),"Assistant did not recognize DDS")
+    require(assistant.classify(json_path).get("supported"),"Assistant did not recognize typed DDS JSON")
 
 def run_obj_smoke():
     folder=tempfile.mkdtemp(prefix="bw_obj_smoke_")
@@ -159,7 +202,8 @@ def run():
 
     run_obj_smoke()
     run_mtl_smoke()
-    print("Worker smoke tests passed: BigWorld formats, OBJ/MTL, subprocess routing, UNKNOWN byte preservation")
+    run_dds_smoke()
+    print("Worker smoke tests passed: BigWorld formats, OBJ/MTL/DDS, subprocess routing, UNKNOWN byte preservation")
 
 if __name__=="__main__":
     run()
