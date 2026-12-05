@@ -79,7 +79,7 @@ class UTF8FileHandler(logging.FileHandler):
                     message = message.decode("utf-8")
                 except Exception:
                     message = message.decode("cp1251", "replace")
-            data = message.encode("utf-8") + b"\\n"
+            data = message.encode("utf-8") + b"\n"
             self.stream.write(data)
             self.flush()
         except Exception:
@@ -1057,10 +1057,10 @@ def export_obj(mesh, path):
             group = mesh.face_groups[fi] if fi < len(mesh.face_groups) else None
             smoothing = mesh.face_smoothing[fi] if fi < len(mesh.face_smoothing) else None
             if group != current_group and group:
-                handle.write(u"g %s\\n" % obj_unicode(group))
+                handle.write(u"g %s\n" % obj_unicode(group))
                 current_group = group
             if smoothing != current_smoothing:
-                handle.write(u"s %s\\n" % (smoothing if smoothing else "off"))
+                handle.write(u"s %s\n" % (smoothing if smoothing else "off"))
                 current_smoothing = smoothing
             material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
             if material != current_material and material:
@@ -4211,7 +4211,7 @@ class EditorAssistantWindow(tk.Toplevel):
         scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self._write_output(
             "The assistant classifies the selected resource, proposes safe steps, "
-            "and invokes the matching format worker. It does not edit or overwrite files.\\n"
+            "and invokes the matching format worker. It does not edit or overwrite files.\n"
         )
 
     def _write_output(self, text):
@@ -4255,7 +4255,7 @@ class EditorAssistantWindow(tk.Toplevel):
             return
         import threading
         self.assistant_status.set("Analyzing in a worker subprocess...")
-        self._write_output("Analysis is running. The editor remains responsive.\\n")
+        self._write_output("Analysis is running. The editor remains responsive.\n")
         self._analysis_thread = threading.Thread(
             target=self._analysis_entry, args=(path,), name="EditorAssistantAnalysis"
         )
@@ -4288,7 +4288,7 @@ class EditorAssistantWindow(tk.Toplevel):
             )
         else:
             LOGGER.error(
-                "Assistant analysis failed: %s\\n%s",
+                "Assistant analysis failed: %s\n%s",
                 result.get("message"), result.get("traceback", "")
             )
             self._write_output(result.get("traceback") or result.get("message", "Unknown error"))
