@@ -5,3 +5,9 @@ __pycache__/
 TEMP/
 *.log
 *.tmp
+# AI runtime data and credentials
+AI/Settings/*.json
+AI/Settings/*.key
+AI/Settings/*.env
+AI/Conversations/
+AI/Cache/
