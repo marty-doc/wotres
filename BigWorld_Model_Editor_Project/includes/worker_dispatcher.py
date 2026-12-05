@@ -7,7 +7,8 @@ WORKERS={
     ".model":"model_worker.py",
     ".visual_processed":"visual_processed_worker.py",
     ".primitives_processed":"primitives_processed_worker.py",
-    ".obj":"obj_worker.py"
+    ".obj":"obj_worker.py",
+    ".mtl":"mtl_worker.py"
 }
 
 class DispatchError(Exception):
@@ -50,7 +51,7 @@ def dispatch(operation,source_path,destination_path=None,includes_dir=None):
         raise DispatchError("Worker returned invalid JSON (exit=%s): %s"%(proc.returncode,stderr.decode("utf-8","replace")))
     response["process_exit_code"]=proc.returncode
     response["source_file"]=source_path
-    response["output_file"]=response.get("output_path",destination_path)
+    response["output_file"]=response.get("output_path") or response.get("result_path") or destination_path
     response["error_code"]=response.get("error_code") or response.get("code")
     response["status"]=str(response.get("status","error")).upper()
     if stderr:
