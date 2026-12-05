@@ -2480,6 +2480,36 @@ class BigWorldModelEditorWindow(tk.Toplevel):
 
         self.dds_info.pack(fill=tk.X, pady=3)
 
+        ttk.Separator(frame).pack(fill=tk.X, pady=5)
+
+        ttk.Label(
+            frame,
+            text="Batch optimization preserves source files and skips special/unknown maps.",
+            wraplength=270,
+            justify=tk.LEFT
+        ).pack(fill=tk.X, pady=(2, 4))
+
+        ttk.Button(
+            frame,
+            text="Optimize DDS Folder...",
+            command=self._open_dds_batch_optimizer
+        ).pack(fill=tk.X, pady=2)
+
+    def _open_dds_batch_optimizer(self):
+        try:
+            from includes.dds_batch_dialog import DDSBatchOptimizerDialog
+            includes_dir = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "includes"
+            )
+            DDSBatchOptimizerDialog(self, includes_dir, LOGGER)
+        except Exception as error:
+            LOGGER.exception("Could not open DDS batch optimizer")
+            messagebox.showerror(
+                "DDS Batch Optimization",
+                "Could not open DDS optimizer. See TEMP/editor.log.\\n\\n%s" % error,
+                parent=self
+            )
+
     # --------------------------------------------------------
     # Viewport
     # --------------------------------------------------------
