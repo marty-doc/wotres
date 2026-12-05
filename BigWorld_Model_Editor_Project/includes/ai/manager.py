@@ -132,7 +132,10 @@ class AIManager(object):
             return {"status": "ANALYSIS_ERROR", "path": active_file, "message": str(error)}
 
     def _analyze_active_resource(self, active_file):
-        if not active_file or not os.path.isfile(active_file):
+        if not active_file:
+            return None
+        active_file = _to_text(active_file)
+        if not os.path.isfile(active_file):
             return None
         extension = os.path.splitext(active_file)[1].lower()
         if extension == ".obj":
