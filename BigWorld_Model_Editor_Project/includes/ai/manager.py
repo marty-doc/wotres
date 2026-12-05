@@ -8,8 +8,12 @@ try:
 except ImportError:
     import queue as Queue
 
-from project_explorer import ProjectExplorer
-from providers import OllamaProvider, OpenAICompatibleProvider
+try:
+    from .project_explorer import ProjectExplorer
+    from .providers import OllamaProvider, OpenAICompatibleProvider
+except (ImportError, ValueError):
+    from project_explorer import ProjectExplorer
+    from providers import OllamaProvider, OpenAICompatibleProvider
 
 SYSTEM_PROMPT = (
     "You are the specialist research assistant embedded in BigWorld Model Editor. "
