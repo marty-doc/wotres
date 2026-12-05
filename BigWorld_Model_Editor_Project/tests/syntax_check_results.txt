@@ -1,3 +1,0 @@
-Python 3 syntax check
-Checked: 20
-Errors: 0
