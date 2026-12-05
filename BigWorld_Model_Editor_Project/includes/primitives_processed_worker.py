@@ -157,6 +157,8 @@ def run_worker(req):
   if not src or not os.path.isfile(src): raise ValueError("Input file does not exist")
   if op=="encode":
    with open(src,"r") as f: doc=json.load(f)
+   if doc.get("resource_extension") not in (None,".primitives_processed"):
+    raise ValueError("Typed JSON belongs to another resource type")
    raw=encode_document(doc)
    if not dst: dst=os.path.splitext(src)[0]+".encoded.primitives_processed"
    if os.path.abspath(dst)==os.path.abspath(src): raise ValueError("Output path must not overwrite input file")
