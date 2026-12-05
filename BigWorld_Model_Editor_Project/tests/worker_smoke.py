@@ -126,6 +126,10 @@ def run_dds_texture_processor_smoke():
 
     analyzed=dispatch("analyze",source,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
     require(analyzed.get("status")=="SUCCESS","DDS analysis route failed")
+    analysis_plan=(analyzed.get("details") or {}).get("plan") or {}
+    require(analysis_plan.get("source_width")==4 and analysis_plan.get("source_height")==2,
+            "DDS analysis did not return source dimensions")
+    require(analysis_plan.get("role")=="AM","DDS analysis did not classify texture role")
     routed=dispatch("optimize",special,output,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
     require(routed.get("status")=="SKIPPED","DDS optimize operation was not routed to texture processor")
     print("DDS texture processor smoke tests passed: role detection, profiles, BC estimates and safe skips")
