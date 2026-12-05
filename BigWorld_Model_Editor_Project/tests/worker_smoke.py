@@ -40,6 +40,20 @@ def run():
         result=dispatch("analyze",path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
         require(result.get("status")=="SUCCESS","Subprocess dispatch failed: "+str(result))
 
+    # Decoded typed JSON must be accepted by the same specialized worker and router.
+    from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
+    assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    for module,path in ((model_worker,model),(visual_processed_worker,visual),
+                        (primitives_processed_worker,primitives)):
+        json_path=os.path.join(tempfile.gettempdir(),os.path.basename(path)+".assistant-smoke.json")
+        decoded=module.run_worker({"operation":"decode","input_path":path,"output_path":json_path})
+        require(decoded.get("status")=="success","Typed JSON decode failed: "+str(decoded))
+        analyzed=module.run_worker({"operation":"analyze","input_path":json_path})
+        require(analyzed.get("status")=="success","Typed JSON analysis failed: "+str(analyzed))
+        routed=dispatch("analyze",json_path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+        require(routed.get("status")=="SUCCESS","Typed JSON subprocess routing failed: "+str(routed))
+        require(assistant.classify(json_path).get("supported"),"Assistant did not recognize typed JSON")
+
     # Synthetic unknown value: decoding and re-encoding must retain its exact bytes.
     import base64
     opaque=b"\x00\xff\x10"
