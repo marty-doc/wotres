@@ -376,7 +376,8 @@ def _write_mtl(path, doc):
                 texture = _text(props["map_Kd"])
                 if os.path.isabs(texture):
                     texture = os.path.relpath(texture, os.path.dirname(os.path.abspath(path)))
-                handle.write(u"map_Kd %s\n" % texture.replace("\\", "/"))
+                texture_value = texture.replace("\\\\", "/").replace(u"\"", u"\\\\\"")
+                handle.write(u"map_Kd \"%s\"\\n" % texture_value)
             handle.write(u"\n")
     finally:
         handle.close()
@@ -403,7 +404,7 @@ def write_obj(doc, path):
         handle.write(u"# Wavefront OBJ exported by BigWorld Model Editor\n")
         if has_materials:
             handle.write(u"mtllib \"%s\"\n" % mtl_name.replace(u"\"", u"\\\""))
-        name = _text(doc.get("name") or "Mesh").replace(" ", "_")
+        name = _text(doc.get("name") or "Mesh")
         handle.write(u"o %s\n" % name)
         for vertex in doc.get("vertices", []):
             handle.write(u"v %.9f %.9f %.9f\n" %
