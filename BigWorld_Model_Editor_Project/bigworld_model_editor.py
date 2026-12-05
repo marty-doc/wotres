@@ -3104,17 +3104,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                         if result.get("status") == "SUCCESS":
                             details = result.get("details") or {}
                             mtl_path = details.get("mtl_path")
-                            message = "OBJ file saved:\\n%s" % obj_export_pending["destination_path"]
+                            message = "OBJ file saved:\n%s" % obj_export_pending["destination_path"]
                             if mtl_path:
-                                message += "\\n\\nMaterial library:\\n%s" % mtl_path
+                                message += "\n\nMaterial library:\n%s" % mtl_path
                             self.viewport_status.configure(text="OBJ export complete")
                             messagebox.showinfo("Export OBJ", message, parent=self)
                         else:
                             self.viewport_status.configure(text="OBJ export failed")
                             messagebox.showerror(
                                 "Export OBJ Error",
-                                "The OBJ worker could not export the current scene.\\n\\n"
-                                "Status: %s\\nCode: %s\\nError: %s\\n\\nSee TEMP/editor.log for details."
+                                "The OBJ worker could not export the current scene.\n\n"
+                                "Status: %s\nCode: %s\nError: %s\n\nSee TEMP/editor.log for details."
                                 % (result.get("status"), result.get("error_code"), result.get("message")),
                                 parent=self
                             )
