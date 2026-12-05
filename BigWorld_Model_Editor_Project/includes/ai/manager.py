@@ -15,6 +15,24 @@ except (ImportError, ValueError):
     from project_explorer import ProjectExplorer
     from providers import OllamaProvider, OpenAICompatibleProvider
 
+try:
+    text_type = unicode
+except NameError:
+    text_type = str
+
+
+def _to_text(value):
+    if isinstance(value, text_type):
+        return value
+    try:
+        return value.decode("utf-8")
+    except Exception:
+        try:
+            return value.decode("cp1251", "replace")
+        except Exception:
+            return text_type(value)
+
+
 SYSTEM_PROMPT = (
     "You are the specialist research assistant embedded in BigWorld Model Editor. "
     "Your scope is exclusively BigWorld/Core model and resource formats used by World of Tanks: "
@@ -73,7 +91,7 @@ class AIManager(object):
             self.mode = mode
 
     def submit(self, question, provider="Local"):
-        question = (question or "").strip()
+        question = _to_text(question or "").strip()
         if not question:
             raise ValueError("Enter a question first.")
         with self._lock:
