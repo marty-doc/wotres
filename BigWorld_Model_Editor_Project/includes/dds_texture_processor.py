@@ -58,6 +58,20 @@ def _format_info(header):
     fourcc = header.get("pixel_format", {}).get("fourcc", "")
     return fourcc, BLOCK_BYTES.get(fourcc)
 
+def _mip_count(header):
+    count = int(header.get("mipmap_count") or 0)
+    if count > 0:
+        return count
+    flags = int(header.get("flags") or 0)
+    caps = int(header.get("caps") or 0)
+    if (flags & 0x20000) or (caps & 0x400000):
+        levels, width, height = 1, int(header["width"]), int(header["height"])
+        while width > 1 or height > 1:
+            width, height = max(1, width // 2), max(1, height // 2)
+            levels += 1
+        return levels
+    return 1
+
 def estimate_texture_bytes(width, height, block_bytes, mip_count):
     """Estimate compressed GPU storage; includes only declared mip levels."""
     if not block_bytes:
@@ -127,9 +141,9 @@ def recommend(header, role, profile):
         "max_dimension": target_size,
         "resize_required": bool(target_size and max(width, height) > target_size),
         "power_of_two": _is_power_of_two(width) and _is_power_of_two(height),
-        "mip_count": max(1, header.get("mipmap_count") or 1),
+        "mip_count": _mip_count(header),
         "estimated_gpu_bytes": estimate_texture_bytes(
-            width, height, block_bytes, header.get("mipmap_count") or 1),
+            width, height, block_bytes, _mip_count(header)),
         "reasons": reason
     }
 
@@ -258,10 +272,10 @@ def run_worker(request):
                 "output_file_size": len(out_data),
                 "output_dimensions": [out_header["width"], out_header["height"]],
                 "output_format": out_format,
-                "output_mipmap_count": out_header.get("mipmap_count") or 1,
+                "output_mipmap_count": _mip_count(out_header),
                 "output_estimated_gpu_bytes": estimate_texture_bytes(
                     out_header["width"], out_header["height"], out_block_bytes,
-                    out_header.get("mipmap_count") or 1),
+                    _mip_count(out_header)),
                 "size_reduction_bytes": len(data) - len(out_data),
                 "size_reduction_percent": round(
                     (1.0 - float(len(out_data)) / max(1, len(data))) * 100.0, 2),
