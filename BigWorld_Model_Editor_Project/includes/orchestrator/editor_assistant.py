@@ -14,9 +14,14 @@ class EditorAssistantOrchestrator(object):
   self.history=[]
  def classify(self,path):
   low=path.lower()
-  for ext in RESOURCE_TYPES:
-   if low.endswith(ext): return {"type":ext,"supported":True}
-  return {"type":os.path.splitext(path)[1].lower(),"supported":False}
+  ext=os.path.splitext(low)[1]
+  if ext==".json":
+   try:
+    with open(path,"r") as f: ext=json.load(f).get("resource_extension","").lower()
+   except Exception: ext=""
+  for resource_ext in RESOURCE_TYPES:
+   if ext==resource_ext: return {"type":resource_ext,"supported":True}
+  return {"type":ext,"supported":False}
  def plan(self,path,goal="analyze"):
   kind=self.classify(path)
   if not kind["supported"]:
