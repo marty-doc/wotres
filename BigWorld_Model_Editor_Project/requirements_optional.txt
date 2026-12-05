@@ -1,19 +1,6 @@
-# Optional 3D viewport dependencies; install versions compatible with your Python runtime.
-PyOpenGL
-pyopengltk
-Pillow
-
-check
-C:\Python27\python.exe --version
-C:\Python27\python.exe -m pip --version
-
-install
-C:\Python27\python.exe -m pip install PyOpenGL==3.1.5
-C:\Python27\python.exe -m pip install PyOpenGL-accelerate==3.1.5
-C:\Python27\python.exe -m pip install pyopengltk==0.0.4
-C:\Python27\python.exe -m pip install Pillow==6.2.2
-
-check
-C:\Python27\python.exe -c "import OpenGL; print('PyOpenGL OK')"
-C:\Python27\python.exe -c "import pyopengltk; print('pyopengltk OK')"
-C:\Python27\python.exe -c "from PIL import Image; print('Pillow OK')"
+# Optional 3D viewport dependencies for Python 2.7.18.
+# The core editor and AI networking adapters use the Python standard library.
+PyOpenGL==3.1.5
+PyOpenGL-accelerate==3.1.5
+pyopengltk==0.0.4
+Pillow==6.2.2
