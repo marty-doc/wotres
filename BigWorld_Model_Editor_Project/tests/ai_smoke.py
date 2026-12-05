@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import shutil
+import zipfile
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
@@ -26,6 +27,7 @@ def run():
         readme = os.path.join(root, "README_RU_EN.md")
         source = os.path.join(docs, "packed_section_notes.md")
         binary = os.path.join(root, "sample.model")
+        docx = os.path.join(docs, "Model_file_packing_rules.docx")
         with open(readme, "wb") as handle:
             handle.write(b"BigWorld Model Editor project")
         with open(source, "wb") as handle:
@@ -36,8 +38,10 @@ def run():
         explorer = ProjectExplorer(root)
         inventory, truncated = explorer.inventory()
         require("sample.model" in inventory, "Binary resources should be listed")
-        context = explorer.build_context("PackedSection model UNKNOWN")
+        context = explorer.build_context("PackedSection preservation rules model UNKNOWN")
         require("packed_section_notes.md" in context, "Relevant project docs were not retrieved")
+        require("Model_file_packing_rules.docx" in context, "DOCX model knowledge was not retrieved")
+        require("preservation rules" in context, "DOCX text was not extracted")
         require("sample.model" in context, "Project inventory omitted the binary resource")
         require("\\x00\\xff" not in context, "Binary bytes must not enter AI context")
         require(not truncated, "Small test inventory was unexpectedly truncated")
