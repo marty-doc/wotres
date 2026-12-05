@@ -35,6 +35,16 @@ def run():
             handle.write(b"PackedSection model sections and UNKNOWN bytes")
         with open(binary, "wb") as handle:
             handle.write(b"\x00\xff\x10\x62\xa1\x4e\x45")
+        with open(obj, "wb") as handle:
+            handle.write(b"v 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nvt 1 0\nvt 0 1\nvn 0 0 1\nusemtl hull\nf 1/1/1 2/2/1 3/3/1\n")
+        archive = zipfile.ZipFile(docx, "w")
+        try:
+            archive.writestr(
+                "word/document.xml",
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>PackedSection preservation rules for BigWorld models</w:t></w:r></w:p></w:body></w:document>'
+            )
+        finally:
+            archive.close()
 
         explorer = ProjectExplorer(root)
         inventory, truncated = explorer.inventory()
