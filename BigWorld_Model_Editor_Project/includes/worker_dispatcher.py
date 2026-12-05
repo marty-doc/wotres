@@ -30,16 +30,23 @@ def detect_worker(path, includes_dir):
         return os.path.join(includes_dir,"packed_section_worker.py"),True
     raise DispatchError("No specialized worker for input: %s"%path)
 
-def dispatch(operation,source_path,destination_path=None,includes_dir=None):
+def dispatch(operation,source_path,destination_path=None,includes_dir=None,options=None):
     includes_dir=includes_dir or os.path.dirname(os.path.abspath(__file__))
-    worker,legacy=detect_worker(source_path,includes_dir)
     op=str(operation).lower()
+    extension=os.path.splitext(source_path)[1].lower()
+    if op=="optimize" and extension==".dds":
+        worker=os.path.join(includes_dir,"dds_texture_processor.py")
+        legacy=False
+    else:
+        worker,legacy=detect_worker(source_path,includes_dir)
     if op=="validate":
         op="check"
     if legacy:
         request={"operation":op.upper(),"source_path":source_path,"destination_path":destination_path}
     else:
         request={"operation":op,"input_path":source_path,"output_path":destination_path}
+    if options and not legacy:
+        request.update(options)
     payload=json.dumps(request)
     if not isinstance(payload,bytes):
         payload=payload.encode("utf-8")
