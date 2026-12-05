@@ -46,9 +46,15 @@ class ProjectExplorer(object):
     """Indexes readable project text on demand; binary resources are never uploaded."""
 
     def __init__(self, project_root):
-        self.project_root = os.path.abspath(project_root)
+        root = os.path.abspath(project_root)
+        if not isinstance(root, text_type):
+            root = _decode(root)
+        self.project_root = root
 
     def _inside_root(self, path):
+        # Normalize Windows/Python 2 byte paths before resolving symlinks.
+        if not isinstance(path, text_type):
+            path = _decode(path)
         # Resolve symlinks before checking containment so a project link cannot
         # expose files located outside the selected project directory.
         candidate = os.path.realpath(os.path.abspath(path))
@@ -112,6 +118,8 @@ class ProjectExplorer(object):
             return None
 
     def build_context(self, question, active_file=None):
+        if active_file and not isinstance(active_file, text_type):
+            active_file = _decode(active_file)
         inventory, truncated = self.inventory()
         terms = _tokens(question)
         ranked = []
