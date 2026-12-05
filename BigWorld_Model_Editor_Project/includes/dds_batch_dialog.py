@@ -330,7 +330,11 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
 
     def _write_csv(self, path, rows):
         import csv
-        handle = open(path, "wb")
+        if sys.version_info[0] >= 3:
+            import io
+            handle = io.open(path, "w", encoding="utf-8", newline="")
+        else:
+            handle = open(path, "wb")
         try:
             writer = csv.writer(handle)
             writer.writerow(["source", "role", "status", "source_format",
