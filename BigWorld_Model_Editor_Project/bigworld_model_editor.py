@@ -935,242 +935,8 @@ def normalize_mesh(mesh):
 
 
 # ============================================================
-# OBJ import/export
-# ============================================================
-
-def _obj_index(value, count, label):
-    index = int(value)
-    if index < 0:
-        index = count + index
-    else:
-        index -= 1
-    if index < 0 or index >= count:
-        raise ValueError("OBJ %s index out of range: %s" % (label, value))
-    return index
-
-
-def _triangulate_obj_polygon(points):
-    """Ear-clipping triangulation for simple concave polygons."""
-    if len(points) == 3:
-        return [(0, 1, 2)]
-    normal = [0.0, 0.0, 0.0]
-    for i in range(len(points)):
-        p, q = points[i], points[(i+1) % len(points)]
-        normal[0] += (p[1]-q[1])*(p[2]+q[2])
-        normal[1] += (p[2]-q[2])*(p[0]+q[0])
-        normal[2] += (p[0]-q[0])*(p[1]+q[1])
-    axis = max(range(3), key=lambda k: abs(normal[k]))
-    projected = [tuple(p[k] for k in range(3) if k != axis) for p in points]
-    area = 0.0
-    for i in range(len(projected)):
-        x1,y1 = projected[i]
-        x2,y2 = projected[(i+1) % len(projected)]
-        area += x1*y2-x2*y1
-    if abs(area) < 1e-12:
-        raise ValueError("OBJ polygon is degenerate and cannot be triangulated")
-    orient = 1.0 if area > 0 else -1.0
-    remaining = list(range(len(points)))
-    result = []
-    def cross2(a,b,c):
-        return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
-    def inside(p,a,b,c):
-        e1=orient*cross2(a,b,p); e2=orient*cross2(b,c,p); e3=orient*cross2(c,a,p)
-        return e1 >= -1e-10 and e2 >= -1e-10 and e3 >= -1e-10
-    guard = 0
-    while len(remaining) > 3 and guard < len(points)*len(points):
-        guard += 1
-        ear_found = False
-        for j in range(len(remaining)):
-            ia, ib, ic = remaining[j-1], remaining[j], remaining[(j+1) % len(remaining)]
-            a,b,c = projected[ia],projected[ib],projected[ic]
-            if orient*cross2(a,b,c) <= 1e-12:
-                continue
-            if any(inside(projected[k],a,b,c) for k in remaining if k not in (ia,ib,ic)):
-                continue
-            result.append((ia,ib,ic))
-            del remaining[j]
-            ear_found = True
-            break
-        if not ear_found:
-            raise ValueError("OBJ polygon is self-intersecting or too degenerate")
-    if len(remaining) == 3:
-        result.append(tuple(remaining))
-    return result
-
-
-def _read_mtl(path):
-    materials = {}
-    current = None
-    if not os.path.isfile(path):
-        return materials
-    handle = io.open(path, "r", encoding="utf-8", errors="replace")
-    try:
-        for raw in handle:
-            parts = raw.strip().split()
-            if not parts:
-                continue
-            key = parts[0]
-            if key == "newmtl" and len(parts) > 1:
-                current = parts[1]
-                materials[current] = {}
-            elif current is not None and key in ("Ka", "Kd", "Ks") and len(parts) >= 4:
-                materials[current][key] = tuple(float(v) for v in parts[1:4])
-            elif current is not None and key in ("Ns", "d", "Tr") and len(parts) > 1:
-                materials[current][key] = float(parts[1])
-            elif current is not None and key == "map_Kd" and len(parts) > 1:
-                texture_path = " ".join(parts[1:])
-                if not os.path.isabs(texture_path):
-                    texture_path = os.path.normpath(os.path.join(os.path.dirname(path), texture_path))
-                materials[current][key] = texture_path
-    finally:
-        handle.close()
-    return materials
-
-
-def export_obj(mesh, path):
-    if mesh is None:
-        raise ValueError("No mesh to export")
-    base = os.path.splitext(path)[0]
-    mtl_path = base + ".mtl"
-    mtl_name = os.path.basename(mtl_path)
-    name = obj_unicode(mesh.name).replace(" ", "_")
-    handle = io.open(path, "w", encoding="utf-8", newline="\n")
-    try:
-        handle.write(u"# BigWorld Model Editor\n# Units: metres\n")
-        if mesh.materials or any(mesh.face_materials):
-            handle.write(u"mtllib %s\n" % mtl_name)
-        handle.write(u"o %s\n" % name)
-        for v in mesh.vertices:
-            handle.write(u"v %.9f %.9f %.9f\n" % v)
-        for uv in mesh.uvs:
-            handle.write(u"vt %.9f %.9f\n" % (uv[0], uv[1]))
-        source_normals = list(getattr(mesh, "obj_normals", []))
-        if not source_normals:
-            mesh.calculate_normals()
-            source_normals = list(mesh.normals)
-        for n in source_normals:
-            handle.write(u"vn %.9f %.9f %.9f\n" % (n[0], n[1], n[2]))
-        current_material = None
-        current_group = None
-        current_smoothing = None
-        for fi, face in enumerate(mesh.faces):
-            group = mesh.face_groups[fi] if fi < len(mesh.face_groups) else None
-            smoothing = mesh.face_smoothing[fi] if fi < len(mesh.face_smoothing) else None
-            if group != current_group and group:
-                handle.write(u"g %s\n" % obj_unicode(group))
-                current_group = group
-            if smoothing != current_smoothing:
-                handle.write(u"s %s\n" % (smoothing if smoothing else "off"))
-                current_smoothing = smoothing
-            material = mesh.face_materials[fi] if fi < len(mesh.face_materials) else None
-            if material != current_material and material:
-                handle.write(u"usemtl %s\n" % obj_unicode(material).replace(" ", "_"))
-                current_material = material
-            uv_indices = mesh.face_uvs[fi] if fi < len(mesh.face_uvs) else (None,None,None)
-            normal_indices = mesh.face_normal_indices[fi] if fi < len(mesh.face_normal_indices) else None
-            if (not normal_indices or all(v is None for v in normal_indices)) and len(source_normals) == len(mesh.faces):
-                normal_indices = (fi,fi,fi)
-            tokens = []
-            for corner in range(3):
-                vi = face[corner] + 1
-                ti = uv_indices[corner] + 1 if uv_indices and uv_indices[corner] is not None else None
-                ni = normal_indices[corner] + 1 if normal_indices and normal_indices[corner] is not None else None
-                if ti is not None and ni is not None:
-                    tokens.append(u"%d/%d/%d" % (vi,ti,ni))
-                elif ti is not None:
-                    tokens.append(u"%d/%d" % (vi,ti))
-                elif ni is not None:
-                    tokens.append(u"%d//%d" % (vi,ni))
-                else:
-                    tokens.append(u"%d" % vi)
-            handle.write(u"f %s\n" % u" ".join(tokens))
-    finally:
-        handle.close()
-    if mesh.materials or any(mesh.face_materials):
-        mtl = io.open(mtl_path, "w", encoding="utf-8", newline="\n")
-        try:
-            material_names = list(mesh.materials.keys())
-            for face_material in mesh.face_materials:
-                if face_material and face_material not in material_names:
-                    material_names.append(face_material)
-            for material_name in material_names:
-                props = mesh.materials.get(material_name, {})
-                mtl.write(u"newmtl %s\n" % obj_unicode(material_name).replace(" ", "_"))
-                for key in ("Ka","Kd","Ks"):
-                    if key in props:
-                        mtl.write(u"%s %.6f %.6f %.6f\n" % ((key,) + tuple(props[key])))
-                for key in ("Ns","d","Tr"):
-                    if key in props:
-                        mtl.write(u"%s %.6f\n" % (key, props[key]))
-                if "map_Kd" in props:
-                    texture_path = obj_unicode(props["map_Kd"])
-                    if os.path.isabs(texture_path):
-                        texture_path = os.path.relpath(texture_path, os.path.dirname(os.path.abspath(mtl_path)))
-                    texture_path = texture_path.replace("\\", "/")
-                    mtl.write(u"map_Kd %s\n" % texture_path)
-                mtl.write(u"\n")
-        finally:
-            mtl.close()
-
-
-def import_obj(path):
-    mesh = Mesh(os.path.splitext(os.path.basename(path))[0])
-    source_normals = []
-    current_material = None
-    current_group = None
-    current_smoothing = None
-    mtl_files = []
-    handle = io.open(path, "r", encoding="utf-8-sig", errors="replace")
-    try:
-        for raw in handle:
-            line = raw.strip()
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split()
-            key = parts[0]
-            if key == "o" and len(parts) > 1:
-                mesh.name = " ".join(parts[1:])
-            elif key == "v" and len(parts) >= 4:
-                mesh.add_vertex(float(parts[1]),float(parts[2]),float(parts[3]))
-            elif key == "vt" and len(parts) >= 3:
-                mesh.uvs.append((float(parts[1]),float(parts[2])))
-            elif key == "vn" and len(parts) >= 4:
-                source_normals.append((float(parts[1]),float(parts[2]),float(parts[3])))
-            elif key == "mtllib" and len(parts) > 1:
-                mtl_files.extend(parts[1:])
-            elif key == "usemtl" and len(parts) > 1:
-                current_material = " ".join(parts[1:])
-            elif key == "g":
-                current_group = " ".join(parts[1:]) if len(parts) > 1 else None
-            elif key == "s" and len(parts) > 1:
-                current_smoothing = None if parts[1].lower() == "off" else parts[1]
-            elif key == "f" and len(parts) >= 4:
-                corners = []
-                for token in parts[1:]:
-                    fields = token.split("/")
-                    vi = _obj_index(fields[0],len(mesh.vertices),"vertex")
-                    ti = _obj_index(fields[1],len(mesh.uvs),"texture") if len(fields)>1 and fields[1] else None
-                    ni = _obj_index(fields[2],len(source_normals),"normal") if len(fields)>2 and fields[2] else None
-                    corners.append((vi,ti,ni))
-                points = [mesh.vertices[c[0]] for c in corners]
-                for tri in _triangulate_obj_polygon(points):
-                    selected = [corners[i] for i in tri]
-                    mesh.add_face(selected[0][0],selected[1][0],selected[2][0])
-                    mesh.face_uvs.append(tuple(c[1] for c in selected))
-                    mesh.face_normal_indices.append(tuple(c[2] for c in selected))
-                    mesh.face_materials.append(current_material)
-                    mesh.face_groups.append(current_group)
-                    mesh.face_smoothing.append(current_smoothing)
-    finally:
-        handle.close()
-    directory = os.path.dirname(os.path.abspath(path))
-    for mtl_file in mtl_files:
-        mesh.materials.update(_read_mtl(os.path.join(directory, mtl_file)))
-    mesh.obj_normals = source_normals
-    mesh.calculate_normals()
-    if not mesh.vertices:
-        raise ValueError("OBJ file contains no vertices")
-    return mesh
+# OBJ file parsing and writing are implemented by includes/obj_worker.py.
+# The GUI exchanges typed BigWorldOBJScene JSON with that worker.
 
 
 
@@ -2028,6 +1794,8 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._pending_model_open = None
         self._pending_encode = None
         self._pending_test_decode = None
+        self._pending_obj_import = None
+        self._pending_obj_export = None
         self._orchestrator_poll_id = None
         self._orchestrator_dead_reported = False
 
@@ -3283,9 +3051,74 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                     )
                     if self._pending_model_open and self._pending_model_open.get("task_id") == event.get("task_id"):
                         self.viewport_status.configure(text="Decoding model resource...")
+                    if self._pending_obj_import and self._pending_obj_import.get("task_id") == event.get("task_id"):
+                        self.viewport_status.configure(text="Reading OBJ geometry...")
+                    if self._pending_obj_export and self._pending_obj_export.get("task_id") == event.get("task_id"):
+                        self.viewport_status.configure(text="Writing OBJ geometry...")
                 elif event_type == "TASK_RESULT":
                     result = event.get("result") or {}
                     self._log_worker_result(result)
+
+                    obj_import_pending = self._pending_obj_import
+                    if obj_import_pending and obj_import_pending.get("task_id") == event.get("task_id"):
+                        self._pending_obj_import = None
+                        if result.get("status") == "SUCCESS":
+                            try:
+                                with io.open(obj_import_pending["decoded_path"], "r", encoding="utf-8") as handle:
+                                    obj_document = json.load(handle)
+                                loaded_mesh = clone_mesh(self._obj_document_to_mesh(obj_document))
+                                self.current_project = obj_import_pending["project_dir"]
+                                self.current_source_file = obj_import_pending["original_path"]
+                                self.source_path = obj_import_pending["source_path"]
+                                self.source_mesh = loaded_mesh
+                                self._rebuild_mesh_from_source()
+                                if self.viewport is not None:
+                                    self.viewport.set_mesh(self.mesh, auto_center=False)
+                                self._update_model_info()
+                                self.viewport_status.configure(text="OBJ import complete")
+                                messagebox.showinfo(
+                                    "OBJ Import",
+                                    "OBJ model imported successfully.\n\nProject:\n%s\n\nDecoded scene:\n%s"
+                                    % (obj_import_pending["project_dir"], obj_import_pending["decoded_path"]),
+                                    parent=self
+                                )
+                            except Exception as error:
+                                LOGGER.exception("Could not load OBJ worker scene data")
+                                self.viewport_status.configure(text="OBJ import failed")
+                                messagebox.showerror(
+                                    "OBJ Import Error", str(error), parent=self
+                                )
+                        else:
+                            self.viewport_status.configure(text="OBJ import failed")
+                            messagebox.showerror(
+                                "OBJ Import Error",
+                                "The OBJ worker could not import the selected file.\n\n"
+                                "Status: %s\nCode: %s\nError: %s\n\nSee TEMP/editor.log for details."
+                                % (result.get("status"), result.get("error_code"), result.get("message")),
+                                parent=self
+                            )
+
+                    obj_export_pending = self._pending_obj_export
+                    if obj_export_pending and obj_export_pending.get("task_id") == event.get("task_id"):
+                        self._pending_obj_export = None
+                        if result.get("status") == "SUCCESS":
+                            details = result.get("details") or {}
+                            mtl_path = details.get("mtl_path")
+                            message = "OBJ file saved:\\n%s" % obj_export_pending["destination_path"]
+                            if mtl_path:
+                                message += "\\n\\nMaterial library:\\n%s" % mtl_path
+                            self.viewport_status.configure(text="OBJ export complete")
+                            messagebox.showinfo("Export OBJ", message, parent=self)
+                        else:
+                            self.viewport_status.configure(text="OBJ export failed")
+                            messagebox.showerror(
+                                "Export OBJ Error",
+                                "The OBJ worker could not export the current scene.\\n\\n"
+                                "Status: %s\\nCode: %s\\nError: %s\\n\\nSee TEMP/editor.log for details."
+                                % (result.get("status"), result.get("error_code"), result.get("message")),
+                                parent=self
+                            )
+
                     encode_pending = self._pending_encode
                     if encode_pending and encode_pending.get("task_id") == event.get("task_id"):
                         self._pending_encode = None
@@ -3624,7 +3457,55 @@ class BigWorldModelEditorWindow(tk.Toplevel):
     # OBJ operations
     # --------------------------------------------------------
 
+    def _obj_document_to_mesh(self, document):
+        """Convert worker-owned typed OBJ data into the editor's scene Mesh."""
+        if document.get("format") != "BigWorldOBJScene":
+            raise ValueError("Worker returned an invalid OBJ scene document")
+        mesh = Mesh(document.get("name") or "OBJ")
+        for vertex in document.get("vertices", []):
+            mesh.add_vertex(float(vertex[0]), float(vertex[1]), float(vertex[2]))
+        for face in document.get("faces", []):
+            mesh.add_face(int(face[0]), int(face[1]), int(face[2]))
+        mesh.uvs = [tuple(value) for value in document.get("uvs", [])]
+        mesh.obj_normals = [tuple(value) for value in document.get("normals", [])]
+        mesh.face_uvs = [tuple(value) for value in document.get("face_uvs", [])]
+        mesh.face_normal_indices = [
+            tuple(value) for value in document.get("face_normal_indices", [])
+        ]
+        mesh.materials = dict(document.get("materials", {}))
+        mesh.face_materials = list(document.get("face_materials", []))
+        mesh.face_groups = list(document.get("face_groups", []))
+        mesh.face_smoothing = list(document.get("face_smoothing", []))
+        mesh.calculate_normals()
+        return mesh
+
+    def _mesh_to_obj_document(self, mesh):
+        """Create the JSON interchange document consumed by obj_worker.py."""
+        return {
+            "format": "BigWorldOBJScene",
+            "format_version": 1,
+            "resource_extension": ".obj",
+            "name": obj_unicode(mesh.name),
+            "vertices": [list(vertex) for vertex in mesh.vertices],
+            "uvs": [list(value) for value in getattr(mesh, "uvs", [])],
+            "normals": [list(value) for value in getattr(mesh, "obj_normals", [])],
+            "faces": [list(face) for face in mesh.faces],
+            "face_uvs": [
+                list(value) for value in getattr(mesh, "face_uvs", [])
+            ],
+            "face_normal_indices": [
+                list(value) for value in getattr(mesh, "face_normal_indices", [])
+            ],
+            "face_materials": list(getattr(mesh, "face_materials", [])),
+            "face_groups": list(getattr(mesh, "face_groups", [])),
+            "face_smoothing": list(getattr(mesh, "face_smoothing", [])),
+            "materials": dict(getattr(mesh, "materials", {})),
+            "unsupported_records": [],
+            "warnings": []
+        }
+
     def _import_obj(self, selected_path=None):
+        """Stage an OBJ project and decode it asynchronously with obj_worker.py."""
         path = selected_path
         if not path:
             path = filedialog.askopenfilename(
@@ -3635,41 +3516,52 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                     ("All files", "*.*")
                 ]
             )
-
         if not path:
             return
-
-        try:
-            # Parse first; only a valid OBJ becomes the active working project.
-            loaded_mesh = clone_mesh(import_obj(path))
-            project_dir, staged_entry = self._create_working_project(
-                path, "obj"
-            )
-            self.current_project = project_dir
-            self.current_source_file = path
-            self.source_path = staged_entry
-            self.source_mesh = loaded_mesh
-            self._rebuild_mesh_from_source()
-
-            if self.viewport is not None:
-                self.viewport.set_mesh(self.mesh, auto_center=False)
-
-            self._update_model_info()
-
-            messagebox.showinfo(
-                "OBJ Import",
-                "OBJ model imported successfully.",
-                parent=self
-            )
-
-        except Exception as error:
-
-            LOGGER.exception("Editor operation failed")
+        if self.orchestrator is None or not self.orchestrator.is_alive():
             messagebox.showerror(
-                "OBJ Import Error",
-                str(error),
+                "OBJ Import",
+                "The background task manager is not available.",
                 parent=self
             )
+            return
+        if self._pending_obj_import is not None or self._pending_obj_export is not None:
+            messagebox.showwarning(
+                "Background Processing",
+                "Wait for the current OBJ operation to finish.",
+                parent=self
+            )
+            return
+        if os.path.splitext(path)[1].lower() != ".obj":
+            messagebox.showwarning(
+                "OBJ Import", "Select a .obj file.", parent=self
+            )
+            return
+        try:
+            project_dir, staged_entry = self._create_working_project(path, "obj")
+            decoded_dir = os.path.join(project_dir, "Decoded")
+            if not os.path.isdir(decoded_dir):
+                os.makedirs(decoded_dir)
+            decoded_path = os.path.join(
+                decoded_dir, os.path.basename(staged_entry) + ".json"
+            )
+            task_id = self.orchestrator.submit({
+                "operation": "DECODE",
+                "source_path": staged_entry,
+                "destination_path": decoded_path
+            })
+            self._pending_obj_import = {
+                "task_id": task_id,
+                "project_dir": project_dir,
+                "original_path": os.path.abspath(path),
+                "source_path": staged_entry,
+                "decoded_path": decoded_path
+            }
+            self.viewport_status.configure(text="Importing OBJ in background...")
+            LOGGER.info("Queued OBJ import: %s -> %s", staged_entry, decoded_path)
+        except Exception as error:
+            LOGGER.exception("Failed to queue OBJ import")
+            messagebox.showerror("OBJ Import Error", str(error), parent=self)
 
     def _mesh_with_model_rotation(self):
         if self.mesh is None or self.viewport is None:
@@ -3706,6 +3598,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         return result
 
     def _export_obj(self):
+        """Export the current scene through the dedicated OBJ worker."""
         if self.mesh is None:
             messagebox.showwarning(
                 "Export OBJ",
@@ -3713,36 +3606,58 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 parent=self
             )
             return
-
         path = filedialog.asksaveasfilename(
             parent=self,
             title="Export OBJ",
             defaultextension=".obj",
-            filetypes=[
-                ("Wavefront OBJ", "*.obj")
-            ]
+            filetypes=[("Wavefront OBJ", "*.obj")]
         )
-
         if not path:
             return
-
-        try:
-            export_obj(self._mesh_with_model_rotation(), path)
-
-            messagebox.showinfo(
-                "Export OBJ",
-                "OBJ file saved:\n%s" % path,
-                parent=self
-            )
-
-        except Exception as error:
-
-            LOGGER.exception("Editor operation failed")
+        if os.path.splitext(path)[1].lower() != ".obj":
+            path += ".obj"
+        if self.orchestrator is None or not self.orchestrator.is_alive():
             messagebox.showerror(
-                "Export OBJ Error",
-                str(error),
+                "Export OBJ",
+                "The background task manager is not available.",
                 parent=self
             )
+            return
+        if self._pending_obj_import is not None or self._pending_obj_export is not None:
+            messagebox.showwarning(
+                "Background Processing",
+                "Wait for the current OBJ operation to finish.",
+                parent=self
+            )
+            return
+        scene_path = os.path.join(
+            self._project_root(),
+            "obj_export_scene_%d_%d.json" % (int(time.time() * 1000), os.getpid())
+        )
+        try:
+            document = self._mesh_to_obj_document(
+                self._mesh_with_model_rotation()
+            )
+            with io.open(scene_path, "w", encoding="utf-8") as handle:
+                json.dump(document, handle, ensure_ascii=True, indent=2)
+                handle.write(u"\n")
+            task_id = self.orchestrator.submit({
+                "operation": "ENCODE",
+                "source_path": scene_path,
+                "destination_path": os.path.abspath(path)
+            })
+            self._pending_obj_export = {
+                "task_id": task_id,
+                "scene_path": scene_path,
+                "destination_path": os.path.abspath(path)
+            }
+            self.viewport_status.configure(text="Exporting OBJ in background...")
+            LOGGER.info(
+                "Queued OBJ export: %s -> %s", scene_path, os.path.abspath(path)
+            )
+        except Exception as error:
+            LOGGER.exception("Failed to queue OBJ export")
+            messagebox.showerror("Export OBJ Error", str(error), parent=self)
 
     # --------------------------------------------------------
     # BigWorld primitive import
