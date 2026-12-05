@@ -116,6 +116,78 @@ class ProjectExplorer(object):
         except Exception:
             return None
 
+
+    def _evidence_lines(self, path, needles, limit=4):
+        content = self._read_text(path)
+        if content is None:
+            return []
+        found = []
+        for number, line in enumerate(content.splitlines(), 1):
+            low = line.lower()
+            if any(needle.lower() in low for needle in needles):
+                found.append((number, line.strip()[:220]))
+                if len(found) >= limit:
+                    break
+        return found
+
+    def format_evidence(self):
+        """Build a deterministic ledger from dispatcher and worker source."""
+        includes_dir = os.path.join(self.project_root, "includes")
+        dispatcher = os.path.join(includes_dir, "worker_dispatcher.py")
+        manager = os.path.join(includes_dir, "ai", "manager.py")
+        dispatcher_text = self._read_text(dispatcher) or u""
+        manager_text = self._read_text(manager) or u""
+        routes = {
+            ".model": "model_worker.py",
+            ".visual_processed": "visual_processed_worker.py",
+            ".primitives_processed": "primitives_processed_worker.py",
+            ".xml": "packed_section_worker.py"
+        }
+        blocks = []
+        for extension, worker_name in routes.items():
+            worker_path = os.path.join(includes_dir, worker_name)
+            worker_text = self._read_text(worker_path) or u""
+            expected = extension in worker_text.lower()
+            has_decoder = ("def decode_bytes" in worker_text or
+                           "class packedsectiondecoder" in worker_text.lower() or
+                           "def run_worker" in worker_text or
+                           "def run_task" in worker_text)
+            route_lines = self._evidence_lines(dispatcher,
+                (extension, worker_name), 3)
+            worker_lines = self._evidence_lines(worker_path,
+                ("EXPECTED_EXTENSION", "def decode_bytes",
+                 "class PackedSectionDecoder", "def run_worker",
+                 "def run_task"), 4)
+            if os.path.isfile(worker_path) and expected and has_decoder and route_lines:
+                status = "CONFIRMED"
+                explanation = "Dedicated worker is wired through the dispatcher and contains an extension check plus decoder/worker entry point."
+            else:
+                status = "REFERENCED"
+                explanation = "A route is listed, but the worker/decoder evidence is incomplete."
+            blocks.append(u"%s | %s\\n%s" % (extension, status, explanation))
+            for number, line in route_lines:
+                blocks.append(u"  ROUTER %s:%d: %s" % (self._relative(dispatcher), number, line))
+            for number, line in worker_lines:
+                blocks.append(u"  WORKER %s:%d: %s" % (self._relative(worker_path), number, line))
+
+        auxiliary = {
+            ".obj": ("def _analyze_obj", ".obj"),
+            ".mtl": (".mtl", "_analyze_active_resource"),
+            ".mfm": (".mfm", "_analyze_active_resource"),
+            ".json": (".json", "json.load")
+        }
+        for extension, needles in auxiliary.items():
+            lines = self._evidence_lines(manager, needles, 3)
+            if lines:
+                blocks.append(u"%s | REFERENCED\\nAuxiliary text/metadata handling exists; this does not prove a dedicated binary resource parser." % extension)
+                for number, line in lines:
+                    blocks.append(u"  HANDLER %s:%d: %s" % (self._relative(manager), number, line))
+            else:
+                blocks.append(u"%s | UNKNOWN\\nNo handler evidence found in the inspected AI manager." % extension)
+        for extension in (".fx", ".png", ".txt", ".bin"):
+            blocks.append(u"%s | UNKNOWN\\nNo specialized route or format handler was verified in the inspected dispatcher/AI manager." % extension)
+        return u"\\n".join(blocks)
+
     def build_context(self, question, active_file=None):
         if active_file and not isinstance(active_file, text_type):
             active_file = _decode(active_file)
@@ -171,5 +243,6 @@ class ProjectExplorer(object):
                 parts.append(u"ACTIVE RESOURCE: " + self._relative(active_file))
             else:
                 parts.append("ACTIVE RESOURCE is outside the shared project root; its contents were not read.")
+        parts.append(u"DETERMINISTIC FORMAT EVIDENCE LEDGER (source paths and line numbers are authoritative):\\n" + self.format_evidence())
         parts.append("Binary model/resource files are listed but are not sent as text. Analyze them only through the editor's resource workers and explicit user-provided analysis results.")
         return u"\n".join(parts)
