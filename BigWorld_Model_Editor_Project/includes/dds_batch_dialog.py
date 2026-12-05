@@ -421,9 +421,10 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
 
     def _on_close(self):
         if self.busy:
-            if not messagebox.askyesno(
-                    "DDS Processing", "A background operation is running. Close this window anyway?",
-                    parent=self):
-                return
+            messagebox.showwarning(
+                "DDS Processing",
+                "Wait for the current background operation to finish before closing this window.",
+                parent=self)
+            return
         self._closing = True
         self.destroy()
