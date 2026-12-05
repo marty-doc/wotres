@@ -164,7 +164,7 @@ class ProjectExplorer(object):
             else:
                 status = "REFERENCED"
                 explanation = "A route is listed, but the worker/decoder evidence is incomplete."
-            blocks.append(u"%s | %s\\n%s" % (extension, status, explanation))
+            blocks.append(u"%s | %s\n%s" % (extension, status, explanation))
             for number, line in route_lines:
                 blocks.append(u"  ROUTER %s:%d: %s" % (self._relative(dispatcher), number, line))
             for number, line in worker_lines:
@@ -179,14 +179,14 @@ class ProjectExplorer(object):
         for extension, needles in auxiliary.items():
             lines = self._evidence_lines(manager, needles, 3)
             if lines:
-                blocks.append(u"%s | REFERENCED\\nAuxiliary text/metadata handling exists; this does not prove a dedicated binary resource parser." % extension)
+                blocks.append(u"%s | REFERENCED\nAuxiliary text/metadata handling exists; this does not prove a dedicated binary resource parser." % extension)
                 for number, line in lines:
                     blocks.append(u"  HANDLER %s:%d: %s" % (self._relative(manager), number, line))
             else:
-                blocks.append(u"%s | UNKNOWN\\nNo handler evidence found in the inspected AI manager." % extension)
+                blocks.append(u"%s | UNKNOWN\nNo handler evidence found in the inspected AI manager." % extension)
         for extension in (".fx", ".png", ".txt", ".bin"):
-            blocks.append(u"%s | UNKNOWN\\nNo specialized route or format handler was verified in the inspected dispatcher/AI manager." % extension)
-        return u"\\n".join(blocks)
+            blocks.append(u"%s | UNKNOWN\nNo specialized route or format handler was verified in the inspected dispatcher/AI manager." % extension)
+        return u"\n".join(blocks)
 
     def build_context(self, question, active_file=None):
         if active_file and not isinstance(active_file, text_type):
@@ -243,6 +243,6 @@ class ProjectExplorer(object):
                 parts.append(u"ACTIVE RESOURCE: " + self._relative(active_file))
             else:
                 parts.append("ACTIVE RESOURCE is outside the shared project root; its contents were not read.")
-        parts.append(u"DETERMINISTIC FORMAT EVIDENCE LEDGER (source paths and line numbers are authoritative):\\n" + self.format_evidence())
+        parts.append(u"DETERMINISTIC FORMAT EVIDENCE LEDGER (source paths and line numbers are authoritative):\n" + self.format_evidence())
         parts.append("Binary model/resource files are listed but are not sent as text. Analyze them only through the editor's resource workers and explicit user-provided analysis results.")
         return u"\n".join(parts)
