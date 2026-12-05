@@ -96,10 +96,56 @@ class AIManager(object):
         with self._lock:
             self.mode = mode
 
+    def _analyze_obj(self, active_file):
+        stats = {"vertices": 0, "texture_coordinates": 0, "normals": 0,
+                 "polygons": 0, "triangles_estimate": 0,
+                 "materials": [], "material_libraries": []}
+        materials = set()
+        libraries = set()
+        try:
+            with open(active_file, "rb") as handle:
+                for raw_line in handle:
+                    line = raw_line.decode("utf-8", "replace").strip()
+                    if not line or line.startswith("#"):
+                        continue
+                    fields = line.split()
+                    if not fields:
+                        continue
+                    if fields[0] == "v":
+                        stats["vertices"] += 1
+                    elif fields[0] == "vt":
+                        stats["texture_coordinates"] += 1
+                    elif fields[0] == "vn":
+                        stats["normals"] += 1
+                    elif fields[0] == "f":
+                        stats["polygons"] += 1
+                        stats["triangles_estimate"] += max(0, len(fields) - 3)
+                    elif fields[0] == "usemtl" and len(fields) > 1:
+                        materials.add(fields[1])
+                    elif fields[0] == "mtllib" and len(fields) > 1:
+                        libraries.update(fields[1:])
+            stats["materials"] = sorted(materials)
+            stats["material_libraries"] = sorted(libraries)
+            return {"status": "SUCCESS", "resource_type": ".obj",
+                    "path": active_file, "details": stats}
+        except Exception as error:
+            return {"status": "ANALYSIS_ERROR", "path": active_file, "message": str(error)}
+
     def _analyze_active_resource(self, active_file):
         if not active_file or not os.path.isfile(active_file):
             return None
         extension = os.path.splitext(active_file)[1].lower()
+        if extension == ".obj":
+            return self._analyze_obj(active_file)
+        if extension == ".json":
+            try:
+                with open(active_file, "r") as handle:
+                    document = json.load(handle)
+                if document.get("resource_extension") not in (
+                        ".model", ".visual_processed", ".primitives_processed"):
+                    return None
+            except Exception:
+                return None
         if extension not in (".model", ".visual_processed", ".primitives_processed", ".xml", ".json"):
             return None
         try:
