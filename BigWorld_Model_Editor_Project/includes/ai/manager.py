@@ -150,7 +150,7 @@ class AIManager(object):
                 active_analysis = self._analyze_active_resource(active_file)
                 if active_analysis is not None:
                     analysis_text = json.dumps(active_analysis, ensure_ascii=True, indent=2)
-                    context += "\\n\\nACTIVE RESOURCE WORKER ANALYSIS (read-only):\\n" + analysis_text[:12000]
+                    context += "\n\nACTIVE RESOURCE WORKER ANALYSIS (read-only):\n" + analysis_text[:12000]
                 messages = [{"role": "system", "content": SYSTEM_PROMPT},
                             {"role": "system", "content": "READ-ONLY PROJECT CONTEXT:\n" + context}]
                 # Local chat history stays local. Internet requests receive only
