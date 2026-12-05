@@ -62,6 +62,10 @@ class AIManager(object):
         with self._lock:
             return self._running
 
+    def is_busy(self):
+        with self._lock:
+            return self._active
+
     def set_mode(self, mode):
         if mode not in ("Local", "Local + Internet"):
             mode = "Local"
