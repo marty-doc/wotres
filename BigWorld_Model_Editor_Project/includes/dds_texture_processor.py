@@ -137,6 +137,7 @@ def recommend(header, role, profile):
         reason.append("Texture role is unknown: preserve format")
     return {
         "role": role, "profile": profile,
+        "source_width": width, "source_height": height,
         "source_format": current_format, "target_format": target_format,
         "max_dimension": target_size,
         "resize_required": bool(target_size and max(width, height) > target_size),
