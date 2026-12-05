@@ -275,19 +275,32 @@ def run_worker(request):
             result.update({"status":"success","code":"OK","message":"PackedSection encoded",
                            "warnings":warns,"details":{"output_size":len(raw)}})
         else:
-            with open(src,"rb") as f: raw = f.read()
-            doc = PackedSectionDecoder(raw).decode()
+            source_is_json = src.lower().endswith(".json")
+            if source_is_json:
+                with open(src,"r") as f: doc = json.load(f)
+                if doc.get("resource_extension") not in (None,EXPECTED_EXTENSION):
+                    raise ValueError("Typed JSON belongs to another resource type")
+                raw,warns = encode_document(doc)
+                if op == "decode":
+                    raise ValueError("Input is already typed JSON; use check, analyze or encode")
+            else:
+                if not src.lower().endswith(EXPECTED_EXTENSION):
+                    raise ValueError("This worker accepts only %s resources" % EXPECTED_EXTENSION)
+                with open(src,"rb") as f: raw = f.read()
+                doc = PackedSectionDecoder(raw).decode()
+                warns = []
             count = 0
             stack = [doc["root"]]
             while stack:
                 n = stack.pop(); count += 1; stack.extend(n.get("children",[]))
-            details = {"node_count":count,"record_layout":doc["record_layout"],"source_size":len(raw)}
+            details = {"node_count":count,"record_layout":doc.get("record_layout"),
+                       "source_size":len(raw),"format":doc.get("format"),
+                       "typed_json_input":source_is_json}
             if op == "decode":
                 if not dst: dst = src + ".json"
                 if os.path.abspath(dst) == os.path.abspath(src):
                     raise ValueError("Output path must not overwrite the input file")
                 with open(dst,"w") as f: json.dump(doc,f,ensure_ascii=True,indent=2)
-                details["format"] = doc.get("format")
                 details["decoded_size"] = os.path.getsize(dst)
                 result.update({"status":"success","code":"OK","message":"Decoded to typed JSON",
                                "details":details})
@@ -303,11 +316,13 @@ def run_worker(request):
                                "message":"Semantic PackedSection round-trip completed",
                                "warnings":warns,
                                "details":{"semantic_equal":again["root"]==doc["root"],
-                                          "byte_identical":raw==encoded,"source_size":len(raw),
-                                          "output_size":len(encoded),"record_layout":doc["record_layout"]}})
+                                          "byte_identical":None if source_is_json else raw==encoded,
+                                          "source_size":len(raw),"output_size":len(encoded),
+                                          "record_layout":doc["record_layout"],
+                                          "typed_json_input":source_is_json}})
             else:
                 result.update({"status":"success","code":"OK","message":"PackedSection validation passed",
-                               "details":details})
+                               "warnings":warns,"details":details})
         result["output_path"] = dst
     except Exception as exc:
         result.update({"status":"error","code":"WORKER_ERROR","message":text_type(exc),
