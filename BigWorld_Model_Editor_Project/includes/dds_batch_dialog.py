@@ -219,6 +219,12 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
         rows = []
         total = len(files)
         for index, path in enumerate(files):
+            self.events.put(("started", "analyze", index + 1, total, {
+                "source": path, "relative": os.path.relpath(path, source),
+                "role": "…", "dimensions": "Reading header",
+                "format": "…", "status": "PROCESSING",
+                "warnings": [], "error": None
+            }))
             try:
                 result = dispatch(
                     "analyze", path, includes_dir=self.includes_dir,
@@ -280,6 +286,13 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
         results = []
         for index, row in enumerate(rows):
             destination = output_path_for(source, output, row["source"])
+            self.events.put(("started", "optimize", index + 1, total, {
+                "source": row["source"], "relative": row["relative"],
+                "role": row.get("role", "UNKNOWN"),
+                "dimensions": row.get("dimensions", "?"),
+                "format": row.get("format", "?"),
+                "status": "PROCESSING", "warnings": [], "error": None
+            }))
             try:
                 if row.get("status") == "ERROR":
                     result = {"status": "error", "error": row.get("error") or "Analysis failed"}
@@ -391,7 +404,12 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
             while True:
                 event = self.events.get_nowait()
                 kind = event[0]
-                if kind == "progress":
+                if kind == "started":
+                    mode, current, total, row = event[1:]
+                    self._update_row(row)
+                    self.status_var.set(
+                        "%s %d / %d: %s" % (mode.title(), current, total, row.get("relative")))
+                elif kind == "progress":
                     mode, current, total, row = event[1:]
                     self.progress_var.set((float(current) / max(1, total)) * 100.0)
                     self._update_row(row)
