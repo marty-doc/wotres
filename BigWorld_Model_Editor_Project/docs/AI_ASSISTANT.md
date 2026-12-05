@@ -36,7 +36,7 @@ Restart the editor after changing environment variables.
 
 ## Internet provider
 
-The Internet provider uses an OpenAI-compatible Chat Completions endpoint. It is available only when the main GUI mode is **Local + Internet**.
+The Internet provider uses an OpenAI-compatible Chat Completions endpoint. It is available only when the main GUI mode is **Local + Internet**. This first implementation connects to a cloud AI model; it does not perform live web searches or browse arbitrary websites.
 
 Set the API key outside the project, as a Windows environment variable:
 
