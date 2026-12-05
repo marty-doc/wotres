@@ -254,6 +254,8 @@ def run_worker(request):
                 raise ValueError("Typed JSON belongs to another resource type")
             raw, warns = encode_document(doc)
             if not dst: dst = os.path.splitext(src)[0] + "_encoded" + EXPECTED_EXTENSION
+            if os.path.abspath(dst) == os.path.abspath(src):
+                raise ValueError("Output path must not overwrite the input file")
             _atomic_write(dst,raw)
             result.update({"status":"success","code":"OK","message":"PackedSection encoded",
                            "warnings":warns,"details":{"output_size":len(raw)}})
@@ -267,12 +269,16 @@ def run_worker(request):
             details = {"node_count":count,"record_layout":doc["record_layout"],"source_size":len(raw)}
             if op == "decode":
                 if not dst: dst = src + ".json"
+                if os.path.abspath(dst) == os.path.abspath(src):
+                    raise ValueError("Output path must not overwrite the input file")
                 with open(dst,"w") as f: json.dump(doc,f,ensure_ascii=True,indent=2)
                 result.update({"status":"success","code":"OK","message":"Decoded to typed JSON",
                                "details":details})
             elif op == "roundtrip":
                 encoded,warns = encode_document(doc)
                 if not dst: dst = src + ".roundtrip"
+                if os.path.abspath(dst) == os.path.abspath(src):
+                    raise ValueError("Output path must not overwrite the input file")
                 _atomic_write(dst,encoded)
                 again = PackedSectionDecoder(encoded).decode()
                 result.update({"status":"success" if again["root"]==doc["root"] else "error",
