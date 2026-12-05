@@ -402,7 +402,7 @@ def write_obj(doc, path):
     try:
         handle.write(u"# Wavefront OBJ exported by BigWorld Model Editor\n")
         if has_materials:
-            handle.write(u"mtllib %s\n" % mtl_name)
+            handle.write(u"mtllib \"%s\"\n" % mtl_name.replace(u"\"", u"\\\""))
         name = _text(doc.get("name") or "Mesh").replace(" ", "_")
         handle.write(u"o %s\n" % name)
         for vertex in doc.get("vertices", []):
