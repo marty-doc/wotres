@@ -13,7 +13,8 @@ SKIP_DIRS = set((".git", "__pycache__", "TEMP", ".idea", ".vscode",
                  ".venv", "venv", "Conversations", "Cache"))
 MAX_FILE_BYTES = 256 * 1024
 MAX_WALK_FILES = 3000
-MAX_CONTEXT_CHARS = 22000
+# Keep prompts modest for CPU-only 3B models. This is characters, not tokens.
+MAX_CONTEXT_CHARS = 12000
 
 try:
     text_type = unicode
@@ -52,11 +53,8 @@ class ProjectExplorer(object):
         self.project_root = root
 
     def _inside_root(self, path):
-        # Normalize Windows/Python 2 byte paths before resolving symlinks.
         if not isinstance(path, text_type):
             path = _decode(path)
-        # Resolve symlinks before checking containment so a project link cannot
-        # expose files located outside the selected project directory.
         candidate = os.path.realpath(os.path.abspath(path))
         root = os.path.realpath(self.project_root)
         if candidate == root:
@@ -78,8 +76,7 @@ class ProjectExplorer(object):
             dirs[:] = [name for name in dirs if name not in SKIP_DIRS]
             for name in names:
                 full = os.path.join(current, name)
-                rel = self._relative(full)
-                files.append(rel)
+                files.append(self._relative(full))
                 if len(files) >= MAX_WALK_FILES:
                     return sorted(files), True
         return sorted(files), False
@@ -91,8 +88,7 @@ class ProjectExplorer(object):
             document_info = archive.getinfo("word/document.xml")
             if document_info.file_size > 2 * 1024 * 1024:
                 return None
-            raw = archive.read("word/document.xml")
-            root = ET.fromstring(raw)
+            root = ET.fromstring(archive.read("word/document.xml"))
             paragraphs = []
             for node in root.iter():
                 if node.tag.endswith("}t") and node.text:
@@ -156,14 +152,14 @@ class ProjectExplorer(object):
         parts = []
         root_text = self.project_root if isinstance(self.project_root, text_type) else _decode(self.project_root)
         parts.append(u"PROJECT ROOT: " + root_text)
-        parts.append("PROJECT FILE INVENTORY (relative paths):")
-        parts.append(u"\n".join(inventory[:500]))
+        parts.append("PROJECT FILE INVENTORY (relative paths; truncated):")
+        parts.append(u"\n".join(inventory[:250]))
         if truncated:
             parts.append("[Inventory truncated at %d files]" % MAX_WALK_FILES)
 
         used = sum(len(part) for part in parts)
-        for score, rel, content in ranked[:8]:
-            excerpt = content[:3500]
+        for score, rel, content in ranked[:5]:
+            excerpt = content[:1800]
             block = u"\n--- FILE: %s (relevance %d) ---\n%s" % (rel, score, excerpt)
             if used + len(block) > MAX_CONTEXT_CHARS:
                 break
