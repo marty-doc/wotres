@@ -29,6 +29,19 @@ jobs:
       - name: Run AI project-explorer tests
         run: python BigWorld_Model_Editor_Project/tests/ai_smoke.py
 
+  texconv-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            BigWorld_Model_Editor_Project
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify bundled texconv.exe and run real DDS conversion
+        run: python BigWorld_Model_Editor_Project/tests/texconv_smoke.py
+
   python27-compat:
     runs-on: ubuntu-latest
     container:
