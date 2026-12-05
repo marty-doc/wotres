@@ -59,9 +59,12 @@ class ProjectExplorer(object):
 
     def _relative(self, path):
         try:
-            return os.path.relpath(path, self.project_root).replace("\\", "/")
+            relative = os.path.relpath(path, self.project_root)
         except Exception:
-            return path
+            relative = path
+        if not isinstance(relative, text_type):
+            relative = _decode(relative)
+        return relative.replace(u"\\", u"/")
 
     def inventory(self):
         files = []
@@ -140,16 +143,17 @@ class ProjectExplorer(object):
         ranked.sort(key=lambda item: (-item[0], item[1]))
 
         parts = []
-        parts.append("PROJECT ROOT: " + self.project_root)
+        root_text = self.project_root if isinstance(self.project_root, text_type) else _decode(self.project_root)
+        parts.append(u"PROJECT ROOT: " + root_text)
         parts.append("PROJECT FILE INVENTORY (relative paths):")
-        parts.append("\n".join(inventory[:500]))
+        parts.append(u"\n".join(inventory[:500]))
         if truncated:
             parts.append("[Inventory truncated at %d files]" % MAX_WALK_FILES)
 
         used = sum(len(part) for part in parts)
         for score, rel, content in ranked[:8]:
             excerpt = content[:3500]
-            block = "\n--- FILE: %s (relevance %d) ---\n%s" % (rel, score, excerpt)
+            block = u"\n--- FILE: %s (relevance %d) ---\n%s" % (rel, score, excerpt)
             if used + len(block) > MAX_CONTEXT_CHARS:
                 break
             parts.append(block)
@@ -157,8 +161,8 @@ class ProjectExplorer(object):
 
         if active_file:
             if self._inside_root(active_file):
-                parts.append("ACTIVE RESOURCE: " + self._relative(active_file))
+                parts.append(u"ACTIVE RESOURCE: " + self._relative(active_file))
             else:
                 parts.append("ACTIVE RESOURCE is outside the shared project root; its contents were not read.")
         parts.append("Binary model/resource files are listed but are not sent as text. Analyze them only through the editor's resource workers and explicit user-provided analysis results.")
-        return "\n".join(parts)
+        return u"\n".join(parts)
