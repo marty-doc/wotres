@@ -73,6 +73,22 @@ disk I/O and storage; lower dimensions and block-compressed formats reduce
 texture memory/bandwidth. Measure actual client load time and GPU usage before
 choosing a default profile.
 
+## Editor batch workflow
+
+Open the 3D editor, expand the **Texture DDS** section in the left panel, and
+choose **Optimize DDS Folder...**. Select a source folder and a separate
+output folder, choose Small / Medium / Large, and run **Analyze** first.
+The preview lists each texture's detected role, dimensions, source format and
+safe handling notes. **Optimize** then processes the analyzed set in a
+background thread so the main editor remains responsive.
+
+The output folder mirrors the source folder's relative directory structure.
+The source and output trees may not overlap, and existing output files are
+never overwritten. Special `_ID`, shadow-map and unknown textures are
+reported as skipped. The run creates timestamped JSON and CSV reports with
+per-file status, input/output sizes, format, and estimated compressed GPU
+storage. A new analysis is required after changing the profile.
+
 ## Worker interface
 
 Analysis (no external executable required):
