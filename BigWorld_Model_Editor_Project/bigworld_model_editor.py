@@ -2018,6 +2018,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.current_source_file = None
 
         self.variables = {}
+        self.ai_manager = None
+        self.ai_window = None
+        self.ai_mode_var = tk.StringVar()
+        self.ai_mode_var.set("Local")
+        self.ai_toggle_button = None
+        self.ai_mode_combo = None
         self.orchestrator = None
         self._pending_model_open = None
         self._pending_encode = None
@@ -2046,6 +2052,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self._create_initial_mesh()
 
     def _on_editor_close(self):
+        # AI requests are isolated from the editor and are stopped without blocking Tk.
+        try:
+            if self.ai_manager is not None:
+                self.ai_manager.stop()
+        except Exception:
+            LOGGER.exception("Failed to stop AI manager during editor shutdown")
         # Остановка оркестратора не должна блокировать закрытие окна.
         try:
             if self.orchestrator is not None:
@@ -2089,6 +2101,75 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 str(error),
                 parent=self
             )
+\n    def _active_ai_file(self):
+        return self.current_source_file or self.source_path
+
+    def _toggle_ai(self):
+        if self.ai_manager is not None and self.ai_manager.is_running():
+            self._stop_ai()
+            return
+        try:
+            from includes.ai.manager import AIManager
+            project_root = os.path.dirname(os.path.abspath(__file__))
+            if self.ai_manager is None:
+                self.ai_manager = AIManager(
+                    project_root,
+                    mode=self.ai_mode_var.get(),
+                    active_file_callback=self._active_ai_file
+                )
+            self.ai_manager.set_mode(self.ai_mode_var.get())
+            self.ai_manager.start()
+            if self.ai_toggle_button is not None:
+                self.ai_toggle_button.configure(text="Stop AI")
+            if self.ai_window is None or not self.ai_window.winfo_exists():
+                from includes.ai.assistant_window import AIAssistantWindow
+                self.ai_window = AIAssistantWindow(self, self.ai_manager)
+            else:
+                self.ai_window.deiconify()
+                self.ai_window.on_ai_started()
+            LOGGER.info("BigWorld AI started; mode=%s", self.ai_mode_var.get())
+        except Exception as error:
+            LOGGER.exception("Could not start BigWorld AI")
+            if self.ai_toggle_button is not None:
+                self.ai_toggle_button.configure(text="Start AI")
+            messagebox.showerror(
+                "BigWorld AI",
+                "Could not start AI assistant. Check TEMP/editor.log.\\n\\n%s" % error,
+                parent=self
+            )
+
+    def _stop_ai(self):
+        try:
+            if self.ai_manager is not None:
+                self.ai_manager.stop()
+            if self.ai_toggle_button is not None:
+                self.ai_toggle_button.configure(text="Start AI")
+            if self.ai_window is not None and self.ai_window.winfo_exists():
+                self.ai_window.on_ai_stopped()
+            LOGGER.info("BigWorld AI stopped")
+        except Exception:
+            LOGGER.exception("Failed to stop BigWorld AI")
+            messagebox.showerror("BigWorld AI", "Could not stop AI cleanly. See TEMP/editor.log.", parent=self)
+
+    def _on_ai_mode_change(self, event=None):
+        mode = self.ai_mode_var.get()
+        if self.ai_manager is not None:
+            self.ai_manager.set_mode(mode)
+        if self.ai_window is not None:
+            try:
+                self.ai_window.on_mode_changed()
+            except Exception:
+                LOGGER.exception("Could not update AI window mode")
+        LOGGER.info("BigWorld AI mode changed to %s", mode)
+
+    def _open_ai_window(self):
+        if self.ai_manager is None or not self.ai_manager.is_running():
+            self._toggle_ai()
+            return
+        if self.ai_window is not None and self.ai_window.winfo_exists():
+            self.ai_window.deiconify()
+            self.ai_window.lift()
+
 
     def _get_value(self, name, default=0.0):
         return safe_float(
@@ -2124,8 +2205,26 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             main_toolbar, text="DDS", command=self._load_dds
         ).pack(side=tk.LEFT, padx=4)
         ttk.Button(
-            main_toolbar, text="Assistant", command=self._open_assistant_window
+            main_toolbar, text="Resource Analysis", command=self._open_assistant_window
         ).pack(side=tk.LEFT, padx=4)
+
+        # AI controls stay at the upper-right corner, separate from resource actions.
+        ai_controls = ttk.Frame(main_toolbar)
+        ai_controls.pack(side=tk.RIGHT, padx=(8, 0))
+        self.ai_toggle_button = ttk.Button(
+            ai_controls, text="Start AI", command=self._toggle_ai
+        )
+        self.ai_toggle_button.pack(side=tk.LEFT, padx=(0, 5))
+        self.ai_mode_combo = ttk.Combobox(
+            ai_controls, textvariable=self.ai_mode_var,
+            values=("Local", "Local + Internet"),
+            state="readonly", width=17
+        )
+        self.ai_mode_combo.pack(side=tk.LEFT, padx=(0, 5))
+        self.ai_mode_combo.bind("<<ComboboxSelected>>", self._on_ai_mode_change)
+        ttk.Button(
+            ai_controls, text="AI Window", command=self._open_ai_window
+        ).pack(side=tk.LEFT)
 
         ttk.Separator(self).pack(side=tk.TOP, fill=tk.X, padx=6, pady=(2, 0))
 
