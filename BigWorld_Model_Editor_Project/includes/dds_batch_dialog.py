@@ -48,8 +48,8 @@ def validate_folder_pair(source_dir, output_dir):
         raise ValueError("Output folder must differ from the source folder.")
     try:
         common = os.path.commonpath([source, output])
-    except AttributeError:
-        # Python 2.7 compatibility.
+    except (AttributeError, ValueError):
+        # Python 2.7 compatibility and different Windows drive roots.
         common = os.path.commonprefix([source.rstrip(os.sep) + os.sep,
                                        output.rstrip(os.sep) + os.sep])
         if common and not common.endswith(os.sep):
@@ -223,11 +223,7 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
                 details = result.get("details") or {}
                 plan = details.get("plan") or {}
                 dimensions = "%s x %s" % (
-                    details.get("width", "?"), details.get("height", "?"))
-                # Header dimensions are included by the processor's plan only
-                # through source analysis; use plan-independent detail fallback.
-                if dimensions == "? x ?":
-                    dimensions = "See report"
+                    plan.get("source_width", "?"), plan.get("source_height", "?"))
                 reasons = plan.get("reasons") or result.get("warnings") or []
                 row = {
                     "source": path,
