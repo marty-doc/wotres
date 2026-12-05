@@ -51,7 +51,7 @@ Optional variables:
 
 Restart the editor after setting the key. The key is not stored in the repository or in the assistant's conversation history.
 
-When **Internet** is selected for a message, the question and the retrieved text context from the project are sent to the configured provider. Do not select Internet for confidential project material. Binary resource contents are not included automatically.
+When **Internet** is selected for a message, the current question and retrieved readable project context are sent to the configured provider. Previous chat turns are not included in Internet requests; chat history is kept for Local requests only. Do not select Internet for confidential project material. Binary resource contents are not included automatically.
 
 ## Scope and evidence rules
 
