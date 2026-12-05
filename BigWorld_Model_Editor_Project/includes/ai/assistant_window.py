@@ -26,6 +26,31 @@ class AIAssistantWindow(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self._poll_id = self.after(150, self._poll)
 
+    def _as_unicode(self, value):
+        """Normalize Tk/provider text to Unicode for reliable Cyrillic display."""
+        try:
+            unicode_type = unicode
+        except NameError:
+            unicode_type = str
+        if isinstance(value, unicode_type):
+            return value
+        if value is None:
+            return u""
+        if not isinstance(value, bytes):
+            try:
+                return unicode_type(value)
+            except Exception:
+                return u""
+        for encoding in ("utf-8", "cp1251"):
+            try:
+                return value.decode(encoding)
+            except Exception:
+                pass
+        try:
+            return value.decode("latin-1")
+        except Exception:
+            return u""
+
     def _build_ui(self):
         top = ttk.Frame(self)
         top.pack(fill=tk.X, padx=8, pady=8)
@@ -40,7 +65,9 @@ class AIAssistantWindow(tk.Toplevel):
             fill=tk.X, padx=10, pady=(0, 6))
         body = ttk.Frame(self)
         body.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
-        self.output = tk.Text(body, wrap=tk.WORD, state=tk.DISABLED)
+        # Use a Windows font with Cyrillic glyphs and keep all chat text Unicode.
+        chat_font = ("Segoe UI", 10)
+        self.output = tk.Text(body, wrap=tk.WORD, state=tk.DISABLED, font=chat_font)
         scroll = ttk.Scrollbar(body, orient=tk.VERTICAL, command=self.output.yview)
         self.output.configure(yscrollcommand=scroll.set)
         self.output.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
@@ -48,7 +75,8 @@ class AIAssistantWindow(tk.Toplevel):
         bottom = ttk.Frame(self)
         bottom.pack(fill=tk.X, padx=8, pady=(0, 8))
         self.question_var = tk.StringVar()
-        self.question_entry = ttk.Entry(bottom, textvariable=self.question_var)
+        self.question_entry = ttk.Entry(bottom, textvariable=self.question_var,
+                                        font=("Segoe UI", 10))
         self.question_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
         self.question_entry.bind("<Return>", self._send_event)
         self.send_button = ttk.Button(bottom, text="Send", command=self._send)
@@ -80,6 +108,7 @@ class AIAssistantWindow(tk.Toplevel):
         self._update_provider_options()
 
     def _write(self, value):
+        value = self._as_unicode(value)
         self.output.configure(state=tk.NORMAL)
         self.output.insert(tk.END, value)
         self.output.see(tk.END)
@@ -90,7 +119,7 @@ class AIAssistantWindow(tk.Toplevel):
         return "break"
 
     def _send(self):
-        question = self.question_var.get().strip()
+        question = self._as_unicode(self.question_var.get()).strip()
         if not question:
             return
         provider = self.provider_var.get()
