@@ -30,7 +30,7 @@ def _decode(raw):
 
 def _tokens(value):
     value = value.lower()
-    return [item for item in re.split(r"[^a-z0-9_\u0400-\u04ff]+", value)
+    return [item for item in re.split(u"[^a-z0-9_а-яё]+", value.lower())
             if len(item) > 1]
 
 
