@@ -2130,11 +2130,16 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             LOGGER.info("BigWorld AI started; mode=%s", self.ai_mode_var.get())
         except Exception as error:
             LOGGER.exception("Could not start BigWorld AI")
+            try:
+                if self.ai_manager is not None:
+                    self.ai_manager.stop()
+            except Exception:
+                LOGGER.exception("Could not clean up failed AI startup")
             if self.ai_toggle_button is not None:
                 self.ai_toggle_button.configure(text="Start AI")
             messagebox.showerror(
                 "BigWorld AI",
-                "Could not start AI assistant. Check TEMP/editor.log.\\n\\n%s" % error,
+                "Could not start AI assistant. Check TEMP/editor.log.\n\n%s" % error,
                 parent=self
             )
 
