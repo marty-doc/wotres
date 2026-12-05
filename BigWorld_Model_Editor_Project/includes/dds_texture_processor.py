@@ -133,6 +133,23 @@ def recommend(header, role, profile):
         "reasons": reason
     }
 
+def _find_executable(name):
+    """Python 2.7-compatible executable lookup."""
+    if os.path.isfile(name):
+        return name
+    extensions = os.environ.get("PATHEXT", ".EXE;.BAT;.CMD").split(";")
+    candidates = [name]
+    if not os.path.splitext(name)[1]:
+        candidates.extend([name + ext.lower() for ext in extensions])
+        candidates.extend([name + ext.upper() for ext in extensions])
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        folder = folder.strip("\\\"")
+        for candidate in candidates:
+            full = os.path.join(folder or os.curdir, candidate)
+            if os.path.isfile(full):
+                return full
+    return None
+
 def find_texconv(requested=None, includes_dir=None):
     candidates = []
     if requested:
@@ -147,9 +164,10 @@ def find_texconv(requested=None, includes_dir=None):
         ])
     candidates.append("texconv.exe")
     for candidate in candidates:
-        if candidate and (os.path.isfile(candidate) or
-                          (candidate == "texconv.exe" and shutil.which(candidate))):
-            return candidate
+        if candidate:
+            found = _find_executable(candidate)
+            if found:
+                return found
     return None
 
 def run_worker(request):
@@ -181,6 +199,8 @@ def run_worker(request):
             raise ValueError("optimize requires output_path")
         if os.path.normcase(os.path.abspath(source)) == os.path.normcase(os.path.abspath(output)):
             raise ValueError("Output must differ from source; source textures are never overwritten")
+        if os.path.exists(output):
+            raise ValueError("Output already exists; choose a new destination to avoid overwriting resources")
         if not plan["target_format"]:
             result["status"] = "skipped"
             result["warnings"].append("No safe target format could be selected")
