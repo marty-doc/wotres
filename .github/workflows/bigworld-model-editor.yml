@@ -41,7 +41,7 @@ jobs:
       - name: Verify Python 2.7 runtime
         run: python --version
       - name: Compile editor and AI modules with Python 2.7
-        run: python -m py_compile BigWorld_Model_Editor_Project/bigworld_model_editor.py BigWorld_Model_Editor_Project/includes/obj_worker.py BigWorld_Model_Editor_Project/includes/dds_worker.py BigWorld_Model_Editor_Project/includes/worker_dispatcher.py BigWorld_Model_Editor_Project/includes/task_orchestrator.py BigWorld_Model_Editor_Project/includes/orchestrator/editor_assistant.py BigWorld_Model_Editor_Project/includes/ai/project_explorer.py BigWorld_Model_Editor_Project/includes/ai/providers.py BigWorld_Model_Editor_Project/includes/ai/manager.py BigWorld_Model_Editor_Project/includes/ai/assistant_window.py
+        run: python -m py_compile BigWorld_Model_Editor_Project/bigworld_model_editor.py BigWorld_Model_Editor_Project/includes/obj_worker.py BigWorld_Model_Editor_Project/includes/dds_worker.py BigWorld_Model_Editor_Project/includes/dds_texture_processor.py BigWorld_Model_Editor_Project/includes/worker_dispatcher.py BigWorld_Model_Editor_Project/includes/task_orchestrator.py BigWorld_Model_Editor_Project/includes/orchestrator/editor_assistant.py BigWorld_Model_Editor_Project/includes/ai/project_explorer.py BigWorld_Model_Editor_Project/includes/ai/providers.py BigWorld_Model_Editor_Project/includes/ai/manager.py BigWorld_Model_Editor_Project/includes/ai/assistant_window.py
       - name: Run resource round-trip tests with Python 2.7
         run: python BigWorld_Model_Editor_Project/tests/worker_smoke.py
       - name: Run AI project-explorer tests with Python 2.7
