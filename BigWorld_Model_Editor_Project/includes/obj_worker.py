@@ -352,7 +352,7 @@ def _write_mtl(path, doc):
     try:
         for name in names:
             props = materials.get(name, {}) or {}
-            handle.write(u"newmtl %s\n" % _text(name).replace(" ", "_"))
+            handle.write(u"newmtl %s\n" % _text(name))
             for key in ("Ka", "Kd", "Ks"):
                 if key in props:
                     values = tuple(float(v) for v in props[key][:3])
@@ -429,7 +429,7 @@ def write_obj(doc, path):
         for face_index, face in enumerate(doc.get("faces", [])):
             group = face_groups[face_index] if face_index < len(face_groups) else None
             if group != current_group:
-                handle.write(u"g %s\n" % (_text(group).replace(" ", "_") if group else "default"))
+                handle.write(u"g %s\n" % (_text(group) if group else "default"))
                 current_group = group
             smooth = smoothing[face_index] if face_index < len(smoothing) else None
             if smooth != current_smoothing:
@@ -438,7 +438,7 @@ def write_obj(doc, path):
             material = face_materials[face_index] if face_index < len(face_materials) else None
             if material != current_material:
                 if material:
-                    handle.write(u"usemtl %s\n" % _text(material).replace(" ", "_"))
+                    handle.write(u"usemtl %s\n" % _text(material))
                 current_material = material
             uv_face = uv_faces[face_index] if face_index < len(uv_faces) else (None, None, None)
             normal_face = normal_faces[face_index] if face_index < len(normal_faces) else (None, None, None)
