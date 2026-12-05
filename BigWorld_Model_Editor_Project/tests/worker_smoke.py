@@ -1,19 +1,39 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
-import os,sys,tempfile,io,json,struct
+import os,sys,tempfile,io,json,struct,subprocess
 
 PROJECT_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0,PROJECT_ROOT)
 
 from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker, dds_worker, dds_texture_processor
-from includes.worker_dispatcher import dispatch
+from includes.worker_dispatcher import dispatch, _communicate_with_timeout, DispatchError
 
 SAMPLES=os.path.join(PROJECT_ROOT,"samples")
 
 def require(condition,message):
     if not condition:
         raise AssertionError(message)
+
+
+def run_dispatch_timeout_smoke():
+    process=subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(5)"],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    started=__import__("time").time()
+    try:
+        try:
+            _communicate_with_timeout(process, b"", 1)
+            raise AssertionError("Worker timeout was not enforced")
+        except DispatchError as error:
+            require("timed out" in str(error).lower(),
+                    "Unexpected timeout error: " + str(error))
+    finally:
+        if process.poll() is None:
+            process.kill()
+    elapsed=__import__("time").time()-started
+    require(elapsed < 4, "Worker timeout took too long: %s seconds" % elapsed)
+    print("Worker timeout smoke test passed")
 
 
 def run_mtl_smoke():
@@ -252,6 +272,7 @@ def run():
     })
     require(packed==packed_again,"Unknown value bytes were not preserved")
 
+    run_dispatch_timeout_smoke()
     run_obj_smoke()
     run_mtl_smoke()
     run_dds_smoke()
