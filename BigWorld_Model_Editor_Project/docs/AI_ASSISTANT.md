@@ -9,7 +9,7 @@ The assistant is limited to BigWorld/Core model and resource research for World 
 - **Local** allows requests only to the local Ollama service.
 - **Local + Internet** enables both Local and Internet providers. Select the provider for each message in the assistant window.
 
-The assistant retrieves relevant readable source, documentation and knowledge files from this project for each question. It does not execute project code, and it never writes or deletes project files. Binary model/resource files are listed in the project inventory but are not uploaded to an AI provider automatically.
+The assistant retrieves relevant readable source, documentation and knowledge files from this project for each question, including text extracted from DOCX research documents. If a supported model resource is currently open in the editor, the matching read-only worker analyzes it and the assistant receives the structured analysis result. Raw binary bytes are not sent. The assistant does not execute project code, and it never writes or deletes project files.
 
 ## Local provider (recommended)
 
@@ -51,7 +51,7 @@ Optional variables:
 
 Restart the editor after setting the key. The key is not stored in the repository or in the assistant's conversation history.
 
-When **Internet** is selected for a message, the current question and retrieved readable project context are sent to the configured provider. Previous chat turns are not included in Internet requests; chat history is kept for Local requests only. Do not select Internet for confidential project material. Binary resource contents are not included automatically.
+When **Internet** is selected for a message, the current question, retrieved readable project context and any structured active-resource worker analysis are sent to the configured provider. Previous chat turns are not included in Internet requests; chat history is kept for Local requests only. Do not select Internet for confidential project material. Raw binary resource contents are never included automatically.
 
 ## Scope and evidence rules
 
