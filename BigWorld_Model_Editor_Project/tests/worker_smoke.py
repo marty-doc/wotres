@@ -39,7 +39,29 @@ def run():
     for path in (model,visual,primitives):
         result=dispatch("analyze",path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
         require(result.get("status")=="SUCCESS","Subprocess dispatch failed: "+str(result))
-    print("Worker smoke tests passed: model, visual_processed, primitives_processed, subprocess routing")
+
+    # Synthetic unknown value: decoding and re-encoding must retain its exact bytes.
+    import base64
+    opaque=b"\x00\xff\x10"
+    opaque_text=u"\x00\u00ff\x10"
+    document={
+        "format":"BigWorldPackedSection","record_layout":"HI",
+        "resource_extension":".model",
+        "root":{"name":"root","node_kind":"section","type":"section","type_id":0,
+                "children":[{"name":"opaque","node_kind":"value","type":"unknown",
+                             "type_id":7,"value":opaque_text,"original_value":opaque_text,
+                             "raw_base64":base64.b64encode(opaque).decode("ascii")}]
+               }
+    }
+    packed,_=model_worker.encode_document(document)
+    decoded=model_worker.PackedSectionDecoder(packed).decode()
+    packed_again,_=model_worker.encode_document({
+        "format":"BigWorldPackedSection","record_layout":decoded["record_layout"],
+        "root":decoded["root"]
+    })
+    require(packed==packed_again,"Unknown value bytes were not preserved")
+
+    print("Worker smoke tests passed: three formats, subprocess routing, UNKNOWN byte preservation")
 
 if __name__=="__main__":
     run()
