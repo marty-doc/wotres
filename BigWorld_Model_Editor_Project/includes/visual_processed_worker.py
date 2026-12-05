@@ -248,6 +248,8 @@ def run_worker(request):
             raise ValueError("Unsupported operation: %s" % op)
         if not src or not os.path.isfile(src):
             raise ValueError("Input file does not exist")
+        if op != "encode" and not src.lower().endswith(EXPECTED_EXTENSION):
+            raise ValueError("This worker accepts only %s resources" % EXPECTED_EXTENSION)
         if op == "encode":
             with open(src,"r") as f: doc = json.load(f)
             if doc.get("resource_extension") not in (None,EXPECTED_EXTENSION):
@@ -272,6 +274,8 @@ def run_worker(request):
                 if os.path.abspath(dst) == os.path.abspath(src):
                     raise ValueError("Output path must not overwrite the input file")
                 with open(dst,"w") as f: json.dump(doc,f,ensure_ascii=True,indent=2)
+                details["format"] = doc.get("format")
+                details["decoded_size"] = os.path.getsize(dst)
                 result.update({"status":"success","code":"OK","message":"Decoded to typed JSON",
                                "details":details})
             elif op == "roundtrip":
