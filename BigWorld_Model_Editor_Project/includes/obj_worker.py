@@ -17,6 +17,7 @@ import math
 import tempfile
 import traceback
 import shutil
+import shlex
 
 FORMAT_NAME = "BigWorldOBJScene"
 FORMAT_VERSION = 1
@@ -138,7 +139,7 @@ def _read_mtl(path, warnings):
     handle = io.open(path, "r", encoding="utf-8", errors="replace")
     try:
         for raw in handle:
-            parts = raw.strip().split()
+            parts = shlex.split(raw, comments=True, posix=True)
             if not parts or parts[0].startswith("#"):
                 continue
             key = parts[0]
@@ -184,7 +185,9 @@ def read_obj(path):
             line = raw.strip()
             if not line or line.startswith("#"):
                 continue
-            parts = line.split()
+            parts = shlex.split(line, comments=True, posix=True)
+            if not parts:
+                continue
             key = parts[0]
             try:
                 if key == "v":
@@ -192,13 +195,21 @@ def read_obj(path):
                         raise ValueError("vertex requires at least three coordinates")
                     if len(vertices) >= MAX_VERTICES:
                         raise ValueError("OBJ exceeds %d vertices" % MAX_VERTICES)
-                    vertices.append(tuple(_finite(v, "OBJ vertex") for v in parts[1:4]))
+                    xyz = [_finite(v, "OBJ vertex") for v in parts[1:4]]
+                    if len(parts) > 4:
+                        weight = _finite(parts[4], "OBJ vertex weight")
+                        if abs(weight) < 1e-20:
+                            raise ValueError("OBJ homogeneous vertex weight cannot be zero")
+                        xyz = [value / weight for value in xyz]
+                    vertices.append(tuple(xyz))
                 elif key == "vt":
-                    if len(parts) < 3:
-                        raise ValueError("texture coordinate requires at least two values")
+                    if len(parts) < 2:
+                        raise ValueError("texture coordinate requires at least one value")
                     if len(uvs) >= MAX_UVS:
                         raise ValueError("OBJ exceeds %d texture coordinates" % MAX_UVS)
-                    uvs.append(tuple(_finite(v, "OBJ texture coordinate") for v in parts[1:3]))
+                    u = _finite(parts[1], "OBJ texture coordinate")
+                    v = _finite(parts[2], "OBJ texture coordinate") if len(parts) > 2 else 0.0
+                    uvs.append((u, v))
                 elif key == "vn":
                     if len(parts) < 4:
                         raise ValueError("normal requires three coordinates")
