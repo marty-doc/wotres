@@ -376,8 +376,10 @@ def _write_mtl(path, doc):
                 texture = _text(props["map_Kd"])
                 if os.path.isabs(texture):
                     texture = os.path.relpath(texture, os.path.dirname(os.path.abspath(path)))
-                texture_value = texture.replace("\\\\", "/").replace(u"\"", u"\\\\\"")
-                handle.write(u"map_Kd \"%s\"\\n" % texture_value)
+                texture_value = texture.replace("\\", "/")
+                if any(character.isspace() for character in texture_value):
+                    texture_value = u'"' + texture_value + u'"'
+                handle.write(u"map_Kd %s\n" % texture_value)
             handle.write(u"\n")
     finally:
         handle.close()
