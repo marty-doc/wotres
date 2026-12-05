@@ -46,7 +46,7 @@ def _unline(value):
         else:
             output.append(value[index])
             index += 1
-    return "".join(output)
+    return text_type("").join(output)
 
 def _value(type_id, raw):
     kind = "unknown"
