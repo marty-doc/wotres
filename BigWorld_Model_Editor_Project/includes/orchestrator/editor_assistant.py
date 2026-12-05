@@ -7,7 +7,7 @@ try:
 except (ImportError,ValueError):
  from worker_dispatcher import dispatch
 
-RESOURCE_TYPES=(".model",".visual_processed",".primitives_processed",".obj")
+RESOURCE_TYPES=(".model",".visual_processed",".primitives_processed",".obj",".mtl")
 class EditorAssistantOrchestrator(object):
  def __init__(self,includes_dir=None):
   self.includes_dir=includes_dir
