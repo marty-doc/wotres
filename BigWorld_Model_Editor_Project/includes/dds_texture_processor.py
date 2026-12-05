@@ -214,8 +214,15 @@ def run_worker(request):
             allowed = ("BC1_UNORM", "BC3_UNORM", "BC5_UNORM")
             if requested_format not in allowed:
                 raise ValueError("Unsupported target_format: %s" % requested_format)
-            if requested_format == "BC5_UNORM" and role == "ANM":
-                raise ValueError("BC5 conversion of DXT5nm ANM is blocked until channel repacking and client support are verified")
+            if requested_format == "BC1_UNORM" and plan["source_format"] in ("DXT5", "BC3", "BC3_UNORM", "BC3_UNORM_SRGB") and not request.get("allow_alpha_loss"):
+                raise ValueError("BC3-to-BC1 may discard alpha; set allow_alpha_loss only after verifying the texture does not use alpha")
+            if requested_format == "BC5_UNORM":
+                if role != "ANM":
+                    raise ValueError("BC5 output is reserved for normal maps")
+                if plan["source_format"] in ("DXT5", "BC3", "BC3_UNORM", "BC3_UNORM_SRGB"):
+                    raise ValueError("BC5 conversion of DXT5nm ANM is blocked until Alpha/Green channel repacking and client support are verified")
+                if request.get("normal_map_layout") != "rg":
+                    raise ValueError("BC5 requires explicit normal_map_layout=rg; channel semantics cannot be guessed")
             plan["target_format"] = requested_format
 
         includes_dir = request.get("includes_dir") or os.path.dirname(os.path.abspath(__file__))
