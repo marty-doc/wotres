@@ -3200,7 +3200,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                             messagebox.showinfo(
                                 "Test Decode",
                                 "Binary resource decoded to typed JSON and validated.\n\n"
-                                "Source:\n%s\n\nDecoded XML:\n%s\n\n"
+                                "Source:\n%s\n\nDecoded typed JSON:\n%s\n\n"
                                 "The JSON preserves typed values and original bytes for unknown fields."
                                 % (
                                     decode_test_pending["source_path"],
