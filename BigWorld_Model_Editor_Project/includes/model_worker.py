@@ -31,10 +31,22 @@ def _text(raw):
         return raw.decode("latin1")
 
 def _line(value):
-    return text_type(value).replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
+    value = text_type(value).replace("\\", "\\\\")
+    return value.replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
 
 def _unline(value):
-    return text_type(value).replace("\\r", "\r").replace("\\n", "\n").replace("\\t", "\t")
+    value = text_type(value)
+    output = []
+    index = 0
+    escapes = {"r":"\r", "n":"\n", "t":"\t", "\\":"\\"}
+    while index < len(value):
+        if value[index] == "\\" and index + 1 < len(value) and value[index + 1] in escapes:
+            output.append(escapes[value[index + 1]])
+            index += 2
+        else:
+            output.append(value[index])
+            index += 1
+    return "".join(output)
 
 def _value(type_id, raw):
     kind = "unknown"
@@ -216,7 +228,8 @@ def encode_document(doc):
         return struct.pack("<HI",len(children),(own_type<<28)|len(own_raw)) + b"".join(records) + b"".join(payloads)
     root = serialize(doc["root"])
     table = b"".join(x+b"\x00" for x in names) + b"\x00"
-    return struct.pack("<IB",MAGIC,0) + table + root, warnings
+    trailing = _unb64(doc["root"].get("trailing_base64", ""))
+    return struct.pack("<IB",MAGIC,0) + table + root + trailing, warnings
 
 def _atomic_write(path, data):
     folder = os.path.dirname(os.path.abspath(path))
