@@ -16,6 +16,7 @@ import json
 import math
 import tempfile
 import traceback
+import shutil
 
 FORMAT_NAME = "BigWorldOBJScene"
 FORMAT_VERSION = 1
@@ -459,12 +460,44 @@ def write_obj(doc, path):
                     corners.append(u"%d//%d" % (vi, ni))
                 else:
                     corners.append(u"%d" % vi)
-            handle.write(u"f %s\n" % u" ".join(corners))
+            handle.write(u"f %s\\n" % u" ".join(corners))
+        # Keep unsupported OBJ directives in the interchange document and
+        # write them back unchanged; vertex and attribute indices stay stable.
+        for record in doc.get("unsupported_records", []):
+            raw_record = record.get("text", "") if isinstance(record, dict) else record
+            if raw_record:
+                handle.write(_text(raw_record).rstrip(u"\\r\\n") + u"\\n")
     finally:
         handle.close()
+
+    texture_warnings = []
     if has_materials:
-        _write_mtl(mtl_path, doc)
-    return {"obj_path": path, "mtl_path": mtl_path if has_materials else None}
+        export_doc = dict(doc)
+        export_materials = {}
+        texture_dir = os.path.join(folder, "textures")
+        for material_name, properties in (doc.get("materials", {}) or {}).items():
+            props = dict(properties or {})
+            texture = props.get("map_Kd")
+            if texture:
+                texture = _text(texture)
+                texture_source = texture
+                if not os.path.isabs(texture_source):
+                    texture_source = os.path.normpath(os.path.join(folder, texture_source))
+                if os.path.isfile(texture_source):
+                    if not os.path.isdir(texture_dir):
+                        os.makedirs(texture_dir)
+                    texture_name = os.path.basename(texture_source)
+                    texture_target = os.path.join(texture_dir, texture_name)
+                    if os.path.abspath(texture_source) != os.path.abspath(texture_target):
+                        shutil.copy2(texture_source, texture_target)
+                    props["map_Kd"] = "textures/" + texture_name
+                else:
+                    texture_warnings.append("Diffuse texture was not found and was not copied: %s" % texture)
+            export_materials[material_name] = props
+        export_doc["materials"] = export_materials
+        _write_mtl(mtl_path, export_doc)
+    return {"obj_path": path, "mtl_path": mtl_path if has_materials else None,
+            "warnings": texture_warnings}
 
 
 def _load_document(path):
@@ -518,6 +551,7 @@ def run_worker(request):
             result.update({"status": "success", "code": "OK",
                            "message": "OBJ export completed",
                            "output_path": paths["obj_path"],
+                           "warnings": paths.get("warnings", []),
                            "details": dict(stats, mtl_path=paths["mtl_path"])})
         else:
             if source_ext == ".obj":
@@ -559,7 +593,7 @@ def run_worker(request):
                                "code": "OK" if same else "ROUNDTRIP_MISMATCH",
                                "message": "OBJ semantic round-trip completed" if same else "OBJ round-trip changed supported scene data",
                                "output_path": paths["obj_path"],
-                               "warnings": warnings,
+                               "warnings": warnings + paths.get("warnings", []),
                                "details": dict(stats, semantic_equal=same,
                                                mtl_path=paths["mtl_path"])})
             else:
