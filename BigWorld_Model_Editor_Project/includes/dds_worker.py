@@ -52,7 +52,7 @@ def _text(value):
         return str(value)
 
 def _fourcc(raw):
-    return raw.decode("ascii", "replace").rstrip("\\x00")
+    return raw.decode("ascii", "replace").rstrip("\x00")
 
 def _flags(value, mapping):
     return [name for bit, name in sorted(mapping.items()) if value & bit]
