@@ -44,7 +44,8 @@ def _communicate_with_timeout(proc, payload, timeout_seconds):
         reader = threading.Thread(target=_communicate)
         reader.daemon = True
         reader.start()
-        if not finished.wait(timeout_seconds):
+        finished.wait(timeout_seconds)
+        if not finished.is_set():
             try:
                 proc.kill()
             except Exception:
