@@ -6,7 +6,7 @@ PROJECT_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0,PROJECT_ROOT)
 
-from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker, dds_worker
+from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker, dds_worker, dds_texture_processor
 from includes.worker_dispatcher import dispatch
 
 SAMPLES=os.path.join(PROJECT_ROOT,"samples")
@@ -81,6 +81,55 @@ def run_dds_smoke():
     assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
     require(assistant.classify(source).get("supported"),"Assistant did not recognize DDS")
     require(assistant.classify(json_path).get("supported"),"Assistant did not recognize typed DDS JSON")
+
+def run_dds_texture_processor_smoke():
+    folder=tempfile.mkdtemp(prefix="bw_dds_optimizer_smoke_")
+    source=os.path.join(folder,"sample_AM.dds")
+    special=os.path.join(folder,"sample_ID.dds")
+    output=os.path.join(folder,"optimized_AM.dds")
+    pixel_format=[32,4,struct.unpack("<I",b"DXT1")[0],0,0,0,0,0]
+    values=[124,0x1007,2,4,8,0,0]+([0]*11)+pixel_format+[0x1000,0,0,0,0]
+    raw=b"DDS "+struct.pack("<31I",*values)+b"12345678"
+    for path in (source,special):
+        with open(path,"wb") as handle:
+            handle.write(raw)
+
+    header=dds_worker.parse_dds(raw)
+    plan=dds_texture_processor.recommend(header,"AM","small")
+    require(plan["target_format"]=="BC1_UNORM","AM DXT1 recommendation must be BC1")
+    require(plan["max_dimension"]==512,"Small profile AM limit mismatch")
+    require(dds_texture_processor.classify_texture(source)=="AM","AM role detection failed")
+    require(dds_texture_processor.classify_texture(special)=="ID","ID role detection failed")
+    require(dds_texture_processor.estimate_texture_bytes(4,2,8,1)==8,
+            "BC1 GPU memory estimate mismatch")
+
+    skipped=dds_texture_processor.run_worker({
+        "operation":"optimize","input_path":special,"output_path":output
+    })
+    require(skipped.get("status")=="skipped","ID textures must be preserved by default")
+    require(not os.path.exists(output),"Special texture optimization unexpectedly wrote output")
+
+    blocked=dds_texture_processor.run_worker({
+        "operation":"optimize","input_path":os.path.join(folder,"sample_ANM.dds"),
+        "output_path=unused"
+    })
+    # An explicit BC5 request for DXT5nm is rejected before invoking texconv.
+    anm=os.path.join(folder,"sample_ANM.dds")
+    with open(anm,"wb") as handle:
+        handle.write(raw)
+    blocked=dds_texture_processor.run_worker({
+        "operation":"optimize","input_path":anm,
+        "output_path":os.path.join(folder,"anm_BC5.dds"),
+        "target_format":"BC5_UNORM"
+    })
+    require(blocked.get("status")=="error" and "channel repacking" in blocked.get("error",""),
+            "Unsafe DXT5nm-to-BC5 conversion was not blocked")
+
+    analyzed=dispatch("analyze",source,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(analyzed.get("status")=="SUCCESS","DDS analysis route failed")
+    routed=dispatch("optimize",special,output,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(routed.get("status")=="SKIPPED","DDS optimize operation was not routed to texture processor")
+    print("DDS texture processor smoke tests passed: role detection, profiles, BC estimates and safe skips")
 
 def run_obj_smoke():
     folder=tempfile.mkdtemp(prefix="bw_obj_smoke_")
@@ -203,6 +252,7 @@ def run():
     run_obj_smoke()
     run_mtl_smoke()
     run_dds_smoke()
+    run_dds_texture_processor_smoke()
     print("Worker smoke tests passed: BigWorld formats, OBJ/MTL/DDS, subprocess routing, UNKNOWN byte preservation")
 
 if __name__=="__main__":
