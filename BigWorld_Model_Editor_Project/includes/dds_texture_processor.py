@@ -307,6 +307,11 @@ def _stdio():
     return 0 if response.get("status") in ("success", "skipped") else 1
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    # Dispatcher stdio mode does not use positional CLI arguments.
+    if "--stdio" in argv:
+        return _stdio()
     import argparse
     parser = argparse.ArgumentParser(description="BigWorld DDS texture optimizer")
     parser.add_argument("operation", choices=("analyze", "optimize"))
@@ -316,8 +321,6 @@ def main(argv=None):
     parser.add_argument("--texconv", default=None)
     parser.add_argument("--stdio", action="store_true")
     args = parser.parse_args(argv)
-    if args.stdio:
-        return _stdio()
     response = run_worker({"operation": args.operation, "input_path": args.input,
                            "output_path": args.output, "profile": args.profile,
                            "texconv_path": args.texconv})
