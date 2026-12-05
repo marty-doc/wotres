@@ -27,6 +27,7 @@ def run():
         readme = os.path.join(root, "README_RU_EN.md")
         source = os.path.join(docs, "packed_section_notes.md")
         binary = os.path.join(root, "sample.model")
+        obj = os.path.join(root, "sample.obj")
         docx = os.path.join(docs, "Model_file_packing_rules.docx")
         with open(readme, "wb") as handle:
             handle.write(b"BigWorld Model Editor project")
@@ -58,6 +59,9 @@ def run():
                 pass
 
         manager = AIManager(root, mode="Local")
+        obj_analysis = manager._analyze_active_resource(obj)
+        require(obj_analysis.get("details", {}).get("triangles_estimate") == 1,
+                "Active OBJ resource was not analyzed")
         manager.start()
         require(manager.is_running(), "AI manager did not start")
         require(not manager.is_busy(), "AI manager should start idle")
