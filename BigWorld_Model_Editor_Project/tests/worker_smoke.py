@@ -6,7 +6,7 @@ PROJECT_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0,PROJECT_ROOT)
 
-from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker
+from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker, mtl_worker
 from includes.worker_dispatcher import dispatch
 
 SAMPLES=os.path.join(PROJECT_ROOT,"samples")
@@ -14,6 +14,30 @@ SAMPLES=os.path.join(PROJECT_ROOT,"samples")
 def require(condition,message):
     if not condition:
         raise AssertionError(message)
+
+
+def run_mtl_smoke():
+    folder=tempfile.mkdtemp(prefix="bw_mtl_smoke_")
+    source=os.path.join(folder,"materials.mtl")
+    output=os.path.join(folder,"materials.roundtrip.mtl")
+    json_path=os.path.join(folder,"materials.mtl.json")
+    with io.open(source,"w",encoding="utf-8") as handle:
+        handle.write(u"newmtl Paint\\nKd 0.8 0.1 0.05\\nNs 32\\nmap_Kd -s 1 1 1 \"textures/red paint.dds\"\\nvendor_custom 1 2\\nnewmtl Glass\\nTr 0.25\\n")
+    decoded=mtl_worker.run_worker({"operation":"decode","input_path":source,"output_path":json_path})
+    require(decoded.get("status")=="success","MTL decode failed: "+str(decoded))
+    with io.open(json_path,"r",encoding="utf-8") as handle:
+        doc=json.load(handle)
+    stats=mtl_worker.validate_document(doc)
+    require(stats["material_count"]==2,"MTL material count mismatch")
+    require(doc["materials"]["Paint"]["properties"]["Kd"]==[0.8,0.1,0.05],"MTL Kd mismatch")
+    require(len(doc["unsupported_records"])==1,"Unknown MTL directive was not preserved")
+    result=mtl_worker.run_worker({"operation":"roundtrip","input_path":source,"output_path":output})
+    require(result.get("status")=="success" and result.get("details",{}).get("semantic_equal"),"MTL roundtrip failed: "+str(result))
+    routed=dispatch("analyze",source,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(routed.get("status")=="SUCCESS","MTL dispatch failed: "+str(routed))
+    from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
+    assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(assistant.classify(source).get("supported"),"Assistant did not recognize MTL")
 
 def run_obj_smoke():
     folder=tempfile.mkdtemp(prefix="bw_obj_smoke_")
@@ -134,6 +158,7 @@ def run():
     require(packed==packed_again,"Unknown value bytes were not preserved")
 
     run_obj_smoke()
+    run_mtl_smoke()
     print("Worker smoke tests passed: BigWorld formats, OBJ/MTL, subprocess routing, UNKNOWN byte preservation")
 
 if __name__=="__main__":
