@@ -1,6 +1,6 @@
 # BigWorld Model Editor — project snapshot
 
-Target: Windows + Python 2.7 compatibility (Python 3 compatibility where possible).
+Target platform: Windows, Python 2.7.18 compatibility, with Python 3 support where practical.
 
 ## Run
 
@@ -8,31 +8,34 @@ Target: Windows + Python 2.7 compatibility (Python 3 compatibility where possibl
 run_editor.bat
 ```
 
-The launcher prefers `C:\Python27\python.exe` when present, otherwise it uses `python` from PATH. Tkinter is required. The 3D viewport additionally requires PyOpenGL and pyopengltk; without them the main text editor still starts, but the 3D viewport is unavailable.
+The launcher prefers C:\\Python27\\python.exe when present, otherwise it uses python from PATH. Tkinter is required. The 3D viewport additionally requires PyOpenGL and pyopengltk.
 
-## Contents
+## Format-specific workers
 
-- `bigworld_model_editor.py` — current GUI prototype from the supplied source, with non-destructive creation of adjacent `TEMP` directory at startup. Existing TEMP contents are never cleared.
-- `modules/io/` — modular I/O experiments for OBJ, primitives, PackedSection, visual, model and DDS.
-- `tools/` — auditor, converter, Havok helper, optimization orchestrator and previous workers/builders.
-- `docs/` — technical guide and original requirement documents.
-- `samples/` — sample model bundles from the supplied source archive.
-- `TEMP/` — runtime scratch directory; it is not cleaned automatically.
+The GUI background task manager now routes resource operations through subprocess workers in includes/:
 
-## Important status / safety
+- model_worker.py — .model PackedSection resources.
+- visual_processed_worker.py — .visual_processed PackedSection resources.
+- primitives_processed_worker.py — .primitives_processed BinSection container, vertex/index streams and unknown section preservation.
+- worker_dispatcher.py — selects a worker by extension (or the resource_extension field in typed JSON).
+- task_orchestrator.py — queues work and returns results to the Tk main thread; workers do not write to the GUI log.
 
-This is a consolidated development snapshot, **not a claim that every format is fully round-trip safe yet**. The current GUI has a functional OBJ-oriented mesh editor and basic file/header utilities, but the GUI's `.primitives_processed` import/export and complete `.visual_processed` / `.model` generation are not all integrated into one verified pipeline. Several helper scripts in `tools/` and `modules/io/` are research implementations and must be validated against untouched files from the target WoT client before writing production assets.
+The PackedSection workers decode to typed JSON. Unknown values are marked type: unknown, retain their numeric type ID and original bytes, and are not assigned guessed editors. Unmodified unknown values are written back from their original bytes. If the user changes an unknown value, the worker writes the entered text as UTF-8 and returns a warning that the binary meaning is unknown.
 
-The PackedSection format is especially sensitive: do not overwrite original client assets with generated files until they pass binary validation and an in-game test. Prefer writing to a separate output directory and keep backups. Havok removal is potentially destructive to destruction behavior; use the auditor/cleaner only on copies.
+The primitives worker currently decodes observed index/vertex layouts and retains each original section payload. Its current encoder performs a lossless container round-trip; it does not yet serialize edits to vertex/index arrays back into binary. This limitation is returned as a warning.
 
-## Next integration milestones
+## Assistant orchestrator
 
-1. Define one shared `MeshData` representation and make OBJ import/export tests deterministic.
-2. Validate BinSection directory layout and vertex formats against real client samples.
-3. Validate PackedSection string table, node types, offsets and recursive encoding against client-produced `.visual_processed` samples.
-4. Integrate one transactional Save Bundle pipeline: geometry → primitives → visual → model → audit.
-5. Add round-trip tests (decode → encode → compare semantics) and never report a successful export when a stage is still a placeholder.
+includes/orchestrator/editor_assistant.py provides a deterministic assistant foundation: resource classification, analysis planning, worker invocation, same-stem dependency candidates and confirmation checks for write operations. It does not call an LLM or make autonomous edits. A local-model or OpenAI API adapter should be added only after the worker contracts and UI integration are stable.
 
-## Runtime folder behavior
+## Safety and current status
 
-`TEMP` is created next to `bigworld_model_editor.py` only if it does not exist. No files are deleted from it.
+This repository is a development project, not a claim that every format or every generated asset is game-ready. Workers run outside the Tk event loop. Original input files are not selected as default output paths. Keep separate working copies and verify generated resources in the target game client before using them.
+
+The .model and .visual_processed files observed in the supplied World of Tanks samples are binary PackedSection resources. XML is a readable interchange/source representation in some tools and workflows; it must not be assumed that every file with a .model extension is plain XML. The .primitives_processed format is a separate BinSection container and must not be passed to a PackedSection decoder.
+
+Python 3 syntax checks and sample round-trip tests have been performed during development. Python 2.7.18 runtime testing still needs to be performed on the target Windows installation.
+
+## Repository hygiene
+
+Python bytecode caches are excluded by .gitignore. Do not commit __pycache__, *.pyc, runtime logs or the editor's TEMP/ directory.
