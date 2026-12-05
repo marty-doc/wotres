@@ -474,13 +474,13 @@ def write_obj(doc, path):
                     corners.append(u"%d//%d" % (vi, ni))
                 else:
                     corners.append(u"%d" % vi)
-            handle.write(u"f %s\\n" % u" ".join(corners))
+            handle.write(u"f %s\n" % u" ".join(corners))
         # Keep unsupported OBJ directives in the interchange document and
         # write them back unchanged; vertex and attribute indices stay stable.
         for record in doc.get("unsupported_records", []):
             raw_record = record.get("text", "") if isinstance(record, dict) else record
             if raw_record:
-                handle.write(_text(raw_record).rstrip(u"\\r\\n") + u"\\n")
+                handle.write(_text(raw_record).rstrip(u"\r\n") + u"\n")
     finally:
         handle.close()
 
