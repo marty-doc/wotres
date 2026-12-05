@@ -222,7 +222,7 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
             try:
                 result = dispatch(
                     "analyze", path, includes_dir=self.includes_dir,
-                    options={"profile": profile})
+                    options={"profile": profile}, timeout_seconds=30)
                 details = result.get("details") or {}
                 plan = details.get("plan") or {}
                 dimensions = "%s x %s" % (
@@ -290,7 +290,7 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
                     result = dispatch(
                         "optimize", row["source"], destination,
                         includes_dir=self.includes_dir,
-                        options={"profile": profile})
+                        options={"profile": profile}, timeout_seconds=300)
                 row["result"] = result
                 row["status"] = result.get("status", "ERROR")
                 row["error"] = result.get("error") or result.get("message")
