@@ -3,8 +3,10 @@
 from __future__ import print_function
 import os
 import re
+import zipfile
+import xml.etree.ElementTree as ET
 
-TEXT_EXTENSIONS = set((".py", ".pyw", ".md", ".txt", ".json", ".xml",
+TEXT_EXTENSIONS = set((".py", ".pyw", ".md", ".txt", ".json", ".xml", ".docx",
                        ".ini", ".cfg", ".bat", ".yml", ".yaml", ".csv"))
 SKIP_DIRS = set((".git", "__pycache__", "TEMP", ".idea", ".vscode",
                  ".venv", "venv", "Conversations", "Cache"))
@@ -72,14 +74,34 @@ class ProjectExplorer(object):
                     return sorted(files), True
         return sorted(files), False
 
+    def _read_docx(self, path):
+        archive = None
+        try:
+            archive = zipfile.ZipFile(path, "r")
+            raw = archive.read("word/document.xml")
+            root = ET.fromstring(raw)
+            paragraphs = []
+            for node in root.iter():
+                if node.tag.endswith("}t") and node.text:
+                    paragraphs.append(node.text)
+            return u"\\n".join(paragraphs)
+        except Exception:
+            return None
+        finally:
+            if archive is not None:
+                archive.close()
+
     def _read_text(self, path):
         if not self._inside_root(path):
             return None
-        if os.path.splitext(path)[1].lower() not in TEXT_EXTENSIONS:
+        extension = os.path.splitext(path)[1].lower()
+        if extension not in TEXT_EXTENSIONS:
             return None
         try:
             if os.path.getsize(path) > MAX_FILE_BYTES:
                 return None
+            if extension == ".docx":
+                return self._read_docx(path)
             with open(path, "rb") as handle:
                 return _decode(handle.read())
         except Exception:
