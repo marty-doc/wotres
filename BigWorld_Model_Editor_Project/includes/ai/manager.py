@@ -48,7 +48,9 @@ SYSTEM_PROMPT = (
     "text/metadata reading and generic file presence. Every technical claim needs a source "
     "path and line reference or must be labelled UNKNOWN. Do not invent magic values, "
     "headers, layouts, fields, semantics, or engine behavior. Preserve unknown binary data. "
-    "If evidence is absent, state that the inspected files do not establish the answer."
+    "If evidence is absent, state that the inspected files do not establish the answer. "
+        "The project root is the complete and exclusive knowledge boundary: search all "
+        "subdirectories and supported archive contents under it. Never scan or read outside it."
 )
 
 
@@ -211,7 +213,9 @@ class AIManager(object):
                 active_file = None
                 if self.active_file_callback:
                     try:
-                        active_file = self.active_file_callback()
+                        candidate = self.active_file_callback()
+                        if candidate and self.explorer._inside_root(candidate):
+                            active_file = candidate
                     except Exception:
                         active_file = None
                 context = self.explorer.build_context(question, active_file)
