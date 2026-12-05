@@ -40,6 +40,8 @@ def collect_dds_files(source_dir):
 
 
 def validate_folder_pair(source_dir, output_dir):
+    if not source_dir or not output_dir:
+        raise ValueError("Select both source and output folders.")
     source = os.path.normcase(os.path.realpath(os.path.abspath(source_dir)))
     output = os.path.normcase(os.path.realpath(os.path.abspath(output_dir)))
     if not os.path.isdir(source):
@@ -362,7 +364,12 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
         result = row.get("result") or {}
         details = row.get("details") or {}
         plan = row.get("plan") or details.get("plan") or {}
-        result_format = details.get("output_format") or plan.get("source_format") or row.get("format", "?")
+        result_format = details.get("output_format")
+        if not result_format:
+            source_format = plan.get("source_format") or row.get("format", "?")
+            target_format = plan.get("target_format")
+            result_format = "%s -> %s" % (
+                source_format, target_format or "Preserve")
         notes = row.get("error") or "; ".join(row.get("warnings") or [])
         if details.get("output_dimensions"):
             dimensions = " x ".join(str(v) for v in details["output_dimensions"])
