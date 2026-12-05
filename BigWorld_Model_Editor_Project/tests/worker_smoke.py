@@ -111,12 +111,15 @@ def run_dds_texture_processor_smoke():
 
     # An explicit BC5 request for DXT5nm is rejected before invoking texconv.
     anm=os.path.join(folder,"sample_ANM.dds")
+    dxt5_format=[32,4,struct.unpack("<I",b"DXT5")[0],0,0,0,0,0]
+    dxt5_values=[124,0x1007,4,4,16,0,0]+([0]*11)+dxt5_format+[0x1000,0,0,0,0]
+    dxt5_raw=b"DDS "+struct.pack("<31I",*dxt5_values)+b"1234567890abcdef"
     with open(anm,"wb") as handle:
-        handle.write(raw)
+        handle.write(dxt5_raw)
     blocked=dds_texture_processor.run_worker({
         "operation":"optimize","input_path":anm,
         "output_path":os.path.join(folder,"anm_BC5.dds"),
-        "target_format":"BC5_UNORM"
+        "target_format":"BC5_UNORM","normal_map_layout":"rg"
     })
     require(blocked.get("status")=="error" and "channel repacking" in blocked.get("error",""),
             "Unsafe DXT5nm-to-BC5 conversion was not blocked")
