@@ -15,6 +15,48 @@ WORKERS={
 class DispatchError(Exception):
     pass
 
+import threading
+
+def _communicate_with_timeout(proc, payload, timeout_seconds):
+    """Drain worker pipes and terminate a worker that does not return in time."""
+    try:
+        try:
+            return proc.communicate(payload, timeout=timeout_seconds)
+        except TypeError:
+            # Python 2.7 has no communicate(timeout=...). Use a daemon reader.
+            pass
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.communicate()
+            raise DispatchError("Worker timed out after %s seconds" % timeout_seconds)
+
+        state = {}
+        finished = threading.Event()
+
+        def _communicate():
+            try:
+                state["output"] = proc.communicate(payload)
+            except Exception as error:
+                state["error"] = error
+            finally:
+                finished.set()
+
+        reader = threading.Thread(target=_communicate)
+        reader.daemon = True
+        reader.start()
+        if not finished.wait(timeout_seconds):
+            try:
+                proc.kill()
+            except Exception:
+                pass
+            finished.wait(5.0)
+            raise DispatchError("Worker timed out after %s seconds" % timeout_seconds)
+        if "error" in state:
+            raise state["error"]
+        return state.get("output", ("", ""))
+    except DispatchError:
+        raise
+
 def detect_worker(path, includes_dir):
     ext=os.path.splitext(path)[1].lower()
     if ext==".json":
@@ -30,7 +72,7 @@ def detect_worker(path, includes_dir):
         return os.path.join(includes_dir,"packed_section_worker.py"),True
     raise DispatchError("No specialized worker for input: %s"%path)
 
-def dispatch(operation,source_path,destination_path=None,includes_dir=None,options=None):
+def dispatch(operation,source_path,destination_path=None,includes_dir=None,options=None,timeout_seconds=120):
     includes_dir=includes_dir or os.path.dirname(os.path.abspath(__file__))
     op=str(operation).lower()
     extension=os.path.splitext(source_path)[1].lower()
@@ -51,7 +93,16 @@ def dispatch(operation,source_path,destination_path=None,includes_dir=None,optio
     if not isinstance(payload,bytes):
         payload=payload.encode("utf-8")
     proc=subprocess.Popen([sys.executable,worker,"--stdio"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-    stdout,stderr=proc.communicate(payload)
+    try:
+        stdout,stderr=_communicate_with_timeout(proc,payload,timeout_seconds)
+    except DispatchError:
+        raise
+    except Exception as error:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+        raise DispatchError("Worker communication failed: %s"%error)
     try:
         lines=stdout.decode("utf-8","replace").strip().splitlines()
         response=json.loads(lines[-1]) if lines else {}
