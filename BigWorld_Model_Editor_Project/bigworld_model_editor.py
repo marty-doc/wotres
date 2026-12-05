@@ -2079,6 +2079,17 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         self.variables[name] = variable
         return variable
 
+    def _open_assistant_window(self):
+        try:
+            EditorAssistantWindow(self)
+        except Exception as error:
+            LOGGER.exception("Could not open assistant window")
+            messagebox.showerror(
+                "Assistant",
+                str(error),
+                parent=self
+            )
+
     def _get_value(self, name, default=0.0):
         return safe_float(
             self.variables[name].get(),
@@ -2111,6 +2122,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         ).pack(side=tk.LEFT, padx=4)
         ttk.Button(
             main_toolbar, text="DDS", command=self._load_dds
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Button(
+            main_toolbar, text="Assistant", command=self._open_assistant_window
         ).pack(side=tk.LEFT, padx=4)
 
         ttk.Separator(self).pack(side=tk.TOP, fill=tk.X, padx=6, pady=(2, 0))
@@ -4146,6 +4160,139 @@ class BigWorldTextEditor(tk.Tk):
                     return
 
         self.destroy()
+
+
+
+class EditorAssistantWindow(tk.Toplevel):
+    """Small GUI for deterministic resource planning and worker analysis."""
+
+    def __init__(self, master):
+        tk.Toplevel.__init__(self, master)
+        self.title("BigWorld Editor Assistant")
+        self.geometry("760x560")
+        self.minsize(600, 420)
+        self.master_editor = master
+        self.path_var = tk.StringVar()
+        self._analysis_thread = None
+        try:
+            import Queue
+        except ImportError:
+            import queue as Queue
+        self._result_queue = Queue.Queue()
+        from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
+        includes_dir = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "includes"
+        )
+        self.assistant = EditorAssistantOrchestrator(includes_dir=includes_dir)
+        self._build_assistant_ui()
+
+    def _build_assistant_ui(self):
+        top = ttk.Frame(self)
+        top.pack(fill=tk.X, padx=8, pady=8)
+        ttk.Label(top, text="Resource file:").pack(side=tk.LEFT)
+        entry = ttk.Entry(top, textvariable=self.path_var)
+        entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=6)
+        ttk.Button(top, text="Browse", command=self._browse).pack(side=tk.LEFT)
+        actions = ttk.Frame(self)
+        actions.pack(fill=tk.X, padx=8, pady=(0, 8))
+        ttk.Button(actions, text="Build plan", command=self._show_plan).pack(side=tk.LEFT, padx=(0, 6))
+        ttk.Button(actions, text="Analyze resource", command=self._analyze).pack(side=tk.LEFT)
+        self.assistant_status = tk.StringVar()
+        self.assistant_status.set("Ready — analysis is read-only")
+        ttk.Label(self, textvariable=self.assistant_status, anchor=tk.W).pack(
+            fill=tk.X, padx=8, pady=(0, 6)
+        )
+        body = ttk.Frame(self)
+        body.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
+        self.output = tk.Text(body, wrap=tk.WORD, font=GUI_FONT)
+        scroll = ttk.Scrollbar(body, orient=tk.VERTICAL, command=self.output.yview)
+        self.output.configure(yscrollcommand=scroll.set)
+        self.output.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        self._write_output(
+            "The assistant classifies the selected resource, proposes safe steps, "
+            "and invokes the matching format worker. It does not edit or overwrite files.\\n"
+        )
+
+    def _write_output(self, text):
+        self.output.delete("1.0", tk.END)
+        self.output.insert("1.0", text)
+
+    def _browse(self):
+        path = filedialog.askopenfilename(
+            parent=self,
+            title="Select BigWorld resource",
+            filetypes=[
+                ("BigWorld resources", "*.model *.visual_processed *.primitives_processed *.json"),
+                ("All files", "*.*")
+            ]
+        )
+        if path:
+            self.path_var.set(path)
+            self._show_plan()
+
+    def _show_plan(self):
+        path = self.path_var.get().strip()
+        if not path:
+            messagebox.showwarning("Assistant", "Select a resource file first.", parent=self)
+            return
+        try:
+            plan = self.assistant.plan(path, goal="analyze")
+            self._write_output(json.dumps(plan, ensure_ascii=True, indent=2))
+            self.assistant_status.set("Plan created — no files were changed")
+        except Exception as error:
+            LOGGER.exception("Assistant planning failed")
+            self.assistant_status.set("Planning failed")
+            self._write_output(str(error))
+
+    def _analyze(self):
+        path = self.path_var.get().strip()
+        if not path:
+            messagebox.showwarning("Assistant", "Select a resource file first.", parent=self)
+            return
+        if self._analysis_thread is not None and self._analysis_thread.is_alive():
+            self.assistant_status.set("An analysis is already running")
+            return
+        import threading
+        self.assistant_status.set("Analyzing in a worker subprocess...")
+        self._write_output("Analysis is running. The editor remains responsive.\\n")
+        self._analysis_thread = threading.Thread(
+            target=self._analysis_entry, args=(path,), name="EditorAssistantAnalysis"
+        )
+        self._analysis_thread.daemon = True
+        self._analysis_thread.start()
+        self.after(100, self._poll_analysis)
+
+    def _analysis_entry(self, path):
+        try:
+            result = self.assistant.analyze(path)
+            self._result_queue.put({"ok": True, "result": result})
+        except BaseException as error:
+            self._result_queue.put({
+                "ok": False, "message": str(error),
+                "traceback": traceback.format_exc()
+            })
+
+    def _poll_analysis(self):
+        try:
+            result = self._result_queue.get_nowait()
+        except Exception:
+            if self._analysis_thread is not None and self._analysis_thread.is_alive():
+                self.after(100, self._poll_analysis)
+            return
+        if result.get("ok"):
+            payload = result.get("result") or {}
+            self._write_output(json.dumps(payload, ensure_ascii=True, indent=2))
+            self.assistant_status.set(
+                "Analysis complete — review UNKNOWN sections and dependency candidates"
+            )
+        else:
+            LOGGER.error(
+                "Assistant analysis failed: %s\\n%s",
+                result.get("message"), result.get("traceback", "")
+            )
+            self._write_output(result.get("traceback") or result.get("message", "Unknown error"))
+            self.assistant_status.set("Analysis failed — see TEMP/editor.log")
 
 
 # ============================================================
