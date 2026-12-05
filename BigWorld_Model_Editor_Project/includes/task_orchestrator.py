@@ -188,8 +188,12 @@ class TaskOrchestrator(object):
     def _run_task_guard(self, task):
         task_id = task.get("task_id")
         try:
-            from includes import packed_section_worker
-            result = packed_section_worker.run_task(task)
+            from includes.worker_dispatcher import dispatch
+            result = dispatch(
+                task.get("operation", "check"),
+                task.get("source_path"),
+                task.get("destination_path")
+            )
             if not isinstance(result, dict):
                 raise TypeError("Worker returned a non-dictionary result")
         except BaseException as error:
@@ -198,7 +202,7 @@ class TaskOrchestrator(object):
                 "operation": task.get("operation", "UNKNOWN"),
                 "source_file": task.get("source_path"),
                 "output_file": task.get("destination_path"),
-                "error_code": "WORKER_UNHANDLED_EXCEPTION",
+                "error_code": "WORKER_DISPATCH_FAILED",
                 "error_type": error.__class__.__name__,
                 "message": str(error),
                 "details": traceback.format_exc(),
