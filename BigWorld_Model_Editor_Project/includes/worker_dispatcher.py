@@ -34,7 +34,7 @@ def dispatch(operation,source_path,destination_path=None,includes_dir=None,optio
     includes_dir=includes_dir or os.path.dirname(os.path.abspath(__file__))
     op=str(operation).lower()
     extension=os.path.splitext(source_path)[1].lower()
-    if op=="optimize" and extension==".dds":
+    if op in ("optimize","analyze") and extension==".dds":
         worker=os.path.join(includes_dir,"dds_texture_processor.py")
         legacy=False
     else:
