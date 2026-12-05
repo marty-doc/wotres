@@ -63,7 +63,7 @@ class AIAssistantWindow(tk.Toplevel):
             self.provider_var.set("Local")
         else:
             self.provider_combo.configure(values=("Local", "Internet"))
-        if not self.manager.is_running():
+        if not self.manager.is_running() or self.manager.is_busy():
             self.send_button.configure(state=tk.DISABLED)
         else:
             self.send_button.configure(state=tk.NORMAL)
