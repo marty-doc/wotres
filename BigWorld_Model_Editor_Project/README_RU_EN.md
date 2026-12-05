@@ -60,3 +60,7 @@ Run the worker and AI smoke tests with the same Python interpreter used by the e
 C:\Python27\python.exe tests\\worker_smoke.py
 C:\Python27\python.exe tests\\ai_smoke.py
 ```
+
+## Archived experiments
+
+The superseded standalone PackedSection XML converter has been moved to `tools/legacy/` for historical comparison. It is not used by the GUI and should not be used to rewrite original resources. Current resource operations use the format-specific workers in `includes/`.
