@@ -22,7 +22,7 @@ def run_mtl_smoke():
     output=os.path.join(folder,"materials.roundtrip.mtl")
     json_path=os.path.join(folder,"materials.mtl.json")
     with io.open(source,"w",encoding="utf-8") as handle:
-        handle.write(u"newmtl Paint\\nKd 0.8 0.1 0.05\\nNs 32\\nmap_Kd -s 1 1 1 \"textures/red paint.dds\"\\nvendor_custom 1 2\\nnewmtl Glass\\nTr 0.25\\n")
+        handle.write(u"newmtl Paint\nKd 0.8 0.1 0.05\nNs 32\nmap_Kd -s 1 1 1 \"textures/red paint.dds\"\nvendor_custom 1 2\nnewmtl Glass\nTr 0.25\n")
     decoded=mtl_worker.run_worker({"operation":"decode","input_path":source,"output_path":json_path})
     require(decoded.get("status")=="success","MTL decode failed: "+str(decoded))
     with io.open(json_path,"r",encoding="utf-8") as handle:
