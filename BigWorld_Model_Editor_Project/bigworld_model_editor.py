@@ -3071,7 +3071,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             raise RuntimeError("Task orchestrator is not available")
         decoded_path = os.path.join(
             project_dir, "Decoded",
-            os.path.basename(staged_entry) + ".xml"
+            os.path.basename(staged_entry) + ".json"
         )
         task_id = self.orchestrator.submit({
             "operation": "DECODE",
@@ -3199,9 +3199,9 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                             self.viewport_status.configure(text="Test decode complete")
                             messagebox.showinfo(
                                 "Test Decode",
-                                "Binary resource decoded and XML validated.\n\n"
+                                "Binary resource decoded to typed JSON and validated.\n\n"
                                 "Source:\n%s\n\nDecoded XML:\n%s\n\n"
-                                "You can compare this XML with the XML used for Test Encode."
+                                "The JSON preserves typed values and original bytes for unknown fields."
                                 % (
                                     decode_test_pending["source_path"],
                                     decode_test_pending["destination_path"]
@@ -3408,7 +3408,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             return
 
         source_path = os.path.abspath(source_path)
-        destination_path = source_path + ".xml"
+        destination_path = source_path + ".json"
         if os.path.exists(destination_path):
             overwrite = messagebox.askyesno(
                 "Overwrite decoded XML?",
