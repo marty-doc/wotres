@@ -2172,9 +2172,12 @@ class BigWorldModelEditorWindow(tk.Toplevel):
         if self.ai_manager is None or not self.ai_manager.is_running():
             self._toggle_ai()
             return
-        if self.ai_window is not None and self.ai_window.winfo_exists():
-            self.ai_window.deiconify()
-            self.ai_window.lift()
+        if self.ai_window is None or not self.ai_window.winfo_exists():
+            from includes.ai.assistant_window import AIAssistantWindow
+            self.ai_window = AIAssistantWindow(self, self.ai_manager)
+            return
+        self.ai_window.deiconify()
+        self.ai_window.lift()
 
 
     def _get_value(self, name, default=0.0):
