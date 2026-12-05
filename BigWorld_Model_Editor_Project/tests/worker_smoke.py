@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
-import os,sys,tempfile
+import os,sys,tempfile,io,json
 
 PROJECT_ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0,PROJECT_ROOT)
 
-from includes import model_worker, visual_processed_worker, primitives_processed_worker
+from includes import model_worker, visual_processed_worker, primitives_processed_worker, obj_worker
 from includes.worker_dispatcher import dispatch
 
 SAMPLES=os.path.join(PROJECT_ROOT,"samples")
@@ -14,6 +14,62 @@ SAMPLES=os.path.join(PROJECT_ROOT,"samples")
 def require(condition,message):
     if not condition:
         raise AssertionError(message)
+
+def run_obj_smoke():
+    folder=tempfile.mkdtemp(prefix="bw_obj_smoke_")
+    obj_path=os.path.join(folder,"quad.obj")
+    mtl_path=os.path.join(folder,"quad.mtl")
+    json_path=os.path.join(folder,"quad.scene.json")
+    roundtrip_path=os.path.join(folder,"quad.roundtrip.obj")
+    exported_path=os.path.join(folder,"quad.exported.obj")
+    with io.open(mtl_path,"w",encoding="utf-8") as handle:
+        handle.write(u"newmtl matte\nKd 0.8 0.7 0.6\nNs 16\n")
+    with io.open(obj_path,"w",encoding="utf-8") as handle:
+        handle.write(
+            u"# OBJ worker test\n"
+            u"mtllib quad.mtl\n"
+            u"o TestQuad\n"
+            u"v 0 0 0\n"
+            u"v 1 0 0\n"
+            u"v 1 1 0\n"
+            u"v 0 1 0\n"
+            u"vt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\n"
+            u"vn 0 0 1\n"
+            u"g Front\nusemtl matte\ns 1\n"
+            u"f -4/1/1 -3/2/1 -2/3/1 -1/4/1\n"
+        )
+    decoded=obj_worker.run_worker({
+        "operation":"decode","input_path":obj_path,"output_path":json_path
+    })
+    require(decoded.get("status")=="success","OBJ decode failed: "+str(decoded))
+    with io.open(json_path,"r",encoding="utf-8") as handle:
+        document=json.load(handle)
+    stats=obj_worker.validate_document(document)
+    require(stats["vertex_count"]==4,"OBJ vertex count mismatch")
+    require(stats["triangle_count"]==2,"OBJ quad was not triangulated")
+    require(stats["uv_count"]==4,"OBJ UV data was not read")
+    require(stats["material_count"]==1,"OBJ MTL material was not read")
+
+    roundtrip=obj_worker.run_worker({
+        "operation":"roundtrip","input_path":obj_path,"output_path":roundtrip_path
+    })
+    require(roundtrip.get("status")=="success","OBJ round-trip failed: "+str(roundtrip))
+    require(roundtrip.get("details",{}).get("semantic_equal"),
+            "OBJ round-trip changed supported geometry data")
+
+    exported=obj_worker.run_worker({
+        "operation":"encode","input_path":json_path,"output_path":exported_path
+    })
+    require(exported.get("status")=="success","OBJ export failed: "+str(exported))
+    analyzed=dispatch("analyze",obj_path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(analyzed.get("status")=="SUCCESS","OBJ subprocess routing failed: "+str(analyzed))
+    routed_export=dispatch("encode",json_path,
+                           os.path.join(folder,"quad.routed.obj"),
+                           includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(routed_export.get("status")=="SUCCESS","OBJ JSON routing failed: "+str(routed_export))
+    checked=dispatch("check",obj_path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(checked.get("status")=="SUCCESS","OBJ validation routing failed: "+str(checked))
+    print("OBJ worker smoke tests passed: OBJ/MTL, negative indices, n-gon triangulation, JSON interchange and subprocess routing")
 
 def run():
     model=os.path.join(SAMPLES,"cylinder1.model")
@@ -64,8 +120,7 @@ def run():
         "root":{"name":"root","node_kind":"section","type":"section","type_id":0,
                 "children":[{"name":"opaque","node_kind":"value","type":"unknown",
                              "type_id":7,"value":opaque_text,"original_value":opaque_text,
-                             "raw_base64":base64.b64encode(opaque).decode("ascii")}]
-               }
+                             "raw_base64":base64.b64encode(opaque).decode("ascii")}]}
     }
     packed,_=model_worker.encode_document(document)
     decoded=model_worker.PackedSectionDecoder(packed).decode()
@@ -75,7 +130,8 @@ def run():
     })
     require(packed==packed_again,"Unknown value bytes were not preserved")
 
-    print("Worker smoke tests passed: three formats, subprocess routing, UNKNOWN byte preservation")
+    run_obj_smoke()
+    print("Worker smoke tests passed: BigWorld formats, OBJ/MTL, subprocess routing, UNKNOWN byte preservation")
 
 if __name__=="__main__":
     run()
