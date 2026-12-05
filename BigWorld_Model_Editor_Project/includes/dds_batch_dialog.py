@@ -170,7 +170,7 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
         if path:
             self.source_var.set(path)
             if not self.output_var.get():
-                self.output_var.set(os.path.join(path, "_DDS_Optimized"))
+                self.output_var.set(path.rstrip(os.sep) + "_DDS_Optimized")
 
     def _browse_output(self):
         path = filedialog.askdirectory(parent=self, title="Select output folder")
@@ -314,6 +314,11 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
             stamp = time.strftime("%Y%m%d_%H%M%S")
             json_path = os.path.join(output, "dds_optimization_report_%s.json" % stamp)
             csv_path = os.path.join(output, "dds_optimization_report_%s.csv" % stamp)
+            suffix = 1
+            while os.path.exists(json_path) or os.path.exists(csv_path):
+                json_path = os.path.join(output, "dds_optimization_report_%s_%d.json" % (stamp, suffix))
+                csv_path = os.path.join(output, "dds_optimization_report_%s_%d.csv" % (stamp, suffix))
+                suffix += 1
             with open(json_path, "wb") as handle:
                 handle.write(json.dumps(summary, indent=2, ensure_ascii=True).encode("utf-8"))
             self._write_csv(csv_path, results)
@@ -389,6 +394,7 @@ class DDSBatchOptimizerDialog(tk.Toplevel):
                     else:
                         results, summary = event[2], event[3]
                         self.rows = results
+                        self.preview_profile = None
                         self._set_busy(False, "Finished: %(success)d optimized, %(skipped)d skipped, %(errors)d errors." % summary)
                         self._show_summary(summary)
         except queue.Empty:
