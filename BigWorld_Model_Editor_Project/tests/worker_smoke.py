@@ -109,10 +109,6 @@ def run_dds_texture_processor_smoke():
     require(skipped.get("status")=="skipped","ID textures must be preserved by default")
     require(not os.path.exists(output),"Special texture optimization unexpectedly wrote output")
 
-    blocked=dds_texture_processor.run_worker({
-        "operation":"optimize","input_path":os.path.join(folder,"sample_ANM.dds"),
-        "output_path=unused"
-    })
     # An explicit BC5 request for DXT5nm is rejected before invoking texconv.
     anm=os.path.join(folder,"sample_ANM.dds")
     with open(anm,"wb") as handle:
