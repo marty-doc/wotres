@@ -29,8 +29,13 @@ def _decode(raw):
 
 
 def _tokens(value):
+    if not isinstance(value, text_type):
+        try:
+            value = value.decode("utf-8")
+        except Exception:
+            value = value.decode("cp1251", "replace")
     value = value.lower()
-    return [item for item in re.split(u"[^a-z0-9_а-яё]+", value.lower())
+    return [item for item in re.split(u"[^a-z0-9_а-яё]+", value)
             if len(item) > 1]
 
 
