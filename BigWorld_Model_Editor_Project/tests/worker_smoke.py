@@ -69,6 +69,9 @@ def run_obj_smoke():
     require(routed_export.get("status")=="SUCCESS","OBJ JSON routing failed: "+str(routed_export))
     checked=dispatch("check",obj_path,includes_dir=os.path.join(PROJECT_ROOT,"includes"))
     require(checked.get("status")=="SUCCESS","OBJ validation routing failed: "+str(checked))
+    from includes.orchestrator.editor_assistant import EditorAssistantOrchestrator
+    assistant=EditorAssistantOrchestrator(includes_dir=os.path.join(PROJECT_ROOT,"includes"))
+    require(assistant.classify(obj_path).get("supported"),"Assistant did not recognize OBJ resources")
     print("OBJ worker smoke tests passed: OBJ/MTL, negative indices, n-gon triangulation, JSON interchange and subprocess routing")
 
 def run():
