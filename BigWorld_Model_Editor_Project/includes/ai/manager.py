@@ -140,6 +140,21 @@ class AIManager(object):
         extension = os.path.splitext(active_file)[1].lower()
         if extension == ".obj":
             return self._analyze_obj(active_file)
+        if extension in (".mfm", ".mtl"):
+            try:
+                if os.path.getsize(active_file) > 256 * 1024:
+                    return {"status": "SKIPPED", "path": active_file,
+                            "message": "Text material file exceeds the 256 KB analysis limit."}
+                with open(active_file, "rb") as handle:
+                    raw_text = handle.read()
+                try:
+                    material_text = raw_text.decode("utf-8")
+                except Exception:
+                    material_text = raw_text.decode("cp1251", "replace")
+                return {"status": "SUCCESS", "resource_type": extension,
+                        "path": active_file, "text": material_text[:12000]}
+            except Exception as error:
+                return {"status": "ANALYSIS_ERROR", "path": active_file, "message": str(error)}
         if extension == ".json":
             try:
                 with open(active_file, "r") as handle:
