@@ -7,7 +7,8 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 TEXT_EXTENSIONS = set((".py", ".pyw", ".md", ".txt", ".json", ".xml", ".docx",
-                       ".ini", ".cfg", ".bat", ".yml", ".yaml", ".csv"))
+                       ".ini", ".cfg", ".bat", ".yml", ".yaml", ".csv",
+                       ".obj", ".mtl", ".mfm"))
 SKIP_DIRS = set((".git", "__pycache__", "TEMP", ".idea", ".vscode",
                  ".venv", "venv", "Conversations", "Cache"))
 MAX_FILE_BYTES = 256 * 1024
