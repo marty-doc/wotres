@@ -33,8 +33,9 @@ def collect_dds_files(source_dir):
         dirs[:] = [name for name in dirs
                    if not os.path.islink(os.path.join(root, name))]
         for name in files:
-            if name.lower().endswith(".dds"):
-                result.append(os.path.join(root, name))
+            full_path = os.path.join(root, name)
+            if name.lower().endswith(".dds") and not os.path.islink(full_path):
+                result.append(full_path)
     result.sort(key=lambda value: value.lower())
     return result
 
