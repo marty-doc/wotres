@@ -46,8 +46,10 @@ class ProjectExplorer(object):
         self.project_root = os.path.abspath(project_root)
 
     def _inside_root(self, path):
-        candidate = os.path.abspath(path)
-        root = self.project_root
+        # Resolve symlinks before checking containment so a project link cannot
+        # expose files located outside the selected project directory.
+        candidate = os.path.realpath(os.path.abspath(path))
+        root = os.path.realpath(self.project_root)
         if candidate == root:
             return True
         return candidate.lower().startswith((root + os.sep).lower())
