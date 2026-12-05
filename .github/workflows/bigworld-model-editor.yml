@@ -25,3 +25,18 @@ jobs:
         run: python BigWorld_Model_Editor_Project/tests/worker_smoke.py
       - name: Run AI project-explorer tests
         run: python BigWorld_Model_Editor_Project/tests/ai_smoke.py
+
+  python27-compat:
+    runs-on: ubuntu-latest
+    container:
+      image: python:2.7.18-buster
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Python 2.7 runtime
+        run: python --version
+      - name: Compile editor and AI modules with Python 2.7
+        run: python -m py_compile BigWorld_Model_Editor_Project/bigworld_model_editor.py BigWorld_Model_Editor_Project/includes/ai/project_explorer.py BigWorld_Model_Editor_Project/includes/ai/providers.py BigWorld_Model_Editor_Project/includes/ai/manager.py BigWorld_Model_Editor_Project/includes/ai/assistant_window.py
+      - name: Run resource round-trip tests with Python 2.7
+        run: python BigWorld_Model_Editor_Project/tests/worker_smoke.py
+      - name: Run AI project-explorer tests with Python 2.7
+        run: python BigWorld_Model_Editor_Project/tests/ai_smoke.py
