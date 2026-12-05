@@ -285,7 +285,24 @@ def run_worker(request):
                 written = write_mtl(doc, output)
                 reread = read_mtl(written)
                 reread_stats = validate_document(reread)
-                same = doc.get("materials", {}) == reread.get("materials", {})
+                same = True
+                for material_name, material in doc.get("materials", {}).items():
+                    other = reread.get("materials", {}).get(material_name)
+                    if other is None:
+                        same = False
+                        break
+                    if material.get("properties", {}) != other.get("properties", {}):
+                        same = False
+                        break
+                    original_records = [(r.get("directive"), r.get("text"))
+                                        for r in material.get("unsupported_records", [])]
+                    output_records = [(r.get("directive"), r.get("text"))
+                                      for r in other.get("unsupported_records", [])]
+                    if original_records != output_records:
+                        same = False
+                        break
+                if set(doc.get("materials", {}).keys()) != set(reread.get("materials", {}).keys()):
+                    same = False
                 result["result_path"] = written
                 result.update(status="success", error_code="OK",
                               message="MTL semantic round-trip completed" if same else
