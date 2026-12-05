@@ -3066,6 +3066,11 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                             try:
                                 with io.open(obj_import_pending["decoded_path"], "r", encoding="utf-8") as handle:
                                     obj_document = json.load(handle)
+                                staged_dependencies = self._stage_obj_dependencies(
+                                    obj_document, obj_import_pending["original_path"],
+                                    obj_import_pending["project_dir"]
+                                )
+                                LOGGER.info("Staged %d OBJ dependencies", len(staged_dependencies))
                                 loaded_mesh = clone_mesh(self._obj_document_to_mesh(obj_document))
                                 self.current_project = obj_import_pending["project_dir"]
                                 self.current_source_file = obj_import_pending["original_path"]
@@ -3504,6 +3509,41 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             "warnings": []
         }
 
+    def _stage_obj_dependencies(self, document, original_obj_path, project_dir):
+        """Copy MTL and texture dependencies after the OBJ worker discovers them."""
+        source_dir = os.path.dirname(os.path.abspath(original_obj_path))
+        dependency_dir = os.path.join(project_dir, "Dependencies")
+        copied = []
+        for library in document.get("material_libraries", []):
+            library_path = library
+            if not os.path.isabs(library_path):
+                library_path = os.path.join(source_dir, library_path)
+            if os.path.isfile(library_path):
+                if not os.path.isdir(dependency_dir):
+                    os.makedirs(dependency_dir)
+                target = os.path.join(dependency_dir, os.path.basename(library_path))
+                if os.path.abspath(library_path) != os.path.abspath(target):
+                    shutil.copy2(library_path, target)
+                copied.append(target)
+            else:
+                LOGGER.warning("OBJ dependency not found: %s", library_path)
+        for properties in (document.get("materials", {}) or {}).values():
+            texture_path = (properties or {}).get("map_Kd")
+            if not texture_path:
+                continue
+            if not os.path.isabs(texture_path):
+                texture_path = os.path.join(source_dir, texture_path)
+            if os.path.isfile(texture_path):
+                if not os.path.isdir(dependency_dir):
+                    os.makedirs(dependency_dir)
+                target = os.path.join(dependency_dir, os.path.basename(texture_path))
+                if os.path.abspath(texture_path) != os.path.abspath(target):
+                    shutil.copy2(texture_path, target)
+                copied.append(target)
+            else:
+                LOGGER.warning("OBJ texture dependency not found: %s", texture_path)
+        return copied
+
     def _import_obj(self, selected_path=None):
         """Stage an OBJ project and decode it asynchronously with obj_worker.py."""
         path = selected_path
@@ -3547,7 +3587,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
             )
             task_id = self.orchestrator.submit({
                 "operation": "DECODE",
-                "source_path": staged_entry,
+                "source_path": os.path.abspath(path),
                 "destination_path": decoded_path
             })
             self._pending_obj_import = {
@@ -3555,6 +3595,7 @@ class BigWorldModelEditorWindow(tk.Toplevel):
                 "project_dir": project_dir,
                 "original_path": os.path.abspath(path),
                 "source_path": staged_entry,
+                "worker_source_path": os.path.abspath(path),
                 "decoded_path": decoded_path
             }
             self.viewport_status.configure(text="Importing OBJ in background...")
