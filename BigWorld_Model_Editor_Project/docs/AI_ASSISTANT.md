@@ -5,7 +5,7 @@ The assistant is limited to BigWorld/Core model and resource research for World 
 ## Main GUI controls
 
 - **Start AI** starts the assistant and opens its separate window.
-- **Stop AI** stops accepting requests. It does not stop the editor or its resource workers.
+- **Stop AI** stops accepting new requests and discards results from requests that are still running. An HTTP request already in progress may finish in its background thread (provider timeout: 90 seconds). It does not stop the editor, resource workers or the separately running Ollama service.
 - **Local** allows requests only to the local Ollama service.
 - **Local + Internet** enables both Local and Internet providers. Select the provider for each message in the assistant window.
 
