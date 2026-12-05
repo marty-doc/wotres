@@ -261,8 +261,10 @@ def run_worker(request):
             raise ValueError("Unsupported operation: %s" % op)
         if not src or not os.path.isfile(src):
             raise ValueError("Input file does not exist")
-        if op != "encode" and not src.lower().endswith(EXPECTED_EXTENSION):
-            raise ValueError("This worker accepts only %s resources" % EXPECTED_EXTENSION)
+        if op != "encode" and not (
+                src.lower().endswith(EXPECTED_EXTENSION) or
+                (src.lower().endswith(".json") and op in ("check", "analyze", "roundtrip"))):
+            raise ValueError("This worker accepts only %s resources or matching typed JSON" % EXPECTED_EXTENSION)
         if op == "encode":
             with open(src,"r") as f: doc = json.load(f)
             if doc.get("resource_extension") not in (None,EXPECTED_EXTENSION):
