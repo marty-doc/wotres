@@ -84,7 +84,7 @@ class ProjectExplorer(object):
             for node in root.iter():
                 if node.tag.endswith("}t") and node.text:
                     paragraphs.append(node.text)
-            return u"\\n".join(paragraphs)
+            return u"\n".join(paragraphs)
         except Exception:
             return None
         finally:
