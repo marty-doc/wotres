@@ -88,6 +88,9 @@ class ProjectExplorer(object):
         archive = None
         try:
             archive = zipfile.ZipFile(path, "r")
+            document_info = archive.getinfo("word/document.xml")
+            if document_info.file_size > 2 * 1024 * 1024:
+                return None
             raw = archive.read("word/document.xml")
             root = ET.fromstring(raw)
             paragraphs = []
