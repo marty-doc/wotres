@@ -39,3 +39,24 @@ Python 3 syntax checks and sample round-trip tests have been performed during de
 ## Repository hygiene
 
 Python bytecode caches are excluded by .gitignore. Do not commit __pycache__, *.pyc, runtime logs or the editor's TEMP/ directory.
+
+## BigWorld AI Assistant
+
+A separate, optional AI assistant is available from the upper-right controls of the main GUI:
+
+- **Start AI / Stop AI** controls the assistant independently of the editor.
+- **Local** uses Ollama on the local machine.
+- **Local + Internet** enables the local provider and an OpenAI-compatible Internet provider. Choose the provider per message in the assistant window.
+
+The assistant retrieves relevant readable project files and documentation for each question. It is read-only: it does not execute project code and does not modify or delete resources. Binary resource files are not uploaded automatically. The project scope is limited to BigWorld/Core model and resource formats.
+
+Setup, environment variables, privacy behavior and provider configuration are documented in [docs/AI_ASSISTANT.md](docs/AI_ASSISTANT.md).
+
+## Tests
+
+Run the worker and AI smoke tests with the same Python interpreter used by the editor:
+
+```bat
+C:\Python27\python.exe tests\\worker_smoke.py
+C:\Python27\python.exe tests\\ai_smoke.py
+```
