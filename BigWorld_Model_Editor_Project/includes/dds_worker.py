@@ -276,6 +276,12 @@ def _stdio():
     return 0 if response.get("status") == "success" else 1
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    # The dispatcher sends a single JSON request over stdin. Handle this mode
+    # before argparse, because positional CLI arguments are not used in stdio.
+    if "--stdio" in argv:
+        return _stdio()
     import argparse
     parser = argparse.ArgumentParser(description="BigWorld DDS resource worker")
     parser.add_argument("operation", choices=("decode", "encode", "check", "validate", "analyze", "roundtrip"))
@@ -283,8 +289,6 @@ def main(argv=None):
     parser.add_argument("output", nargs="?")
     parser.add_argument("--stdio", action="store_true")
     args = parser.parse_args(argv)
-    if args.stdio:
-        return _stdio()
     response = run_worker({"operation": args.operation, "input_path": args.input,
                            "output_path": args.output})
     print(json.dumps(response, ensure_ascii=True, indent=2))
