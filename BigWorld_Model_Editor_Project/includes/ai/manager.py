@@ -75,6 +75,11 @@ class AIManager(object):
             self._running = False
             self._generation += 1
             self._active = False
+        while True:
+            try:
+                self.events.get_nowait()
+            except Exception:
+                break
 
     def is_running(self):
         with self._lock:
@@ -127,8 +132,11 @@ class AIManager(object):
                 context = self.explorer.build_context(question, active_file)
                 messages = [{"role": "system", "content": SYSTEM_PROMPT},
                             {"role": "system", "content": "READ-ONLY PROJECT CONTEXT:\n" + context}]
-                for item in self.history[-8:]:
-                    messages.append(item)
+                # Local chat history stays local. Internet requests receive only
+                # the current question and the freshly retrieved project context.
+                if provider_name == "Local":
+                    for item in self.history[-8:]:
+                        messages.append(item)
                 messages.append({"role": "user", "content": question})
                 provider = self.local_provider if provider_name == "Local" else self.online_provider
                 answer = provider.chat(messages)
