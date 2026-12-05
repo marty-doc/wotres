@@ -129,7 +129,7 @@ class ProjectExplorer(object):
                 files.append(rel)
                 if self._is_archive(name):
                     for member in self._archive_names(full):
-                        files.append(rel + "!" + member.replace("\\\\", "/"))
+                        files.append(rel + "!" + member.replace("\\", "/"))
         return sorted(files), False
 
     def _read_archive_member(self, archive_path, member_name):
@@ -194,7 +194,10 @@ class ProjectExplorer(object):
             path = _decode(path)
         if "!" in path:
             archive_rel, member = path.split("!", 1)
-            archive_path = os.path.join(self.project_root, archive_rel.replace("/", os.sep))
+            if os.path.isabs(archive_rel):
+                archive_path = archive_rel
+            else:
+                archive_path = os.path.join(self.project_root, archive_rel.replace("/", os.sep))
             extension = os.path.splitext(member)[1].lower()
             if extension not in TEXT_EXTENSIONS:
                 return None
@@ -302,9 +305,7 @@ class ProjectExplorer(object):
                     "docs/AI_ASSISTANT.md")
         for rel in inventory:
             full = os.path.join(self.project_root, rel.replace("/", os.sep))
-            if os.path.splitext(rel)[1].lower() not in TEXT_EXTENSIONS:
-                continue
-            content = self._read_text(full)
+            content = self._read_text(rel if "!" in rel else full)
             if content is None:
                 continue
             low_path = rel.lower()
