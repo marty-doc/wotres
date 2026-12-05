@@ -159,6 +159,7 @@ def run_worker(req):
    with open(src,"r") as f: doc=json.load(f)
    raw=encode_document(doc)
    if not dst: dst=os.path.splitext(src)[0]+".encoded.primitives_processed"
+   if os.path.abspath(dst)==os.path.abspath(src): raise ValueError("Output path must not overwrite input file")
    _atomic_write(dst,raw)
    r.update({"status":"success","code":"OK","message":"Original section payloads rebuilt; geometry edits are not serialized yet",
     "warnings":["Vertex/index JSON edits are not yet written to binary payloads."],"details":{"output_size":len(raw)}})
@@ -169,10 +170,12 @@ def run_worker(req):
    details=stats(doc)
    if op=="decode":
     if not dst: dst=src+".json"
+    if os.path.abspath(dst)==os.path.abspath(src): raise ValueError("Output path must not overwrite input file")
     with open(dst,"w") as f: json.dump(doc,f,ensure_ascii=True,indent=2,sort_keys=True)
    elif op=="roundtrip":
     raw=encode_document(doc)
     if not dst: dst=src+".roundtrip"
+    if os.path.abspath(dst)==os.path.abspath(src): raise ValueError("Output path must not overwrite input file")
     _atomic_write(dst,raw)
     same=None
     if not src.lower().endswith(".json"):
